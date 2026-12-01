@@ -412,3 +412,39 @@ func renderNavigatorFocus(t *testing.T, mode ThemeMode, name string) {
 	q.until(t, "the tooltip", func() bool { return sh.tip.visibleText() == "Nodes - kind-cogpit" })
 	savePNG(t, w, name)
 }
+
+// The tree's root, the cluster, stays in place above the items while they scroll (the owner's
+// wish: sticky); a scrolled tree's look goes to COGPIT_PNG_DIR when that is set.
+func TestNavigatorRootStaysWhileScrolling(t *testing.T) {
+	sh, w, q, _ := navScene(t, ThemeDark)
+	w.Resize(fyne.NewSize(1100, 520))
+	s := sh.side
+	for _, id := range s.children[""] {
+		if s.isBranch(id) {
+			s.setOpen(id, true)
+		}
+	}
+	settle(w)
+	at := fyne.CurrentApp().Driver().AbsolutePositionForObject(s.rootRow)
+	sc := s.tree.scroll
+	if sc.Content.Size().Height <= sc.Size().Height {
+		t.Fatalf("the tree does not scroll: content %v in %v", sc.Content.Size().Height, sc.Size().Height)
+	}
+	sc.ScrollToBottom()
+	settle(w)
+	q.drain()
+	if sc.Offset.Y <= 0 {
+		t.Fatal("the tree did not scroll")
+	}
+	if got := fyne.CurrentApp().Driver().AbsolutePositionForObject(s.rootRow); got != at {
+		t.Errorf("the root moved from %v to %v", at, got)
+	}
+	if slices.Contains(s.tree.list.Objects, fyne.CanvasObject(s.rootRow)) {
+		t.Error("the root is among the scrolled rows")
+	}
+	s.tree.reveal(rootNode) // the root needs no scrolling to be seen
+	if sc.Offset.Y <= 0 {
+		t.Error("revealing the root scrolled the tree")
+	}
+	lookPNG(t, w, "navigator_sticky_root_dark.png")
+}

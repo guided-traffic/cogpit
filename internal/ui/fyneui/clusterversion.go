@@ -67,7 +67,7 @@ func (s *sidebar) showVersion(ui engine.UIState) {
 func (s *sidebar) versionLineChanged() {
 	s.rootRow.body.Refresh()
 	if s.tree != nil {
-		s.tree.scroll.Refresh()
+		s.tree.headChanged()
 	}
 }
 

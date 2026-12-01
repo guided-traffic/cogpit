@@ -71,6 +71,8 @@ type navTree struct {
 	rows    map[string]*navRow           // the item rows made, by node id; rows of hidden nodes are dropped
 	heads   map[string]fyne.CanvasObject // the headings made, by node id (navheading.go)
 	visible []string                     // the shown node ids in order, rootNode first; no heading, which no key reaches
+	head    *fyne.Container              // the root row, fixed above the scroll: the cluster stays in sight
+	frame   *fyne.Container              // head over scroll; nil until the tree is first drawn
 	list    *fyne.Container
 	scroll  *container.Scroll
 
@@ -95,9 +97,60 @@ func newNavTree(s *sidebar) *navTree {
 }
 
 // CreateRenderer implements fyne.Widget: the rows on the sidebar's colour, so that the tree covers
-// the section level while it slides over it (navigator_slide.go).
+// the section level while it slides over it (navigator_slide.go). The root row stays above the
+// scroll, so the cluster shows however far the items are scrolled (the owner's wish: sticky).
 func (t *navTree) CreateRenderer() fyne.WidgetRenderer {
-	return widget.NewSimpleRenderer(container.NewStack(newSurface(colorSidebar), t.scroll))
+	t.head = box(navHeadLayout{}, t.s.rootRow)
+	t.frame = box(navTreeLayout{}, t.head, t.scroll)
+	return widget.NewSimpleRenderer(container.NewStack(newSurface(colorSidebar), t.frame))
+}
+
+// headChanged lays the root row and the scroll out again: the root's lines changed its height.
+func (t *navTree) headChanged() {
+	if t.frame != nil {
+		t.head.Refresh()
+		t.frame.Refresh()
+	}
+}
+
+// navHeadLayout pads the root row as the list pads its rows: at the sides and above, not below, the
+// list's own top padding being the gap a row has to the next.
+type navHeadLayout struct{}
+
+func (navHeadLayout) MinSize(objs []fyne.CanvasObject) fyne.Size {
+	p := theme.Padding()
+	var ms fyne.Size
+	for _, o := range objs {
+		if o.Visible() {
+			ms = ms.Max(o.MinSize())
+		}
+	}
+	return ms.AddWidthHeight(2*p, p)
+}
+
+func (navHeadLayout) Layout(objs []fyne.CanvasObject, size fyne.Size) {
+	p := theme.Padding()
+	for _, o := range objs {
+		o.Move(fyne.NewPos(p, p))
+		o.Resize(size.SubtractWidthHeight(2*p, p))
+	}
+}
+
+// navTreeLayout puts the head (objs[0]) at the top at its height and the scroll (objs[1]) in the
+// rest, without the gap a border layout leaves between them.
+type navTreeLayout struct{}
+
+func (navTreeLayout) MinSize(objs []fyne.CanvasObject) fyne.Size {
+	h, sc := objs[0].MinSize(), objs[1].MinSize()
+	return fyne.NewSize(fyne.Max(h.Width, sc.Width), h.Height+sc.Height)
+}
+
+func (navTreeLayout) Layout(objs []fyne.CanvasObject, size fyne.Size) {
+	h := objs[0].MinSize().Height
+	objs[0].Move(fyne.NewPos(0, 0))
+	objs[0].Resize(fyne.NewSize(size.Width, h))
+	objs[1].Move(fyne.NewPos(0, h))
+	objs[1].Resize(fyne.NewSize(size.Width, fyne.Max(0, size.Height-h)))
 }
 
 // IsBranchOpen reports whether the user opened a group (a search shows every group open without
@@ -119,8 +172,7 @@ func (t *navTree) rebuild() {
 	s := t.s
 	ids := s.shownNodes()
 	t.visible = append(t.visible[:0], rootNode)
-	objs := make([]fyne.CanvasObject, 0, len(ids)+2)
-	objs = append(objs, s.rootRow)
+	objs := make([]fyne.CanvasObject, 0, len(ids)+1)
 	if hint := s.hint(); hint != "" {
 		s.emptyHint.SetText(hint)
 		objs = append(objs, s.hintRow)
@@ -150,6 +202,7 @@ func (t *navTree) rebuild() {
 		t.focus = t.shownAncestor(t.focus)
 	}
 	t.list.Objects = objs
+	t.headChanged()
 	// The scroll fits its content to the rows' new height, then lays out and refreshes every row:
 	// selection, focus and chevrons.
 	t.scroll.Refresh()
@@ -208,8 +261,11 @@ func (t *navTree) keyed() {
 	}
 }
 
-// reveal scrolls a shown node's row into view.
+// reveal scrolls a shown node's row into view; the root is always in view, above the scroll.
 func (t *navTree) reveal(id string) {
+	if id == rootNode {
+		return
+	}
 	row := t.rowOf(id)
 	if row == nil || !row.Visible() {
 		return

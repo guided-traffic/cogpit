@@ -343,6 +343,7 @@ func (s *sidebar) list() fyne.Focusable {
 // dot; the header follows the scope.
 func (s *sidebar) updateHeader() {
 	ui := s.sh.ui
+	defer s.tree.headChanged() // the root's lines may have changed its height
 	s.head.update()
 	if s.section {
 		s.sec.render() // the clusters' dots, marks and identities
