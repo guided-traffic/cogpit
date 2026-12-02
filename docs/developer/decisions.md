@@ -4567,8 +4567,10 @@ only; Unknown counts as Low:
 - **Look:** a crest filled from 25 % lighter at its top to 25 % darker at its bottom in Docker
   Scout's colours, the same in both themes, the letter in the theme's bold, dark or white by
   contrast; S has a gold rim and a mint letter; N/A is grey at 1.5:1 to the list's background, its
-  text at 4:1, per theme. The crest is rasterised with rasterx at the screen's pixel size and cached
-  per grade, size and colours, so the list's cells share the images.
+  text at 4:1, per theme. The crest and its letter are rasterised together with rasterx at the
+  screen's pixel size, the letter from the bold face's outlines, centred across on its ink and with
+  the middle of its cap height at 46 % of the side (the crest's centroid), and cached per grade, size
+  and colours, so the list's cells share the images.
 - **Agents** read the card as `grade` on the container's section in `object_get`
   (`model.GradeCard`). The overlay adds it to the kind's own sections through `sectionAmender`,
   copying what it changes.

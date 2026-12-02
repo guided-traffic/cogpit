@@ -23,10 +23,12 @@ import (
 // list in both themes (1.5:1, its text 4:1): the dark theme's grey is darker than the light
 // theme's, not the same grey (the owner: "unaufdringlich", as quiet in dark as in light).
 //
-// The crest is rasterised with rasterx (Fyne's vector rasteriser, as the charts' lines,
-// chartpath.go) at the screen's pixel size, and the letter is a canvas.Text in the theme's bold
-// face over it. A crest's image depends only on its grade, its pixel size and its colours, so one
-// image serves every badge of that grade and size (shieldImage): the Pods list's cells share them.
+// The crest and its letter are rasterised together with rasterx (Fyne's vector rasteriser, as the
+// charts' lines, chartpath.go) at the screen's pixel size, the letter from the outlines of the
+// theme's bold face: centred on its ink, not on a text box's advance and line height, and on the
+// same pixel grid as the crest, so it sits in the middle at every size and position. A crest's
+// image depends only on its grade, its pixel size and its colours, so one image serves every badge
+// of that grade and size (shieldImage): the Pods list's cells share them.
 
 // The grades' colours. Docker Scout's scale, the owner's pick, the same in both themes; the letter
 // takes the darker ink or white, whichever stands out more on the fill.
@@ -127,7 +129,7 @@ func gradeInk(g model.ImageGrade) fyne.ThemeColorName {
 const (
 	crestLeft, crestRight = 11.3, 88.7
 	crestTop, crestBottom = 4.0, 96.0
-	crestLetterY          = 0.46 // the letter's centre, a share of the side: above the middle, as the point takes room below
+	crestLetterY          = 0.46 // the middle of the letter's cap height, a share of the side: above the middle, as the point takes room below
 	crestLetterSize       = 0.54 // the letter's size, a share of the side
 	crestNASize           = 0.56 // "N/A" at this share of a letter's size
 	crestShade            = 0.25 // the fill runs from 25 % lighter at the top to 25 % darker at the bottom
@@ -148,10 +150,11 @@ func crestPath(p rasterx.Adder, k float64) {
 // shieldKey names a crest's image: its grade, its pixel size and its colours; flat draws it in
 // one colour without a rim (N/A, and a calm crest's grey).
 type shieldKey struct {
-	g         model.ImageGrade
-	w, h      int
-	fill, rim color.NRGBA
-	flat      bool
+	g              model.ImageGrade
+	w, h           int
+	fill, rim, ink color.NRGBA
+	flat           bool
+	face           fyne.Resource // the letter's face, the theme's bold one
 }
 
 var shields = struct {
@@ -170,10 +173,16 @@ func shieldImage(th fyne.Theme, g model.ImageGrade, w, h int, calm bool) image.I
 	if w <= 0 || h <= 0 {
 		return image.NewRGBA(image.Rectangle{})
 	}
-	key := shieldKey{g: g, w: w, h: h, fill: nrgba(themeColor(th, gradeFill(g))), flat: g == model.GradeNA || g == model.GradeNone}
+	key := shieldKey{
+		g: g, w: w, h: h,
+		fill: nrgba(themeColor(th, gradeFill(g))), ink: nrgba(themeColor(th, gradeInk(g))),
+		flat: g == model.GradeNA || g == model.GradeNone,
+		face: th.Font(fyne.TextStyle{Bold: true}),
+	}
 	switch {
 	case calm && calmGrey(g):
 		key.fill, key.flat = nrgba(themeColor(th, colorGradeCalm)), true
+		key.ink = nrgba(themeColor(th, theme.ColorNameForeground))
 	case g == model.GradeS:
 		key.rim = nrgba(themeColor(th, colorGradeRim))
 	}
@@ -187,7 +196,8 @@ func shieldImage(th fyne.Theme, g model.ImageGrade, w, h int, calm bool) image.I
 	return img
 }
 
-// drawShield rasterises a crest: the fill, a gradient for a grade and flat for N/A, then S's rim.
+// drawShield rasterises a crest: the fill, a gradient for a grade and flat for N/A, then S's rim,
+// then the letter.
 func drawShield(key shieldKey) *image.RGBA {
 	img := image.NewRGBA(image.Rect(0, 0, key.w, key.h))
 	scan := rasterx.NewScannerGV(key.w, key.h, img, img.Bounds())
@@ -219,6 +229,7 @@ func drawShield(key shieldKey) *image.RGBA {
 		crestPath(s, k)
 		s.Draw()
 	}
+	drawCrestLetter(img, key, k)
 	return img
 }
 
@@ -271,56 +282,35 @@ func (b *gradeBadge) setGrade(g model.ImageGrade) {
 }
 
 func (b *gradeBadge) CreateRenderer() fyne.WidgetRenderer {
-	r := &gradeBadgeRenderer{b: b, text: canvas.NewText("", color.Transparent)}
-	r.text.TextStyle = fyne.TextStyle{Bold: true}
-	r.text.Alignment = fyne.TextAlignCenter
+	r := &gradeBadgeRenderer{b: b}
 	r.raster = canvas.NewRaster(func(w, h int) image.Image {
 		if b.grade == model.GradeNone {
 			return image.NewRGBA(image.Rectangle{})
 		}
 		return shieldImage(b.Theme(), b.grade, w, h, b.calm)
 	})
-	r.objs = []fyne.CanvasObject{r.raster, r.text}
-	r.Refresh()
+	r.objs = []fyne.CanvasObject{r.raster}
 	return r
 }
 
 type gradeBadgeRenderer struct {
 	b      *gradeBadge
 	raster *canvas.Raster
-	text   *canvas.Text
 	objs   []fyne.CanvasObject
 }
 
 func (r *gradeBadgeRenderer) MinSize() fyne.Size { return fyne.NewSize(r.b.side, r.b.side) }
 
-// Layout puts the crest at the badge's side, centred, and the letter centred on the crest's
-// optical middle (crestLetterY).
+// Layout puts the crest, its letter drawn in, at the badge's side, centred.
 func (r *gradeBadgeRenderer) Layout(size fyne.Size) {
 	side := r.b.side
-	x, y := (size.Width-side)/2, (size.Height-side)/2
-	r.raster.Move(fyne.NewPos(x, y))
-	r.raster.Resize(fyne.NewSize(side, side))
-	ts := r.text.MinSize()
-	r.text.Move(fyne.NewPos(x+(side-ts.Width)/2, y+side*crestLetterY-ts.Height/2))
-	r.text.Resize(ts)
+	r.raster.Move(fyne.NewPos((size.Width-side)/2, (size.Height-side)/2))
+	r.raster.Resize(fyne.NewSquareSize(side))
 }
 
 func (r *gradeBadgeRenderer) Refresh() {
-	b := r.b
-	th := b.Theme()
-	r.text.Text = b.grade.String()
-	r.text.Color = themeColor(th, gradeInk(b.grade))
-	if b.calm && calmGrey(b.grade) {
-		r.text.Color = themeColor(th, theme.ColorNameForeground)
-	}
-	r.text.TextSize = b.side * crestLetterSize
-	if b.grade == model.GradeNA {
-		r.text.TextSize *= crestNASize
-	}
-	r.Layout(b.Size())
+	r.Layout(r.b.Size())
 	r.raster.Refresh()
-	r.text.Refresh()
 }
 
 func (r *gradeBadgeRenderer) Objects() []fyne.CanvasObject { return r.objs }
