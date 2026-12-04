@@ -929,6 +929,10 @@ light theme; the tile on the welcome page only.
 
 **Status:** built · **By:** owner
 
+- **Default.** A text the window shows is selectable (drag, double click, ⌘C) unless the owner
+  names it otherwise: a list row's index or state word, where a click picks the row. The welcome
+  page's head, the error page (title, tagline, heads, cause, stages, when it tried) and Connection
+  Updates' lines are (`selLine`, `selParagraph`, `selBracket`; a tagline's centred lines too).
 - **Drawer.** Every text is selectable (`selLine`: drag, double click, ⌘C); links, chips and pills
   are not, their copy icon covers them. A drag keeps what it selected when its button comes up
   beside the text (`textSelection`, every selectable text of the window). Every value shows the copy icon on hover, a padding after

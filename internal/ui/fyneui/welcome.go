@@ -96,12 +96,11 @@ type welcomePage struct {
 func newWelcomePage(sh *shell) *welcomePage {
 	w := &welcomePage{sh: sh}
 	w.links = newClusterLinks(sh)
+	copied := func(sel string) { sh.copyText(sel, false) }
 	title := newTextLine("Welcome to Cogpit", theme.ColorNameForeground, theme.SizeNameHeadingText, fyne.TextStyle{Bold: true})
-	title.align = fyne.TextAlignCenter
-	tagline := newCenteredText(welcomeTagline, colorMuted, theme.SizeNameText, welcomeColumn-120)
 	// The head stands in the column's middle: the logo on its glow, the title and the tagline under it.
-	head := container.NewVBox(container.NewCenter(newLogoGlow(welcomeLogoSize)), title, newSpace(theme.SizeNamePadding),
-		container.NewCenter(tagline))
+	head := container.NewVBox(container.NewCenter(newLogoGlow(welcomeLogoSize)), container.NewCenter(newSelLine(title, nil, copied)),
+		newSpace(theme.SizeNamePadding), container.NewCenter(newTagline(welcomeTagline, copied)))
 	w.note = newWelcomeNote()
 	w.list = container.NewVBox()
 	w.addB = newPlateButton("Add Kubeconfigs…", theme.ContentAddIcon(), sh.kc.addKubeconfigs)

@@ -73,73 +73,12 @@ func (r *logoGlowRenderer) Objects() []fyne.CanvasObject {
 }
 func (r *logoGlowRenderer) Destroy() {}
 
-// centeredText is a wrapped text whose lines are centred on the widget: a tagline under a title.
-type centeredText struct {
-	widget.BaseWidget
-	text  string
-	color fyne.ThemeColorName
-	size  fyne.ThemeSizeName
-	style fyne.TextStyle
-	width float32 // the wrap width and the minimum width
+// newTagline is a selectable tagline under a title: muted text whose lines are centred.
+func newTagline(text string, copied func(string)) *selParagraph {
+	p := newParagraph(text, colorMuted, welcomeColumn-120)
+	p.center = true
+	return newSelParagraph(p, theme.ColorNameSelection, copied)
 }
-
-func newCenteredText(text string, c fyne.ThemeColorName, size fyne.ThemeSizeName, width float32) *centeredText {
-	t := &centeredText{text: text, color: c, size: size, width: width}
-	t.ExtendBaseWidget(t)
-	return t
-}
-
-// CreateRenderer implements fyne.Widget.
-func (t *centeredText) CreateRenderer() fyne.WidgetRenderer {
-	r := &centeredTextRenderer{t: t}
-	r.Refresh()
-	return r
-}
-
-type centeredTextRenderer struct {
-	t     *centeredText
-	lines []*canvas.Text
-}
-
-func (r *centeredTextRenderer) lineHeight() float32 {
-	th := r.t.Theme()
-	return fyne.MeasureText("Mg", th.Size(r.t.size), r.t.style).Height + th.Size(theme.SizeNameLineSpacing)
-}
-
-func (r *centeredTextRenderer) MinSize() fyne.Size {
-	return fyne.NewSize(r.t.width, float32(len(r.lines))*r.lineHeight())
-}
-
-func (r *centeredTextRenderer) Layout(size fyne.Size) {
-	h := r.lineHeight()
-	for i, l := range r.lines {
-		ms := l.MinSize()
-		l.Move(fyne.NewPos((size.Width-ms.Width)/2, float32(i)*h))
-		l.Resize(ms)
-	}
-}
-
-func (r *centeredTextRenderer) Refresh() {
-	th := r.t.Theme()
-	size, c := th.Size(r.t.size), themeColor(th, r.t.color)
-	r.lines = r.lines[:0]
-	for _, s := range wrapLines(r.t.text, r.t.width, size, r.t.style) {
-		o := canvas.NewText(s, c)
-		o.TextSize, o.TextStyle = size, r.t.style
-		r.lines = append(r.lines, o)
-	}
-	r.Layout(r.t.Size())
-	canvas.Refresh(r.t)
-}
-
-func (r *centeredTextRenderer) Objects() []fyne.CanvasObject {
-	objs := make([]fyne.CanvasObject, len(r.lines))
-	for i, l := range r.lines {
-		objs[i] = l
-	}
-	return objs
-}
-func (r *centeredTextRenderer) Destroy() {}
 
 // plateOf puts content on a raised plate: the drawer's surface, a step above the stage, with a
 // hairline edge and the cards' radius, so that a list of clusters reads as a row of objects and not

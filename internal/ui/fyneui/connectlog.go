@@ -194,14 +194,16 @@ func (k *kubeconfigUI) fillConnectLog(cl *connectLogDialog, v connectLogView) {
 	th := k.sh.app.Settings().Theme()
 	width := th.Size(sizePickerWidth) - 8*th.Size(theme.SizeNamePadding)
 	tf := k.sh.timeFormat()
+	copied := func(sel string) { k.sh.copyText(sel, false) }
+	sel := func(p *paragraph) fyne.CanvasObject { return newSelParagraph(p, theme.ColorNameSelection, copied) }
 	cl.rows.RemoveAll()
 	if v.FileError != "" {
-		cl.rows.Add(newParagraph("The log file could not be read ("+v.FileError+"); this session's attempts are shown.", colorStatusWarning, width))
+		cl.rows.Add(sel(newParagraph("The log file could not be read ("+v.FileError+"); this session's attempts are shown.", colorStatusWarning, width)))
 	}
 	attempts := v.attempts()
 	if len(attempts) == 0 {
-		cl.rows.Add(newParagraph("Nothing was recorded for "+kubeconfig.DisplayText(cl.ctx, maxShownArg)+
-			" in the last 7 days: no connect, reconnect, login or disconnect. Its attempts appear here as they happen.", colorMuted, width))
+		cl.rows.Add(sel(newParagraph("Nothing was recorded for "+kubeconfig.DisplayText(cl.ctx, maxShownArg)+
+			" in the last 7 days: no connect, reconnect, login or disconnect. Its attempts appear here as they happen.", colorMuted, width)))
 	}
 	for i, a := range attempts {
 		if i > 0 {
@@ -209,13 +211,13 @@ func (k *kubeconfigUI) fillConnectLog(cl *connectLogDialog, v connectLogView) {
 		}
 		if !a.headerless {
 			label, fg := attemptHeader(a, tf)
-			cl.rows.Add(newTextLine(label, fg, theme.SizeNameText, fyne.TextStyle{Bold: true}))
+			cl.rows.Add(newSelLine(newTextLine(label, fg, theme.SizeNameText, fyne.TextStyle{Bold: true}), nil, copied))
 		}
 		if len(a.Stages) > 0 {
-			cl.rows.Add(connectLogStages(a.Stages, width)) // the connect stage by stage (D-114)
+			cl.rows.Add(connectLogStages(a.Stages, width, copied)) // the connect stage by stage (D-114)
 		}
 		for _, l := range a.Lines {
-			cl.rows.Add(connectLogRow(l, tf, width))
+			cl.rows.Add(connectLogRow(l, tf, width, copied))
 		}
 		if a.Omitted > 0 {
 			cl.rows.Add(newTextLine(fmt.Sprintf("(%d further lines left out)", a.Omitted), colorMuted, theme.SizeNameText, fyne.TextStyle{}))
@@ -229,7 +231,7 @@ func (k *kubeconfigUI) fillConnectLog(cl *connectLogDialog, v connectLogView) {
 
 // connectLogRow is one line: its time and level in the level's colour, then its text and the
 // step's duration.
-func connectLogRow(l connectLogLine, tf model.TimeFormat, width float32) fyne.CanvasObject {
+func connectLogRow(l connectLogLine, tf model.TimeFormat, width float32, copied func(string)) fyne.CanvasObject {
 	fg := colorMuted
 	switch l.Level {
 	case engine.LogError:
@@ -243,8 +245,8 @@ func connectLogRow(l connectLogLine, tf model.TimeFormat, width float32) fyne.Ca
 	if l.TookMS > 0 {
 		text += "  (" + tookText(l.TookMS) + ")"
 	}
-	return container.NewBorder(nil, nil, container.NewVBox(prefix), nil,
-		newParagraph(text, theme.ColorNameForeground, width-prefix.MinSize().Width))
+	return container.NewBorder(nil, nil, container.NewVBox(newSelLine(prefix, nil, copied)), nil,
+		newSelParagraph(newParagraph(text, theme.ColorNameForeground, width-prefix.MinSize().Width), theme.ColorNameSelection, copied))
 }
 
 // attemptLabels are the attempts' kinds as the dialog names them.
