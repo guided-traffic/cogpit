@@ -303,6 +303,9 @@ func TestReconnectBacksOffAndComesBack(t *testing.T) {
 func TestAWakeChecksAtOnce(t *testing.T) {
 	opts := fastWatch
 	opts.Heartbeat = time.Hour // only the wake checks
+	// A heartbeat that answers after check's first deadline is asked again (the credential plugin's
+	// wait): a slow runner must not turn the wake's one heartbeat into two.
+	opts.ProbeSlack = time.Minute
 	s, p := watchedSession(t, opts)
 	p.set(func(f *fakeProber) { f.down = true })
 	s.NoteWake()
