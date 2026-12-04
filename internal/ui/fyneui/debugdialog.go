@@ -33,7 +33,7 @@ import (
 // the name meanwhile is refused. One step, not two: a second dialog would only repeat the first's
 // values (the lead's choice, D-102).
 //
-// The image field shows the image's short name (the owner's R30: nicolaka/netshoot:v0.16,
+// The image field shows the image's short name (the owner's R30: nicolaka/netshoot:<tag>,
 // engine.ShortImage), its digest behind it: while the text is the configured image's short name the
 // configured image runs, pinned as it is, and the Digest row shows its digest; a changed text runs
 // exactly what is typed, a tag without a digest marked as floating (engine.ImageFromField).

@@ -24,7 +24,7 @@ import (
 // debugParams are pod.debug's parameters.
 type debugParams struct {
 	Ref     model.ObjectRef `json:"ref" jsonschema:"the pod"`
-	Image   string          `json:"image,omitempty" jsonschema:"the debug container's image, best pinned by digest (repository:tag@sha256:...); empty: the Preferences' debug image (Cogpit's default: nicolaka/netshoot:v0.16 pinned by digest, preferences_get's debugImage when the user set another)"`
+	Image   string          `json:"image,omitempty" jsonschema:"the debug container's image, best pinned by digest (repository:tag@sha256:...); empty: the Preferences' debug image (Cogpit's default: nicolaka/netshoot pinned by digest, preferences_get's debugImage when the user set another)"`
 	Target  string          `json:"target,omitempty" jsonschema:"the pod's container whose processes the debug container sees (its targetContainerName, kubectl debug --target): one of the pod's containers; empty: none"`
 	Profile string          `json:"profile,omitempty" jsonschema:"the debug container's security context, as kubectl debug --profile: general (empty: none of its own, the image's user and the runtime's default capabilities), restricted (no privilege escalation, every capability dropped, the target's user or 65534, seccomp RuntimeDefault: what Pod Security's restricted level and policies on ephemeral containers ask), netadmin (adds NET_ADMIN and NET_RAW)"`
 	UID     string          `json:"uid,omitempty" jsonschema:"the pod's UID as the caller read it; when given, another pod created under the name is refused"`
@@ -131,7 +131,7 @@ func registerDebugContainer(g *registrar) {
 		// Shell, before Evict (D-102).
 		Order: 250, Danger: engine.DangerDestructive, Verbs: debugVerbs,
 		Description: "Adds a debug container to a running pod, as kubectl debug -it --target does: an ephemeral container " +
-			"named debugger-<5 characters> from image (default: the Preferences' debug image, nicolaka/netshoot:v0.16 " +
+			"named debugger-<5 characters> from image (default: the Preferences' debug image, nicolaka/netshoot " +
 			"pinned by digest) with stdin and a TTY, sharing the processes of the target container when one is named, " +
 			"then opens the pod's Attach tab on it. Its profile sets its security context, as kubectl debug --profile: " +
 			"general (none of its own), restricted (passes Pod Security's restricted level) or netadmin (adds NET_ADMIN and " +

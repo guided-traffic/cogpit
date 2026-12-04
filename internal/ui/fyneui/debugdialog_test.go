@@ -293,7 +293,7 @@ func dialogDigest(w fyne.Window) string {
 }
 
 // TestDebugDialogShortNamePinBehind (the owner's R30: the short name, the pin behind it): the field
-// shows nicolaka/netshoot:v0.16 and the Digest row the default's digest; left so, Debug adds the
+// shows the default's short name (nicolaka/netshoot:<tag>) and the Digest row the default's digest; left so, Debug adds the
 // pinned image; a changed name shows as a floating tag, and the short name typed back brings the
 // pin back.
 func TestDebugDialogShortNamePinBehind(t *testing.T) {
@@ -304,7 +304,7 @@ func TestDebugDialogShortNamePinBehind(t *testing.T) {
 	if image.Text != engine.DefaultDebugImageName || dialogDigest(w) != engine.DefaultDebugImage[at+1:] {
 		t.Fatalf("field %q, digest %q", image.Text, dialogDigest(w))
 	}
-	image.SetText("nicolaka/netshoot:v0.17")
+	image.SetText("nicolaka/netshoot:latest") // never the default's tag
 	q.drain()
 	if d := dialogDigest(w); !strings.HasPrefix(d, "none: a floating tag") {
 		t.Errorf("a changed name's digest row %q", d)

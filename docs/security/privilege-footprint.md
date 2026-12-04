@@ -206,7 +206,7 @@ to it, as `kubectl debug -it <pod> --image=<image> --target=<container>` does
   other rights or another context refuses it before anything is sent
   (`TestDebugNeedsEveryOriginsConfirmation`).
 - **Image.** Preferences › Kubernetes › Debug container image; the default `DefaultDebugImage`,
-  `nicolaka/netshoot:v0.16` pinned by its index digest, which Renovate moves as the node shell's.
+  `nicolaka/netshoot` pinned by its index digest, which Renovate moves as the node shell's.
   Only the user sets it (`ErrDebugImageGUIOnly`); an agent's `pod.debug` may name any image, which
   its confirmation shows with its digest or as a floating tag.
 - **Container.** `debugger-<5 characters>`, stdin and a TTY, `terminationMessagePolicy: File`, the

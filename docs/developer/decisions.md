@@ -3969,7 +3969,7 @@ place. A source can hold several clusters, so the "−" opens the dialog instead
   under the name is refused (`cluster.ErrReplaced`). Debug waits up to 30 s for the pod's watch;
   the Attach tab waits through the cache up to 3 minutes for the container to start.
 - **The image:** app-wide (Preferences › Kubernetes), set by the user only; agents and the CLI may
-  reset it (`ErrDebugImageGUIOnly`, as for the node shell, D-38). Default: `nicolaka/netshoot:v0.16`
+  reset it (`ErrDebugImageGUIOnly`, as for the node shell, D-38). Default: `nicolaka/netshoot`
   pinned by digest (`engine.DefaultDebugImage`, moved by Renovate). A field shows the short name
   (`engine.ShortImage`), which stands for the configured image with its digest; other text runs as
   typed, a tag without a digest marked floating (`engine.ImageFromField`).

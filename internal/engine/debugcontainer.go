@@ -33,7 +33,7 @@ const (
 	// DebugCommand is the id of the command that adds a debug container.
 	DebugCommand = "pod.debug"
 
-	// DefaultDebugImage is nicolaka/netshoot v0.16, the owner's choice, pinned to the digest of its
+	// DefaultDebugImage is nicolaka/netshoot, the owner's choice, pinned to the digest of its
 	// multi-arch index (read by the lead with a HEAD of the tag on registry-1.docker.io with the
 	// OCI index Accept header), as the node shell's default is pinned (D-37). Renovate moves the
 	// tag and the digest (.github/renovate.json reads the comment below), and CI's kind job runs
@@ -52,7 +52,7 @@ const (
 )
 
 // DefaultDebugImageName is DefaultDebugImage as the texts and the fields name it:
-// nicolaka/netshoot:v0.16.
+// nicolaka/netshoot:<tag>.
 var DefaultDebugImageName = ShortImage(DefaultDebugImage)
 
 // ShortImage is an image reference as Cogpit's image fields show it (the owner's R30: the short
@@ -93,7 +93,7 @@ var ErrDebugImageGUIOnly = errors.New("the debug container's image is set only b
 // CheckDebugImage refuses what cannot be an image reference, as CheckNodeShellImage does; empty is
 // the default.
 func CheckDebugImage(image string) error {
-	return checkImageReference("the debug container's image", "docker.io/nicolaka/netshoot:v0.16", image)
+	return checkImageReference("the debug container's image", "docker.io/"+DefaultDebugImageName, image)
 }
 
 // RefuseDebugImage refuses a debug image preference set to anything but the default (empty) from

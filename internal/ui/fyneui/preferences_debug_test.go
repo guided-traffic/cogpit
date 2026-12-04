@@ -90,7 +90,7 @@ func TestImageSetting(t *testing.T) {
 		{def, "", ""},
 		{engine.DefaultDebugImageName, def, def}, // the default kept whole stays as it was
 		{"busybox:1.37", pinned, "busybox:1.37"},
-		{"nicolaka/netshoot:v0.17", "", "nicolaka/netshoot:v0.17"},
+		{"nicolaka/netshoot:latest", "", "nicolaka/netshoot:latest"}, // never the default's tag
 	} {
 		if got := imageSetting(tc.text, tc.set, def); got != tc.want {
 			t.Errorf("imageSetting(%q, %q) = %q, want %q", tc.text, tc.set, got, tc.want)

@@ -1805,14 +1805,14 @@ container to a running pod, as `kubectl debug -it <pod> --target=<container>` do
   choice; it always waits for your confirmation, with the same rows.
 
 **Preferences › Kubernetes › Debug container image** (`debugImage`): `""` # default, meaning
-`docker.io/nicolaka/netshoot:v0.16@sha256:b09d9b21381f47a79b3cbcb30da25266dc17186ea00ae65e99fdc51396f48e70`,
-which follows Cogpit's releases. Cluster Settings › Node Shell › Image works the same, its default's
+`docker.io/nicolaka/netshoot:<tag>@sha256:<digest>`, tag and digest as
+[`DefaultDebugImage`](../../internal/engine/debugcontainer.go) pins them, which follows Cogpit's releases. Cluster Settings › Node Shell › Image works the same, its default's
 short name `alpine:3.24` ([D-37](decisions.md#d-37-the-node-shell)). Only you, in Cogpit's window,
 set either image; agents and the CLI may only reset it.
 
 - Best pinned by digest (`repository:tag@sha256:…`); a floating tag works and is named as one. The
   line under the field says whether the image in effect is pinned.
-- The field shows the short name (`nicolaka/netshoot:v0.16`: no `docker.io/`, no digest). Left at
+- The field shows the short name (`nicolaka/netshoot:<tag>`: no `docker.io/`, no digest). Left at
   the configured image's short name, that image runs pinned as configured; the default's name or an
   empty field sets the default; a changed name runs exactly as typed.
 - The confirmations of a node shell and of an agent's Debug name the whole reference and its digest.
