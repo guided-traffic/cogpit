@@ -44,7 +44,7 @@ func newNavHeader(s *sidebar) *navHeader {
 	h.addB = newBareTipButton(s.sh, theme.ContentAddIcon(), "Add Kubeconfigs…", func() { s.sh.kc.addKubeconfigs() })
 	h.searchB = newBareTipButton(s.sh, theme.SearchIcon(), "Search the navigator", h.toggleSearch)
 	h.entry = newNavSearchEntry(h)
-	h.field = inset(theme.SizeNamePadding, "", container.NewVBox(h.entry, newSpace(theme.SizeNamePadding)))
+	h.field = inset(theme.SizeNamePadding, "", container.NewVBox(noScrollBars(h.entry), newSpace(theme.SizeNamePadding)))
 	h.field.Hide()
 	// The title sits where the scope dropdown's text sat; the back button's ‹ takes that place, and
 	// the button the whole row up to the buttons at its right, so a click anywhere left of them goes

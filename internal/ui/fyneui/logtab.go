@@ -113,7 +113,7 @@ func newLogTab(ctx context.Context, sh *shell, c *dockContent, t engine.DockTab)
 	lt.download = newTipButton(sh, theme.DownloadIcon(), downloadTip(), lt.saveLines)
 	lt.controls = []fyne.CanvasObject{
 		lt.controller, lt.timestamps, lt.previous, lt.names, lt.wrap,
-		sized(sizeSearchWidth, "", lt.search), lt.filter, lt.download,
+		sized(sizeSearchWidth, "", noScrollBars(lt.search)), lt.filter, lt.download,
 	}
 	lt.podPick, lt.containerPick, lt.workloadPick = lt.newPicker(true), lt.newPicker(false), lt.newWorkloadPicker()
 	lt.jumpField = lt.newJumpField()

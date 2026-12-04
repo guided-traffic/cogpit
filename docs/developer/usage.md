@@ -79,8 +79,10 @@ Ctrl on Windows and Linux.
 **Resources**
 
 - Lens's resource views (workloads, config, network, storage, access control, device resources,
-  custom resources), each with a word search (match case, regular expression), filters by the rows'
-  states and a namespace filter with its own search; a filtered namespace being deleted shows red.
+  custom resources), each with a word search (match case, regular expression; × clears it while it
+  holds text), filters by the rows' states and a namespace filter with its own search; no search
+  field shows a scroll bar, a long text scrolls with the cursor; a filtered namespace being deleted
+  shows red.
   A click below the rows closes the drawer.
 - The navigator lists the Kubernetes kinds the cluster serves, then, under the heading
   Integrations, Flux CD, Argo CD and the [Velero page](#the-velero-page) while the cluster runs them
