@@ -189,6 +189,7 @@ use or feedback changes them ([D-74](#d-74-how-the-leads-decisions-are-reviewed)
 | [D-178](#d-178-the-image-security-page) | The Image Security page | built: under Integrations while Trivy is on; an image counted by its digest; severity band, three cards, a findings curve from Prometheus; CVEs or findings with search tokens, opens on sev>=high; Export PDF; the reports trimmed to the shown fields while it is open |
 | [D-179](#d-179-the-velero-page) | The Velero page | built: under Integrations while the cluster serves Velero's Backups; tiles, Needs attention, Failed volume backups, Schedules, Outside every schedule; read-only, from the cache |
 | [D-180](#d-180-calm-colours-on-the-integrations-pages) | Calm colours on the integrations' pages | built: grey ground, red to act now, amber to check, good states without colour; Image Security and Velero |
+| [D-181](#d-181-the-search-fields-clear-button-and-no-scroll-bar) | The search field's clear button and no scroll bar | built: × before Aa and .* while the view's search holds text; no search field draws a scroll bar |
 
 ## D-1: UI toolkit
 
@@ -7922,3 +7923,28 @@ same rule.
 [`fyneui/imagesecurity.go`](../../internal/ui/fyneui/imagesecurity.go),
 [`fyneui/velero.go`](../../internal/ui/fyneui/velero.go) · **Tests:** `TestRenderImageSecurityDark`,
 `TestRenderVeleroDark`
+
+## D-181: The search field's clear button and no scroll bar
+
+**Status:** built · **By:** lead, on the owner's ask
+
+- **Clear:** while a view's search field holds text, a clear button (×, tooltip "Clear the
+  search") stands inside it before Aa and `.*`. A click empties the field, which sends the empty
+  search as typing it away does (`ui.setFilter`), keeps Aa and `.*` as they are, and leaves the
+  keyboard in the field. An empty field shows no ×.
+- **No scroll bar:** every search field (a view's, the navigator's, the namespace filter's, the
+  logs tab's, the find bar's, the palette's, the Argo CD dashboard's) draws its scroll bars with no
+  size (`noScrollBars`, a theme override). A text or placeholder wider than the field still scrolls
+  with the cursor; no bar appears under it.
+
+**Why:** the owner asked for both: a long view name ("Search kustomizations…") made the
+placeholder wider than the field and Fyne's Entry showed its scroll bar; and a search needs a
+one-click reset.
+
+**Rejected:** a × always shown (greyed while empty): it takes room from the text for nothing;
+clearing the switches with the text: they are a mode, not part of the search; shortening the
+placeholder: a typed long text would still show the bar.
+
+**Code:** [`fyneui/searchtoggles.go`](../../internal/ui/fyneui/searchtoggles.go) `clearSearch`;
+[`fyneui/searchkeys.go`](../../internal/ui/fyneui/searchkeys.go) `noScrollBars` · **Tests:**
+`TestSearchClearButton`, `TestSearchFieldsHaveNoScrollBar`

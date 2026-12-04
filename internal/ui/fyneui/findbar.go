@@ -199,7 +199,7 @@ func buildFindBar(sh *shell, view *yamlview.View, permanent bool) *findBar {
 	b.next = newTipButton(sh, chevronDownIcon(), "Next match", func() { b.step(1) })
 	tail := append(toggles, container.NewCenter(sized(sizeFindCountWidth, "", b.count)), b.prev, b.next)
 	if permanent {
-		findRow := container.NewBorder(nil, nil, nil, container.NewHBox(tail...), b.find)
+		findRow := container.NewBorder(nil, nil, nil, container.NewHBox(tail...), noScrollBars(b.find))
 		b.root = container.NewVBox(inset(theme.SizeNameInnerPadding, theme.SizeNamePadding, findRow), newDivider(false))
 		return b
 	}
@@ -207,8 +207,8 @@ func buildFindBar(sh *shell, view *yamlview.View, permanent bool) *findBar {
 	b.replaceBtn = newPlateButton("Replace", nil, b.replaceOne)
 	b.replaceAllBtn = newPlateButton("Replace all", nil, b.replaceEvery)
 
-	findRow := container.NewBorder(nil, nil, nil, container.NewHBox(append(tail, closeBtn)...), b.find)
-	replaceRow := container.NewBorder(nil, nil, nil, container.NewHBox(b.replaceBtn, b.replaceAllBtn), b.replace)
+	findRow := container.NewBorder(nil, nil, nil, container.NewHBox(append(tail, closeBtn)...), noScrollBars(b.find))
+	replaceRow := container.NewBorder(nil, nil, nil, container.NewHBox(b.replaceBtn, b.replaceAllBtn), noScrollBars(b.replace))
 	b.root = container.NewVBox(newDivider(false),
 		inset(theme.SizeNameInnerPadding, theme.SizeNamePadding, container.NewVBox(findRow, replaceRow)))
 	b.root.Hide()

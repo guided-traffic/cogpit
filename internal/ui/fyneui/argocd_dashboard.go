@@ -72,7 +72,7 @@ func newArgoPanel(sh *shell) *argoPanel {
 	p.filter = newSearchEntry(sh)
 	p.filter.SetPlaceHolder("Filter activity…")
 	p.filter.OnChanged = func(string) { p.showActivity() }
-	head := container.NewBorder(nil, nil, nil, sized(sizeSearchWidth, "", p.filter))
+	head := container.NewBorder(nil, nil, nil, sized(sizeSearchWidth, "", noScrollBars(p.filter)))
 	p.root = inset(theme.SizeNameInnerPadding, theme.SizeNamePadding,
 		container.NewVBox(p.stripHead, newSpace(theme.SizeNameInnerPadding), p.strip, newSpace(theme.SizeNamePadding), actions, p.cards,
 			gapOf(groupGap), p.activityHead, head, p.activity))

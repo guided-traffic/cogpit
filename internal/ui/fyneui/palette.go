@@ -125,7 +125,7 @@ func newCmdPalette(sh *shell) *cmdPalette {
 	listBg.radius, listBg.stroke = theme.SizeNameInputRadius, colorHairline
 	list := container.NewStack(listBg, inset(theme.SizeNamePadding, theme.SizeNamePadding,
 		container.NewStack(p.list, container.NewVBox(inset(theme.SizeNameInnerPadding, theme.SizeNameInnerPadding, p.empty)))))
-	top := container.NewVBox(p.filter, newSpace(theme.SizeNamePadding))
+	top := container.NewVBox(noScrollBars(p.filter), newSpace(theme.SizeNamePadding))
 	bottom := container.NewVBox(newSpace(theme.SizeNamePadding), p.hint)
 	p.content = sized(sizePickerWidth, sizePickerHeight,
 		inset(theme.SizeNameInnerPadding, theme.SizeNameInnerPadding, container.NewBorder(top, bottom, nil, nil, list)))

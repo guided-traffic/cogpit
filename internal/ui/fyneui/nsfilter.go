@@ -75,7 +75,7 @@ func (tv *tableView) openNamespaces() {
 	f.sel = -1 // nothing highlighted until the user types or moves
 	f.fill()
 	if f.popup == nil || f.popup.Canvas != c {
-		f.popup = widget.NewPopUp(container.NewBorder(f.search, nil, nil, nil, f.scroll), c)
+		f.popup = widget.NewPopUp(container.NewBorder(noScrollBars(f.search), nil, nil, nil, f.scroll), c)
 	}
 	f.show()
 	if !tv.groupMode() && tv.sh.namespacesListable() {

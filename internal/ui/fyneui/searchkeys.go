@@ -1,7 +1,11 @@
 package fyneui
 
 import (
+	"image/color"
+
 	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
 )
 
@@ -77,4 +81,28 @@ func (e *searchEntry) leave() {
 		return
 	}
 	c.Unfocus()
+}
+
+// noScrollBars draws a single-line field without the scroll bar Fyne's Entry shows under its text
+// (the owner: a long view name made "Search kustomizations…" wider than the field, and a bar
+// appeared). The text still scrolls with the cursor; only the bar is gone, its sizes zero.
+func noScrollBars(field fyne.CanvasObject) fyne.CanvasObject {
+	return container.NewThemeOverride(field, &noBarTheme{app: fyne.CurrentApp()})
+}
+
+// noBarTheme is the app's theme with scroll bars of no size.
+type noBarTheme struct{ app fyne.App }
+
+func (t *noBarTheme) cur() fyne.Theme { return t.app.Settings().Theme() }
+
+func (t *noBarTheme) Color(n fyne.ThemeColorName, v fyne.ThemeVariant) color.Color {
+	return t.cur().Color(n, v)
+}
+func (t *noBarTheme) Font(s fyne.TextStyle) fyne.Resource     { return t.cur().Font(s) }
+func (t *noBarTheme) Icon(n fyne.ThemeIconName) fyne.Resource { return t.cur().Icon(n) }
+func (t *noBarTheme) Size(n fyne.ThemeSizeName) float32 {
+	if n == theme.SizeNameScrollBar || n == theme.SizeNameScrollBarSmall {
+		return 0
+	}
+	return t.cur().Size(n)
 }

@@ -21,17 +21,24 @@ import (
 // in the accent colour while on), and a regular expression that does not compile, or is longer
 // than engine.MaxFilterPattern, draws the field's border in the error colour and turns the ".*"
 // red, its tooltip saying why; the view then shows every row (engine/filteroptions.go).
+//
+// While the field holds text, a clear button (×) stands before the switches (the owner's ask): it
+// empties the field, which sends the empty search as typing it away does, and leaves the keyboard
+// in the field. The switches keep their state.
 
 // Tooltips of the toggles (Cogpit's wording).
 const (
 	tipMatchCase = "Match case"
 	tipRegex     = "Regular expression"
+	tipClear     = "Clear the search"
 )
 
 // searchToggles are the search field's two switches and its error border.
 type searchToggles struct {
 	tv               *tableView
 	matchCase, regex *tipButton
+	clear            *tipButton // shown while the field holds text
+	actions          *fyne.Container
 	ring             *errorRing
 	err              string // why the field's text filters nothing out; "" when it applies
 }
@@ -44,16 +51,27 @@ func newSearchToggles(tv *tableView) *searchToggles {
 	s.regex = newBareTipButton(tv.sh, nil, tipRegex, func() { s.toggle(true) })
 	s.regex.Text = ".*"
 	oneWidth(s.matchCase, s.regex) // one width, as the find bar's (VW3)
+	s.clear = newBareTipButton(tv.sh, theme.ContentClearIcon(), tipClear, s.clearSearch)
+	s.clear.Hide()
 	// Inset by three points from the field's border and two apart (Cogpit's look).
-	tv.search.ActionItem = container.New(layout.NewCustomPaddedLayout(3, 3, 0, 3),
-		container.New(layout.NewCustomPaddedHBoxLayout(2), s.matchCase, s.regex))
+	s.actions = container.New(layout.NewCustomPaddedHBoxLayout(2), s.clear, s.matchCase, s.regex)
+	tv.search.ActionItem = container.New(layout.NewCustomPaddedLayout(3, 3, 0, 3), s.actions)
 	s.ring.Hide()
 	return s
 }
 
+// clearSearch empties the field: OnChanged sends the empty search (searchChanged), and the
+// keyboard stays in the field for the next one.
+func (s *searchToggles) clearSearch() {
+	s.tv.search.SetText("")
+	if c := fyne.CurrentApp().Driver().CanvasForObject(s.tv.search); c != nil {
+		c.Focus(s.tv.search)
+	}
+}
+
 // field is the search entry with the error border over it.
 func (s *searchToggles) field() fyne.CanvasObject {
-	return container.NewStack(s.tv.search, s.ring)
+	return container.NewStack(noScrollBars(s.tv.search), s.ring)
 }
 
 // toggle flips one switch through ui.setFilter. The field's text goes along, and a debounced
@@ -85,6 +103,15 @@ func (s *searchToggles) toggle(regex bool) {
 func (s *searchToggles) sync() {
 	o := s.tv.sh.ui.FilterOptions
 	s.err = engine.FilterError(s.tv.search.Text, o)
+	if empty := s.tv.search.Text == ""; empty != s.clear.Hidden {
+		if empty {
+			s.clear.Hide()
+		} else {
+			s.clear.Show()
+		}
+		s.actions.Refresh()
+		s.tv.search.Refresh() // the text's room changes with the action item's width
+	}
 	setImportance(s.matchCase, o.MatchCase, false)
 	setImportance(s.regex, o.Regex, s.err != "")
 	s.regex.tip = tipRegex
