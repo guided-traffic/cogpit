@@ -1229,8 +1229,9 @@ leaves the window on its error page: Cogpit never switches clusters by itself
 **The error page** ([D-114](decisions.md#d-114-a-failed-connects-error-page-and-its-stages)):
 "Could not connect to <cluster>", the cause under the stage it failed in, and every stage with a
 tick, a cross, a ring (not reached) or a dash (skipped). **Connect Again** retries; **Show Connection
-Updates** opens the [connection log](#connection-updates-the-connection-log). Agents read
-`ui_state`'s `connection.error` and `connectFailure`.
+Updates** opens the [connection log](#connection-updates-the-connection-log). Every text on the page
+is selectable (drag, double click, ⌘C). Agents read `ui_state`'s `connection.error` and
+`connectFailure`.
 
 | Stage | Says |
 |---|---|
@@ -1361,7 +1362,8 @@ menu, for any context.
 - A failure adds its class, the error chain, the limit a timeout hit, and a failed login program's
   standard error, scrubbed of tokens and passwords, at most 4 KiB.
 - Each connect shows its stages, as the [error page](#several-clusters-connected) does.
-- The open dialog follows new lines; **Copy** copies every attempt as text.
+- The open dialog follows new lines; every line is selectable (drag, double click, ⌘C), **Copy**
+  copies every attempt as text.
 - Agents read it with `cluster_connectLog`.
 
 ### Connection Diagnostics: what the requests ran into

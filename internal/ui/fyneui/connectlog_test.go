@@ -156,7 +156,7 @@ func TestConnectLogDialogEmpty(t *testing.T) {
 	if len(rows) != 1 {
 		t.Fatalf("%d rows", len(rows))
 	}
-	if p, ok := rows[0].(*paragraph); !ok || !strings.HasPrefix(p.text, "Nothing was recorded for "+logCtx+" in the last 7 days") {
+	if s, ok := rows[0].(*selParagraph); !ok || !strings.HasPrefix(s.p.text, "Nothing was recorded for "+logCtx+" in the last 7 days") {
 		t.Errorf("the empty state: %#v", rows[0])
 	}
 }

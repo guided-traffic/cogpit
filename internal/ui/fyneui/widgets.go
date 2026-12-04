@@ -576,6 +576,8 @@ type paragraph struct {
 	width float32 // the wrap width; the paragraph's minimum width
 	hard  bool    // a word wider than width breaks at any character (wrapFlow): a digest has no space
 	names bool    // a name: a word wider than width breaks after - . _ / first (wrapName)
+	// center centres each line in the paragraph's width: a tagline under a title. Not with mutedFrom.
+	center bool
 	// mutedFrom, when above 0, is the byte offset at which the text turns muted (colorMuted), wrapped
 	// as the whole text is: a context's source label in a dialog's Context row (AW7, contextValue).
 	// Not with names.
@@ -617,12 +619,22 @@ func (r *paragraphRenderer) MinSize() fyne.Size {
 	return fyne.NewSize(r.p.width, float32(r.rows)*r.lineHeight())
 }
 
-func (r *paragraphRenderer) Layout(fyne.Size) {
+func (r *paragraphRenderer) Layout(size fyne.Size) {
 	h := r.lineHeight()
 	for i, l := range r.lines {
-		l.Move(fyne.NewPos(r.at[i].x, float32(r.at[i].row)*h))
-		l.Resize(l.MinSize())
+		ms := l.MinSize()
+		l.Move(fyne.NewPos(r.at[i].x+r.p.lineShift(ms.Width, size.Width), float32(r.at[i].row)*h))
+		l.Resize(ms)
 	}
+}
+
+// lineShift is how far right a line of width w starts in a paragraph box wide: half the room it
+// leaves when the paragraph centres its lines, else nothing.
+func (p *paragraph) lineShift(w, box float32) float32 {
+	if !p.center || p.mutedFrom > 0 {
+		return 0
+	}
+	return max(0, (max(box, p.width)-w)/2)
 }
 
 func (r *paragraphRenderer) Refresh() {

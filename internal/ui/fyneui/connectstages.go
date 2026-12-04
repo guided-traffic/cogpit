@@ -76,8 +76,9 @@ func stageDetail(st engine.ConnectStage) string {
 	return text
 }
 
-// stageRows are the rows of stages, each wrapped to width.
-func stageRows(stages []engine.ConnectStage, width float32) []fyne.CanvasObject {
+// stageRows are the rows of stages, each wrapped to width; their names and details are selectable,
+// and copied copies a selection.
+func stageRows(stages []engine.ConnectStage, width float32, copied func(string)) []fyne.CanvasObject {
 	th := fyne.CurrentApp().Settings().Theme()
 	iconW := th.Size(theme.SizeNameInlineIcon) + th.Size(theme.SizeNamePadding)
 	out := make([]fyne.CanvasObject, 0, len(stages))
@@ -89,8 +90,9 @@ func stageRows(stages []engine.ConnectStage, width float32) []fyne.CanvasObject 
 		if st.Result == stageFailed {
 			fg = colorStatusError
 		}
-		detail := newParagraph(stageDetail(st), fg, max(width-iconW, 80))
-		r := &stageRow{stage: st, obj: container.NewBorder(nil, nil, container.NewVBox(icon), nil, container.NewVBox(name, detail))}
+		detail := newSelParagraph(newParagraph(stageDetail(st), fg, max(width-iconW, 80)), theme.ColorNameSelection, copied)
+		r := &stageRow{stage: st, obj: container.NewBorder(nil, nil, container.NewVBox(icon), nil,
+			container.NewVBox(newSelLine(name, nil, copied), detail))}
 		r.ExtendBaseWidget(r)
 		out = append(out, r)
 	}
@@ -99,9 +101,9 @@ func stageRows(stages []engine.ConnectStage, width float32) []fyne.CanvasObject 
 
 // connectLogStages is a connect's stages in Connection Updates: their rows under the attempt's
 // header, above its lines, on a plate.
-func connectLogStages(stages []engine.ConnectStage, width float32) fyne.CanvasObject {
+func connectLogStages(stages []engine.ConnectStage, width float32, copied func(string)) fyne.CanvasObject {
 	th := fyne.CurrentApp().Settings().Theme()
-	rows := stageRows(stages, width-2*th.Size(theme.SizeNameInnerPadding))
+	rows := stageRows(stages, width-2*th.Size(theme.SizeNameInnerPadding), copied)
 	return container.NewVBox(newSpace(theme.SizeNamePadding), plateOf(container.NewVBox(rows...)), newSpace(theme.SizeNamePadding))
 }
 

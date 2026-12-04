@@ -77,9 +77,27 @@ func (s *selParagraph) DragEnd() {
 	}
 }
 
+// setText shows another text: the selection goes and the lines wrap anew.
+func (s *selParagraph) setText(t string) {
+	if t == s.p.text {
+		return
+	}
+	s.p.text = t
+	s.anchor, s.caret = 0, 0
+	s.wrap()
+	s.p.Refresh()
+	s.Refresh()
+}
+
+// shift is how far right the paragraph draws line l: a centred paragraph's lines start inside it.
+func (s *selParagraph) shift(l pline) float32 {
+	size, _ := s.metrics()
+	return s.p.lineShift(fyne.MeasureText(l.text, size, s.p.style).Width, s.Size().Width)
+}
+
 // wrap breaks the text as the paragraph does, a paragraph of the text at a time, so that it knows
-// which line ends where the text has a line break. The text and its width are the paragraph's for
-// good, so it wraps once.
+// which line ends where the text has a line break. The width is the paragraph's for good, so it
+// wraps again only when the text changes (setText).
 func (s *selParagraph) wrap() {
 	p := s.p
 	size := fyne.CurrentApp().Settings().Theme().Size(p.size)
@@ -128,6 +146,7 @@ func (s *selParagraph) offset(pt fyne.Position) int {
 	}
 	size, lineH := s.metrics()
 	l := s.lines[max(0, min(int(pt.Y/lineH), len(s.lines)-1))]
+	pt.X -= s.shift(l)
 	runes := []rune(l.text)
 	width := func(k int) float32 { return fyne.MeasureText(string(runes[:k]), size, s.p.style).Width }
 	if pt.X <= 0 {
@@ -193,7 +212,7 @@ func (r *selParagraphRenderer) Layout(size fyne.Size) {
 			x2 += fyne.MeasureText(" ", textSize, s.p.style).Width
 		}
 		hl.FillColor = themeColor(th, s.selColor)
-		hl.Move(fyne.NewPos(x1, float32(i)*lineH))
+		hl.Move(fyne.NewPos(x1+s.shift(l), float32(i)*lineH))
 		hl.Resize(fyne.NewSize(x2-x1, lineH))
 		hl.Show()
 	}
