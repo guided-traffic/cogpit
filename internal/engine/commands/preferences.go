@@ -62,7 +62,7 @@ type preferencesSetParams struct {
 	// IntegrationDefaults: the integrations of clusters without a choice of their own (engine/integrations.go, D-76).
 	IntegrationDefaults map[string]bool `json:"integrationDefaults,omitempty" jsonschema:"the default for new clusters: integrations on (true) or off (false), by name (metrics-server, prometheus, alertmanager, trivy, kyverno), what the window's question about a new cluster's integrations turns on when the user answers Use my default integrations, and what a session that does not ask (the CLI's) reads; the window reads nothing of a cluster without a choice before its question is answered. Those left out stay as they are (default: every one on); preferences.integrationsOff reads back the ones off. GUI only: refused to agents and the CLI, on (true) and off (false) alike: the default is what the user's Use my default integrations turns on, which is the user's, in Cogpit's window"`
 	// DebugImage: the image Debug offers for a pod's debug container (engine/debugcontainer.go, D-102).
-	DebugImage *string `json:"debugImage,omitempty" jsonschema:"the image Debug (pod_debug) offers for a pod's debug container, best pinned by digest (repository:tag@sha256:...); empty: Cogpit's default, nicolaka/netshoot:v0.16 pinned by digest. Agents and the CLI may only reset it (an empty string): setting one is the user's, in Cogpit's window"`
+	DebugImage *string `json:"debugImage,omitempty" jsonschema:"the image Debug (pod_debug) offers for a pod's debug container, best pinned by digest (repository:tag@sha256:...); empty: Cogpit's default, nicolaka/netshoot pinned by digest. Agents and the CLI may only reset it (an empty string): setting one is the user's, in Cogpit's window"`
 	// MixedEnvironments: which tabs the tab bar shows (engine/navscope.go TabsShown, GW11).
 	MixedEnvironments *bool `json:"mixedEnvironments,omitempty" jsonschema:"whether the tab bar shows the open tabs of every cluster side by side (true), or only the shown cluster's, the one the status bar and the navigator name (false, the default); ui_state's tabs list every tab either way"`
 	// ReduceMotion: whether the window slides (fyneui/navigator_slide.go).
@@ -144,7 +144,7 @@ func registerPreferences(g *registrar) {
 			"(checkForUpdates) and on which channel (updateChannel), whether the next start restores the last session " +
 			"(restoreSession: its tabs and connections), the integrations off for clusters without a choice of their own " +
 			"(integrationsOff, the default for new clusters; absent: every one on), the image Debug offers for a pod's debug " +
-			"container (debugImage; empty: Cogpit's default, nicolaka/netshoot:v0.16 pinned by digest), whether the tab bar shows " +
+			"container (debugImage; empty: Cogpit's default, nicolaka/netshoot pinned by digest), whether the tab bar shows " +
 			"every cluster's tabs (mixedEnvironments), whether the window switches at once instead of sliding (reduceMotion), " +
 			"whether the navigator leaves out Replication Controllers and Endpoints (hideOutdatedObjects), " +
 			"whether a drawer lists the objects that point at its object (backReferences), " +
