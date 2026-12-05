@@ -289,9 +289,21 @@ func runRollback(ctx context.Context, s *engine.Session, p rollbackParams) (any,
 }
 
 func runUninstall(ctx context.Context, s *engine.Session, p refParams) (any, error) {
-	w, ref, obj, err := releaseTarget(ctx, s, p.Ref)
+	ref, err := uninstallRelease(ctx, s, p.Ref)
 	if err != nil {
 		return nil, err
+	}
+	userToast(s, engine.LevelInfo, "Release "+ref.Name+" uninstalled")
+	return HelmResult{Ref: ref, Action: "uninstalled"}, nil
+}
+
+// uninstallRelease uninstalls one release, bound to the revision the user confirmed and
+// journalled before the SDK runs (D-11): helm.release.uninstall's and each step of
+// helm.release.uninstallMany's. It returns the resolved release.
+func uninstallRelease(ctx context.Context, s *engine.Session, target model.ObjectRef) (model.ObjectRef, error) {
+	w, ref, obj, err := releaseTarget(ctx, s, target)
+	if err != nil {
+		return ref, err
 	}
 	op := engine.PendingHelmOp{
 		Context: ref.Context, Namespace: ref.Namespace, Release: ref.Name, Action: engine.HelmUninstall,
@@ -300,11 +312,7 @@ func runUninstall(ctx context.Context, s *engine.Session, p refParams) (any, err
 	err = runHelmOp(ctx, s, op, fmt.Sprintf("Uninstalling release %s…", ref.Name), "", func(ctx context.Context) error {
 		return w.UninstallRelease(ctx, ref.Namespace, ref.Name, helm.ReleaseStorage(obj))
 	})
-	if err != nil {
-		return nil, err
-	}
-	userToast(s, engine.LevelInfo, "Release "+ref.Name+" uninstalled")
-	return HelmResult{Ref: ref, Action: "uninstalled"}, nil
+	return ref, err
 }
 
 // runHelmOp records an action, runs it with a panic boundary (D-11), and records its outcome.

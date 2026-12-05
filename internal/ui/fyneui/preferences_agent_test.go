@@ -3,6 +3,7 @@ package fyneui
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"slices"
 	"strings"
@@ -559,13 +560,17 @@ func TestAgentPreferencesConnectionTest(t *testing.T) {
 	}
 }
 
+// llmWord finds "LLM" as a word of a command id ("chat.setLLM", "agent.llmKey"), not the letters
+// inside another word ("helm.release.uninstallMany").
+var llmWord = regexp.MustCompile(`LLM|Llm|(^|[._-])llm`)
+
 // TestAgentPreferencesNotACommand: nothing on the page is a registry command: an agent cannot set
 // a connection, its key or its private mark.
 func TestAgentPreferencesNotACommand(t *testing.T) {
 	sh, _, _, _ := agentPrefsShell(t, ThemeDark)
 	for _, c := range sh.eng.Registry().Commands() {
 		id := strings.ToLower(c.ID)
-		if strings.Contains(id, "connection") || strings.Contains(id, "llm") || (strings.HasPrefix(id, "chat.") && id != "chat.toggle") {
+		if strings.Contains(id, "connection") || llmWord.MatchString(c.ID) || (strings.HasPrefix(id, "chat.") && id != "chat.toggle") {
 			t.Errorf("command %s reaches the chat's connections", c.ID)
 		}
 	}

@@ -75,6 +75,7 @@ func TestRowKeysAreK9ss(t *testing.T) {
 		{[]string{"deployments", "statefulsets"}, "r", "workload.restartMany"},
 		{[]string{"pods"}, "Ctrl+D", "object.deleteMany"},
 		{[]string{"portforwards"}, "Delete", "portforward.removeMany"},
+		{[]string{"helmreleases"}, "Delete", "helm.release.uninstallMany"},
 	} {
 		got := commandIDs(r.RowKeySelectionActions(tc.kinds, tc.key))
 		if len(got) == 0 || got[0] != tc.want {

@@ -12,10 +12,11 @@ import (
 
 // Actions on a selection, within the call or as a background job: Delete (object.deleteMany),
 // Restart (workload.restartMany), the Flux actions but Reconcile with Source (flux.reconcileMany,
-// suspendMany, resumeMany, resetMany; Reconcile with Source is always a job, fluxsourcejob.go) and
-// Argo CD's Sync and Refresh (argocd.application.syncMany, refreshMany). Each asks for its
-// confirmation as before, in Dispatch, before it runs; then it acts on the objects the user
-// confirmed, one after the other, each bound to its confirmed UID.
+// suspendMany, resumeMany, resetMany; Reconcile with Source is always a job, fluxsourcejob.go),
+// Argo CD's Sync and Refresh (argocd.application.syncMany, refreshMany) and the Helm releases'
+// Delete (helm.release.uninstallMany). Each asks for its confirmation as before, in Dispatch, before
+// it runs; then it acts on the objects the user confirmed, one after the other, each bound to its
+// confirmed UID.
 //
 // At most engine.DirectSelection objects (10) run within the call and return what was done and
 // what was not, as before. More run as a job (engine.StartJob): the command returns at once with
@@ -29,8 +30,9 @@ import (
 //
 // A crash ends the job like a stop, and what it wrote stays (D-11, jobs.go): each object's action
 // is one request (Argo CD's Sync at most argoSyncAttempts of the same write), so no object is left
-// half-done, only objects done and objects not attempted, which the lists show; each command's
-// comment says why that is harmless for it.
+// half-done, only objects done and objects not attempted, which the lists show; a Helm release's
+// uninstall is several, journalled as one release's is, so the one under way is offered for
+// finishing on the next connect. Each command's comment says why that is harmless for it.
 
 // jobManyDescription tells agents how an action on a selection returns.
 var jobManyDescription = fmt.Sprintf("Up to %[1]d objects: returns what was done, or an error that names what was "+
