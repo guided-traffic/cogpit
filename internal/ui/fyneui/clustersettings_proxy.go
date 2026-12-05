@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The proxy settings (G13; engine/proxy.go): a cluster's Settings › Proxy, one field for the
+// The proxy settings (engine/proxy.go): a cluster's Settings › Proxy, one field for the
 // proxy of its API traffic (Lens's page, captured: one field with the placeholder
 // "http://<address>:<port>"), and Preferences › Proxy, the proxy of the traffic that is no
 // cluster's (Lens's Preferences have an HTTP proxy for it; the section's place and wording are

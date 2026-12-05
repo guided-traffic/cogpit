@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The Helm Install dock tab (G11, architecture §8): a chart's values.yaml from its repository in
+// The Helm Install dock tab (architecture §8): a chart's values.yaml from its repository in
 // an editor whose text lives in the engine (editor.get, editor.setText, as a Helm Upgrade tab's),
 // with the chart, its version and the versions the repository lists on the tab (DockTab.HelmInstall).
 // Opening the tab downloads the chart's archive (checked against the index's digest) and keeps it

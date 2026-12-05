@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// Kyverno (D-79; beyond-lens › Integrations; the owner: "ich will an den K8S-Objekten sehen wenn
+// Kyverno (D-79; the owner: "ich will an den K8S-Objekten sehen wenn
 // sie gegen eine Policy verstoßen die auf Audit läuft"; his answer: fails of Enforce policies on
 // objects that existed before count too). While the integration is on for a connected cluster,
 // Cogpit reads the policy reports Kyverno writes (wgpolicyk8s.io/v1alpha2 PolicyReports and

@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The cluster Overview's Pods chart with Prometheus's history (G12): kube-state-metrics' counts
+// The cluster Overview's Pods chart with Prometheus's history: kube-state-metrics' counts
 // before the page opened, then the cache's.
 
 // podsHistory is a Prometheus with the cluster's history: CPU and memory (counting two machines

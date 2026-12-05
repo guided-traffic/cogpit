@@ -93,7 +93,7 @@ func openPromSettings(t *testing.T, mode ThemeMode, set engine.PrometheusSetting
 	return sh, pf, q, sh.settings.prom
 }
 
-// Cluster Settings › Metrics shows the Prometheus's fields on the page (G12): the query format and
+// Cluster Settings › Metrics shows the Prometheus's fields on the page: the query format and
 // the empty-container filter, the service address (empty: found by name) with the Prometheus in use
 // under it and HTTPS, the path prefix for an address only. Each change sets the whole setting at
 // once (a text field after the typing pause); a refusal shows under the address; an agent's change

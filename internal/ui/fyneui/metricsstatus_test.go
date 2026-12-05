@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The source row under the drawer's charts and each chart's variant as engine state (G12, owner,
+// The source row under the drawer's charts and each chart's variant as engine state (owner,
 // evening). The providers' states are canned as the engine reports them.
 
 // bothAnswering is the normal case: Prometheus gives the history (and the network and the

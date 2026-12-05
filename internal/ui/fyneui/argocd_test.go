@@ -20,7 +20,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// The Argo CD section in the window (G23) against the real engine and commands over an in-memory
+// The Argo CD section in the window against the real engine and commands over an in-memory
 // cluster with Argo CD's definitions (no Argo CD runs): the navigator's group following the
 // definitions, the Dashboard's panel and its actions, the Sync and Refresh dialogs, and renders of
 // the Dashboard, the Applications list and an Application's drawer. Every name is made up.

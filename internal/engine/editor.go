@@ -14,7 +14,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Editor tabs (G9). An Edit tab edits one object as YAML; a Create resource tab holds YAML for
+// Editor tabs. An Edit tab edits one object as YAML; a Create resource tab holds YAML for
 // new objects. The engine keeps each tab's text and, for an Edit tab, the version of the object the
 // edit is based on: the resourceVersion that every apply carries as its precondition. The base
 // comes from the cache when the tab opens and moves only when an apply succeeds or the server

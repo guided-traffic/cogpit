@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/helm"
 )
 
-// A Helm Upgrade tab's chart versions from the user's chart repositories (G11, D-29, architecture
+// A Helm Upgrade tab's chart versions from the user's chart repositories (D-29, architecture
 // §8): the release's chart is looked up by name in the index of every repository of Helm's
 // repositories file, as Cogpit holds it (a download that runs is not waited for). Without one the tab offers the
 // release's own version only, as before; with one its picker offers that repository's versions and

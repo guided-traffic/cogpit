@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Selections (ui-parity › Tables, G5, G7, G9). UIState.Selected is the open view's selection, the
+// Selections. UIState.Selected is the open view's selection, the
 // checked rows, which ui.select sets for the user (the row checkboxes, the header's checkbox, ⌘- and
 // ⇧-click) and for agents alike, so both see and drive the same selection; each view keeps its own,
 // remembered by the tab while another view is shown (selectionmemory.go). An action on a selection
@@ -30,14 +30,14 @@ const ParamRefs = "refs"
 
 // MaxSelection is the most objects one action on a selection takes (Cogpit's bound, inferred;
 // the owner confirmed it for Delete, A72): 500 deletes take about 100 seconds at the cluster
-// connection's 5 requests per second. Since G4 a selection of more than DirectSelection objects
+// connection's 5 requests per second. A selection of more than DirectSelection objects
 // runs as a background job whose dock tab shows its progress and can be cancelled; the bound stays,
 // the confirmation listing every object (the lead's decision for the owner to confirm).
 const MaxSelection = 500
 
 // DirectSelection is the most objects an action on a selection acts on within its call, returning
 // what it did as one object's action does; a larger selection runs as a background job (jobs.go)
-// and the command returns at once with the job's tab (G4; the lead's decision for the owner to
+// and the command returns at once with the job's tab (the lead's decision for the owner to
 // confirm). Ten is the cluster connection's burst of requests (cluster.DefaultBurst): up to ten go
 // out at once and end within about a second on a healthy connection, a toast saying how they went;
 // beyond it the connection's 5 requests per second spread them over seconds to minutes, which the

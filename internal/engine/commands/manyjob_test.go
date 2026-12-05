@@ -15,8 +15,8 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// Actions on a selection of more than engine.DirectSelection objects run as background jobs (G4,
-// manyjob.go).
+// Actions on a selection of more than engine.DirectSelection objects run as background jobs
+// (manyjob.go).
 
 // jobIn returns a job tab's job as the UI state holds it.
 func jobIn(s *engine.Session, id string) *engine.JobTab {
@@ -49,7 +49,7 @@ func manyServices(t *testing.T, h *harness, n int) []model.ObjectRef {
 	return refs
 }
 
-// TestDeleteManyAsAJob (G4): Delete of more than ten selected objects asks once, as before, then
+// TestDeleteManyAsAJob: Delete of more than ten selected objects asks once, as before, then
 // returns at once with a job's dock tab whose steps are the objects: the window and agents see
 // each object's progress (a step under way, the counts), a failure stays that object's while the
 // others go on, the outcome counts both, the deleted objects leave the selection and a toast says
@@ -122,7 +122,7 @@ func TestDeleteManyAsAJob(t *testing.T) {
 	})
 }
 
-// TestDeleteManyJobCancelled (G4): an agent's Delete of more than ten objects is confirmed by the
+// TestDeleteManyJobCancelled: an agent's Delete of more than ten objects is confirmed by the
 // user and runs as a job; job.cancel (any origin, here an agent) lets the request under way finish
 // and attempts none after it; the outcome says who cancelled it, what was deleted and what was
 // not; the audit log has the command's "requested" and "done" lines and the job's "ended" line.
@@ -212,7 +212,7 @@ func manyDeployments(t *testing.T, h *harness, n int) []model.ObjectRef {
 	return refs
 }
 
-// TestRestartManyDirectOrJob (G4): Restart of at most ten workloads returns what it restarted, as
+// TestRestartManyDirectOrJob: Restart of at most ten workloads returns what it restarted, as
 // before; of eleven it starts a job, which restarts each bound to its confirmed UID: one created
 // again under its name while the user was asked fails its step, the others are restarted.
 func TestRestartManyDirectOrJob(t *testing.T) {
@@ -272,7 +272,7 @@ func TestRestartManyDirectOrJob(t *testing.T) {
 	}
 }
 
-// TestFluxManyAsAJob (G4): Reconcile of more than ten Flux objects runs as a job of the objects it
+// TestFluxManyAsAJob: Reconcile of more than ten Flux objects runs as a job of the objects it
 // applies to; a suspended one is left out before, as within a call.
 func TestFluxManyAsAJob(t *testing.T) {
 	src := fluxSource()
@@ -298,7 +298,7 @@ func TestFluxManyAsAJob(t *testing.T) {
 	}
 }
 
-// TestArgoManyAsAJob (G4): Sync of more than ten Applications runs as a job; one with an
+// TestArgoManyAsAJob: Sync of more than ten Applications runs as a job; one with an
 // operation under way fails its own step, the others are synced.
 func TestArgoManyAsAJob(t *testing.T) {
 	h := newArgoHarness(t)

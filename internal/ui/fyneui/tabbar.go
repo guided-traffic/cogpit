@@ -16,8 +16,8 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The tab bar of cluster views above the workspace, right of the navigator (ui-parity › Layout;
-// the tabs are engine state, engine/tabs.go). Captured from Lens Desktop: a tab reads "<view> -
+// The tab bar of cluster views above the workspace, right of the navigator (the tabs
+// are engine state, engine/tabs.go). Captured from Lens Desktop: a tab reads "<view> -
 // <context>" with the cluster's icon and a close button, the preview tab's title is italic (that
 // italic means preview is inferred), hovering a tab shows its full title; a single click in the
 // navigator opens a preview tab, a double click or ⇧↵ a fixed tab. Cogpit's defaults (inferred, not
@@ -36,7 +36,7 @@ import (
 //     der Leuchtstreifen sollten immer dargestellt werden");
 //   - the shortcuts are main-menu items of the View menu, so they work whatever has the focus:
 //     ⌘W, ⌘⌥→ and ⌘⌥←, ⌘1–⌘8 and ⌘9 (the last tab), ⌃- and ⌃⇧-; on Windows and Linux they are the
-//     Ctrl forms of the same keys, not Lens's Ctrl+PageUp/PageDown and Alt+←/→ (G22);
+//     Ctrl forms of the same keys, not Lens's Ctrl+PageUp/PageDown and Alt+←/→;
 //   - a tab dragged along the bar moves there (ui.tab.move; stripdrag.go, the owner's GW4), and
 //     ⌘⌥⇧← and ⌘⌥⇧→ (View › Move Tab Left and Right) move the active tab one place.
 //

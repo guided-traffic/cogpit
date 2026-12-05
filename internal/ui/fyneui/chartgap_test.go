@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// A chart's line breaks at a gap (G12: a drawer's chart kept after it closed, reopened ten minutes
+// A chart's line breaks at a gap (a drawer's chart kept after it closed, reopened ten minutes
 // later): no line across the time nobody measured; a point alone is a dot.
 
 func pointsEvery(start time.Time, n int, step time.Duration) []chartPoint {

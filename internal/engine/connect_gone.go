@@ -8,7 +8,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// A connect still running when its context leaves Cogpit (G5, G13): its
+// A connect still running when its context leaves Cogpit: its
 // kubeconfig file is gone, or its source was removed, while the connect waited for the cluster.
 // The watcher (closeTabsOfGoneFiles) and the removal (closeTabsOfSource) close the context's tabs
 // but leave UIState.Context alone while a connect holds it, so that the connect's end has the say:

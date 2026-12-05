@@ -1,4 +1,4 @@
-// Package agent is Cogpit's built-in agent (D-10, M12, architecture §7): it implements
+// Package agent is Cogpit's built-in agent (D-10, architecture §7): it implements
 // engine.ChatAgent, the chat the window shows. It talks to an OpenAI-compatible Chat Completions
 // endpoint (LM Studio, LiteLLM, Open WebUI, or another compatible server) with streaming and tool
 // calling, and runs the model's tool calls as the registry's commands through Session.Dispatch with

@@ -72,7 +72,7 @@ const (
 	// DefaultProviderRetry is how long a provider that failed a request while in use is left
 	// alone while the other one serves its part; then it is asked again, and serves again when it
 	// answers. A provider that nothing can stand in for is asked again at the next poll.
-	// Cogpit's choice (G12): the list interval, so a list asks the failed one once per poll.
+	// Cogpit's choice: the list interval, so a list asks the failed one once per poll.
 	DefaultProviderRetry = time.Minute
 	// DefaultRequestTimeout bounds one poll.
 	DefaultRequestTimeout = 20 * time.Second
@@ -600,7 +600,7 @@ func (s *Subscription) SetWindows(windows ...time.Duration) {
 
 // SetWants tells the hub which series beyond CPU and memory the subscriber's charts show: the
 // network and the filesystem, which only Prometheus has. They are asked for only while a chart
-// shows them (G12: proposed by the lead, not decided by the owner): once over the chart's range
+// shows them (proposed by the lead, not decided by the owner): once over the chart's range
 // when one starts showing them, then at the range's step. A change makes the scope poll at once.
 func (s *Subscription) SetWants(w Want) {
 	if s == nil {

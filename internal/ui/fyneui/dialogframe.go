@@ -12,7 +12,7 @@ import (
 
 // dialogFrame is a dialog as Fyne's dialog package draws one (a modal pop-up, the title at its top
 // left, the content, the buttons centred under it), built by Cogpit for two things Fyne's cannot do
-// (the owner's gate walk, GW2 and GW6; D-104):
+// (the owner's walk, GW2 and GW6; D-104):
 //
 //   - A title that names an object in the one form, "Scale Deployment → gate-web", without a wide
 //     gap after the arrow. Fyne's title is one text, shaped as one run: the arrow comes from Fyne's

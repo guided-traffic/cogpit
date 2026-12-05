@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// What the user arranged in the window survives a restart (D-41, G5, G13): the tab bar's tabs and
+// What the user arranged in the window survives a restart (D-41): the tab bar's tabs and
 // the tables' column layout are kept in WorkspaceFile under Cogpit's configuration directory,
 // owner-only (0600 in a 0700 directory) and replaced atomically (writePrivateFile), written a
 // moment after they stop changing (WorkspaceDelay, at least every workspaceMaxWait while they keep

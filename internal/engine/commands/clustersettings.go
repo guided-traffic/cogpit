@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Cluster settings (G13; engine/clustersettings.go): what the user sets for one context in Cogpit,
+// Cluster settings (engine/clustersettings.go): what the user sets for one context in Cogpit,
 // the Cluster Settings page (⌘⇧,): its display name and icon (a colour of the theme's accent
 // palette, or an uploaded image), and its terminals' working directory and kubectl namespace.
 // Every command changes only Cogpit's own cluster settings file (and its icons folder), never a

@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/ui/fyneui/termview"
 )
 
-// Older lines in a logs tab (ui-parity › Logs, "Load older lines when scrolling up"): a row above
+// Older lines in a logs tab: a row above
 // the lines reads "Load older lines" while the tab may not hold its containers' whole logs.
 // Selecting it dispatches logs.loadOlder, which an agent may call too; the tab follows the
 // request in the engine's state (LogOptions.LoadOlder) by asking the engine for the lines before

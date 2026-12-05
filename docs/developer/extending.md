@@ -7,9 +7,8 @@ Ordered checklists. Packages and layers: [architecture §2](architecture.md#2-re
 
 ## Adding a command
 
-1. **Id:** the one in the action's row in [`resource-parity.md`](../parity/resource-parity.md) or
-   [`ui-parity.md`](../parity/ui-parity.md); without one, `<kind-or-area>.<action>` in lowerCamelCase
-   segments (`statefulset.restart`, `cluster.disconnect`), added to the row in the same change.
+1. **Id:** `<kind-or-area>.<action>` in lowerCamelCase segments (`statefulset.restart`,
+   `cluster.disconnect`), next to the ids of its area in [`commands.md`](commands.md).
 2. **Logic** in the lowest package that fits, with its unit tests: row and status rules in `model`,
    API calls in `cluster`, Helm in `helm`. Reuse `k8s.io/kubectl` where kubectl has the behaviour
    (the drain runs `k8s.io/kubectl/pkg/drain`, [`cluster/nodes.go`](../../internal/cluster/nodes.go)),
@@ -115,8 +114,8 @@ Ordered checklists. Packages and layers: [architecture §2](architecture.md#2-re
       may keep, in `windowKeys` ([`menukeys.go`](../../internal/ui/fyneui/menukeys.go);
       [keys](architecture.md#keys)).
 11. **Docs:** regenerate the table in [`commands.md`](commands.md) with `go run ./hack/readmecmds`
-    (never by hand); flip the parity row and update [`gaps.md`](../parity/gaps.md); `make parity`
-    checks the row and the numbers it feeds.
+    (never by hand); describe what the user sees in [`usage.md`](usage.md); remove the item from
+    [`ROADMAP.md`](../../ROADMAP.md) when the command closes it.
 
 ## Adding an integration (what Lens calls an extension)
 
@@ -153,8 +152,9 @@ an `engine.Integration`: [architecture §4.7](architecture.md#47-integrations-d-
 Without a profile a built-in kind has no view and a custom kind a generic one
 ([architecture › Packages](architecture.md#packages)); a profile makes a kind match Lens.
 
-1. Take the columns, status rules and actions from the kind's row in
-   [`resource-parity.md`](../parity/resource-parity.md).
+1. Take the columns, status rules and actions from the kind's view in Lens Desktop where it has
+   one (observed, never copied: [D-12](decisions.md#d-12-parity-sources)), else from `kubectl get`'s
+   columns and the kind's status conditions.
 2. Add `internal/model/kinds/<kind>.go` ([`model/profile.go`](../../internal/model/profile.go) has
    the fields): `Columns` (id, title, type, default visibility), `Cells` (each cell's text and sort
    key, the row's status token), `Fields` (what agents search by with `resources_find`:
@@ -185,8 +185,7 @@ Without a profile a built-in kind has no view and a custom kind a generic one
    (`checkStatusTexts(t, []statusText{…})`), so that adding a kind edits no shared test table.
 5. Cells that name another object carry a link (`linkTo`; `namespaceCell` links the namespace); a
    view with Lens's warning icon has `warningColumn` right after Name, filled with `warningCell`
-   ([`common.go`](../../internal/model/kinds/common.go)). Mark a rule not captured from Lens as
-   inferred in the parity row.
+   ([`common.go`](../../internal/model/kinds/common.go)).
 6. Register it: one line in `builtin` in [`kinds.go`](../../internal/model/kinds/kinds.go); the
    profile names its group, version and resource, and `TestBuiltinProfiles` checks what every
    built-in profile must have. Discovery decides at runtime whether the cluster serves it; versions

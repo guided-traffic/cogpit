@@ -12,7 +12,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// History that outlives a closed drawer (G12): the hub keeps a closed drawer's CPU and memory
+// History that outlives a closed drawer: the hub keeps a closed drawer's CPU and memory
 // series, bounded by age, by charts and by points, and hands them back to the next drawer of the
 // object.
 

@@ -10,7 +10,7 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-// Cogpit's own title bar on macOS (ui-parity › Layout, owner requirement): no standard title bar
+// Cogpit's own title bar on macOS (owner requirement): no standard title bar
 // above Cogpit's top bar; the top bar reaches into the title bar's area, the logo beside the window
 // buttons, and the window is dragged by Cogpit's bar and zoomed or minimised by a double click on
 // it, as the user's "double-click a window's title bar to" setting says. The AppKit side is

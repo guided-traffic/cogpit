@@ -11,8 +11,8 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// A context's link (cluster.links, cluster.remove; the clusters' menus' "Remove from Cogpit…",
-// ui-parity › Clusters). Cogpit reaches a context through Cogpit's link to a kubeconfig file or
+// A context's link (cluster.links, cluster.remove; the clusters' menus' "Remove from Cogpit…").
+// Cogpit reaches a context through Cogpit's link to a kubeconfig file or
 // folder, a kubeconfig source (kubeconfigs.go); removing a cluster from Cogpit removes that link
 // and never edits or deletes a kubeconfig file. A file the user added is unlinked that way, and
 // with it every context the file defines. The rules (Cogpit's defaults; Lens's own rule is not

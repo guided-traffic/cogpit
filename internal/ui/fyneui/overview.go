@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The Workloads Overview's upper part (resource-parity › Workloads › Overview, captured): one link
+// The Workloads Overview's upper part (as Lens's, captured): one link
 // per workload kind with its count and a health bar, in two columns. The engine builds the model
 // from the cache (workloads.overview); the events below are the page's table, which the table view
 // shows as it shows any view's.

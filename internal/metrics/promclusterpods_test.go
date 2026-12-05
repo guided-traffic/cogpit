@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/metrics"
 )
 
-// The cluster Overview's Pods history (G12): kube-state-metrics' counts of the pods that have not
+// The cluster Overview's Pods history: kube-state-metrics' counts of the pods that have not
 // finished on the cluster's nodes, through Prometheus, once over the chart's range.
 
 func TestClusterPodCountQueries(t *testing.T) {

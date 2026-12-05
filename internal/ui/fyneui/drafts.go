@@ -15,7 +15,7 @@ import (
 
 // draftsBanner shows the drafts of unsaved editor text, and of a Config Map's values edited in the
 // drawer (configmapdata.go), that Cogpit kept for the connected context below the drain and Helm
-// banners, one row each (D-11, G9): which tab or drawer the text was typed in, when it was kept,
+// banners, one row each (D-11): which tab or drawer the text was typed in, when it was kept,
 // and Discard (editor.discardDraft, the text is gone for good) and Restore (editor.restoreDraft,
 // the tab opens with the text in the dock, or the drawer on the Config Map with the values in its
 // editors). The engine announces changes

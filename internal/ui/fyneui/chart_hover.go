@@ -15,7 +15,7 @@ import (
 	"fyne.io/fyne/v2/theme"
 )
 
-// Hovering a chart (G12, "Interactive charts"): while the pointer is over the plot, a vertical
+// Hovering a chart ("Interactive charts"): while the pointer is over the plot, a vertical
 // crosshair stands on the data point nearest to it, a dot sits on each series at that point and a
 // small panel inside the chart lists the exact time, every series' value, the dashed lines' values
 // and, when the pointer is within a few pixels of an event marker, the event. The panel is part of

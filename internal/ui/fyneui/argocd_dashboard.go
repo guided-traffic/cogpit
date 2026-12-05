@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// The Argo CD Dashboard's upper part (resource-parity › Paid Lens Desktop views › Argo CD): Lens's
+// The Argo CD Dashboard's upper part: Lens's
 // documented health strip (Applications, Synced, Healthy, Out of sync, Degraded, Missing,
 // Progressing), each opening the Applications view filtered to its state (D-34), a card per Argo CD
 // kind with its count and health bar, the Applications card with Sync and Refresh of several

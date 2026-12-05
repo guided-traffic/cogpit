@@ -1,13 +1,12 @@
 {
-  "branches": ["main"],
+  "branches": [
+    "main"
+  ],
   "plugins": [
     [
       "@semantic-release/commit-analyzer",
       {
-        "preset": "conventionalcommits",
-        "releaseRules": [
-          { "breaking": true, "release": "minor" }
-        ]
+        "preset": "conventionalcommits"
       }
     ],
     [
@@ -27,7 +26,9 @@
     [
       "@semantic-release/git",
       {
-        "assets": [".github/badges/coverage.json"],
+        "assets": [
+          ".github/badges/coverage.json"
+        ],
         "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
       }
     ]

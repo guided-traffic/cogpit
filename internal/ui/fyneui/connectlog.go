@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The connection log (G2, D-66): "Connection Updates: <context>", INFO, WARN and ERROR lines as Lens
+// The connection log (D-66): "Connection Updates: <context>", INFO, WARN and ERROR lines as Lens
 // shows them behind its warning icon (captured), extended by Cogpit to every attempt kept (7 days,
 // 1 MiB per context): each connect, reconnect, login and disconnect with its kind, start, outcome
 // and duration, and its steps with their times and durations, successful ones too. It opens from

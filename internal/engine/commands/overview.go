@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The Workloads Overview (resource-parity › Workloads › Overview): a page, not a kind. The engine
+// The Workloads Overview: a page, not a kind. The engine
 // builds it from the cache; ui.openView "workloads/overview" shows it, and agents read it here.
 
 type overviewParams struct {

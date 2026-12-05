@@ -13,7 +13,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// A node's disks in its drawer (G12; WF26, D-90): under the node's chart, a row per real
+// A node's disks in its drawer (WF26, D-90): under the node's chart, a row per real
 // filesystem, the root first: "Disk" before the first, the mountpoint, a small usage bar in the
 // table's colours (the accent, the warning colour from 80%, the error colour from 90%;
 // tablebar.go) and the share. The numbers are in the row's tooltip: the mountpoint, the device

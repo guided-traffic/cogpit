@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/metrics"
 )
 
-// Integrations (D-76; ui-parity › Cluster settings › Integrations, Cogpit's own): the tools a
+// Integrations (D-76, Cogpit's own): the tools a
 // cluster runs that Cogpit finds and reads to show more, each switched on or off per cluster: the
 // Kubernetes Metrics Server and Prometheus (the metrics, metrics.go), Alertmanager (the alerts pill
 // and the alert board), Trivy Operator (the image ratings of Pods) and Kyverno (policy violations on

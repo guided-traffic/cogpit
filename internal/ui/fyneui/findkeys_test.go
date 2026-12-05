@@ -77,7 +77,7 @@ func editorTabCases() []editorTabCase {
 	}
 }
 
-// TestCmdFOpensTheEditorTabsFindBar (the owner's gate walk, GW3): in every dock tab with an editor,
+// TestCmdFOpensTheEditorTabsFindBar (the owner's walk, GW3): in every dock tab with an editor,
 // ⌘F opens the tab's find bar with the keys in its field, whether the editor has the keys or
 // nothing has, by macOS's key equivalent and by the key the editor gets elsewhere; with the keys in
 // the list, ⌘F stays the list's search; the list's search again once the dock is collapsed.

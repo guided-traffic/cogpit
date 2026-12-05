@@ -18,7 +18,7 @@ import (
 )
 
 // logTab is a logs dock tab: termview.Logs on Session.OpenLogs, with the tab's options in its
-// toolbar and its pod and container selectors above it (ui-parity › Logs). The options and the
+// toolbar and its pod and container selectors above it. The options and the
 // source are engine state (DockTab.Logs, DockTab.Container): a toggle dispatches logs.setOptions,
 // a selector logs.setSource, and the widgets follow the tab as the engine reports it, whoever
 // changed it. A change of the stream's request (another pod's or container's tab, previous)

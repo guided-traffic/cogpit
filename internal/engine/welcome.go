@@ -2,7 +2,7 @@ package engine
 
 import "errors"
 
-// The welcome page (ui-parity › Layout, G5; Help › Welcome, G13). Lens Desktop has a welcome page
+// The welcome page (Help › Welcome). Lens Desktop has a welcome page
 // behind Help › Welcome; what it shows is not captured. Cogpit's page and when it shows are Cogpit's
 // defaults (inferred, not the owner's decision):
 //   - the workspace shows it whenever it has nothing else to show: no cluster is connected and

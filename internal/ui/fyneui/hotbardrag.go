@@ -13,7 +13,7 @@ import (
 )
 
 // Reordering the hotbar's tiles by dragging them (R2, with the look of D-83: the owner's WF6,
-// decisions.md; ui-parity › Hotbar). The move is hotbar.moveCluster, the command the tile's Move Up
+// decisions.md). The move is hotbar.moveCluster, the command the tile's Move Up
 // and Move Down send, so agents see the new order in UIState.Hotbar as the bar does (UI state is
 // engine state); nothing reaches the engine before the drop.
 //

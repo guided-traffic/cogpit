@@ -8,7 +8,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// view.rows (G17, docs/parity/beyond-lens.md): what the user sees in the active tab's view, for
+// view.rows: what the user sees in the active tab's view, for
 // agents. It reads the view's snapshot, never the API server, and waits briefly for the snapshot to
 // follow a filter or sort the caller just set.
 

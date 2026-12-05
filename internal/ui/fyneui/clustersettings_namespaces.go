@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// A cluster's Settings › Namespaces (G3, G13; engine/accessiblens.go): Lens's "Accessible
+// A cluster's Settings › Namespaces (engine/accessiblens.go): Lens's "Accessible
 // namespaces" for a user who may not list the cluster's namespaces, captured as a field that adds
 // one namespace at a time. Cogpit's (inferred): the field adds the name typed on Enter or with
 // Add, the namespaces kept are listed under it, sorted, each with a button that removes it, and

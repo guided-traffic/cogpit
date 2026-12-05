@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-// The create dialogs (G7): Lens creates Namespaces, Service Accounts, Roles, Cluster Roles, Role
+// The create dialogs: Lens creates Namespaces, Service Accounts, Roles, Cluster Roles, Role
 // Bindings, Cluster Role Bindings and Resource Quotas from small dialogs instead of YAML. Their
 // commands (package commands, createdialogs.go) build one object from the dialog's fields and
 // create it the way a Create resource tab creates its text (CreateObjects): discovery maps the

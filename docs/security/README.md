@@ -34,7 +34,7 @@ Reporting a vulnerability: [`SECURITY.md`](../../SECURITY.md).
   decided, with its `D-<n>`, then "Not built." and today's behaviour, live or dormant. Its gap stays
   open until the change is built; decided and built never share a sentence.
 - No tickets, checkbox lists or schedules: work items belong in
-  [`../parity/gaps.md`](../parity/gaps.md).
+  [`ROADMAP.md`](../../ROADMAP.md).
 
 ## What this does not cover
 

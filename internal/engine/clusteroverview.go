@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The cluster Overview (ui-parity › Cluster overview and charts, G12, milestone M7): the
+// The cluster Overview: the
 // navigator's first item, a page as the Workloads Overview is (overview.go). Its upper part is the
 // cluster's CPU, Memory and Pods charts for its master or its worker nodes over a time range
 // (clusteroverview_charts.go); its table is the Issues: what is wrong in the cluster now, read from

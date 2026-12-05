@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The status filter of every view (D-34, owner; ui-parity › Tables, beyond-lens › Everyday use): a
+// The status filter of every view (D-34, owner): a
 // tab's own selection of the states its view's rows carry (model.States: a Pod's Status "Running",
 // a Flux object's "Not Ready", an Argo CD Application's "Health: Degraded", a kind without a state
 // column its rows' status tokens), applied to the view's snapshot like the search, so that the

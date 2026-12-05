@@ -1,8 +1,8 @@
 // Package nativedialog shows the operating system's own file panels and keeps the access macOS
 // grants to what the user picks in them (D-72): on macOS NSOpenPanel and NSSavePanel, shown as a
 // sheet on Cogpit's window, and security-scoped bookmarks of the files and folders Cogpit reads
-// again later. Elsewhere (Windows and Linux until M11) and without cgo it has no panels: Open and
-// Save return ErrUnsupported and the caller shows its own dialog.
+// again later. Elsewhere (Windows and Linux: their panels are not built) and without cgo it has no
+// panels: Open and Save return ErrUnsupported and the caller shows its own dialog.
 //
 // Why the system's panels: a file the user chooses in them is granted to Cogpit by macOS without
 // a privacy prompt (Apple's "user intent"), and Cogpit itself never lists a folder to draw a

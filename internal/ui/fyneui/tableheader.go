@@ -16,7 +16,7 @@ import (
 )
 
 // A double click on the separator at a column's right edge in the header row fits the column to its
-// content (ui-parity › Tables), where the resize cursor shows. The header cells do not cover the
+// content, where the resize cursor shows. The header cells do not cover the
 // separators, so a click there reaches the table, as one below the rows and in the gaps between
 // body cells does.
 //
@@ -24,7 +24,7 @@ import (
 // and is no fyne.DoubleTappable: Fyne's driver holds every tap on a DoubleTappable for the
 // double-click interval before it calls Tapped or DoubleTapped (internal/driver/glfw/window.go,
 // mouseClickedHandleTapDoubleTap; on macOS NSEvent.doubleClickInterval, 0.5 s by default), so the
-// click below the rows closed the drawer only then (the owner's alpha walk, AW12; D-106). The first
+// click below the rows closed the drawer only then (the owner's walk, AW12; D-106). The first
 // click acts at once and the second fits the column.
 
 // separatorTapped takes a click at pos, in the table's coordinates, when it is on a header
@@ -240,7 +240,7 @@ func writeAndClose(w fyne.URIWriteCloser, data []byte) error {
 	return errors.Join(err, w.Close())
 }
 
-// The column list behind the ⋮ at the end of the header row (ui-parity › Tables): one check per
+// The column list behind the ⋮ at the end of the header row: one check per
 // column of the view, checked when the column shows. Hidden columns are engine state
 // (UIState.HiddenColumns, set with ui.setColumns), so the list shows what the snapshot says and a
 // toggle only dispatches; the snapshot that follows hides or shows the column.

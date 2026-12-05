@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// A chart's line breaks at a gap (G12): since a closed drawer's chart is kept (metrics, retain.go),
+// A chart's line breaks at a gap: since a closed drawer's chart is kept (metrics, retain.go),
 // a reopened drawer shows the minutes it measured before, then nothing for the time it was closed,
 // then the new measurements. A line drawn straight across that time would show values nobody
 // measured. A gap is a step between two points longer than four times the series' usual step (the

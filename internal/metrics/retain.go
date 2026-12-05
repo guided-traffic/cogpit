@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// History that outlives a closed drawer (G12): the Metrics Server keeps no history, so a chart
+// History that outlives a closed drawer: the Metrics Server keeps no history, so a chart
 // that only it feeds started empty every time its drawer opened. When the last subscription of an
 // object scope is released, the hub keeps the chart's CPU and memory series (the object's and each
 // container's) for a while, and a subscription of the same scope takes them back: reopening a

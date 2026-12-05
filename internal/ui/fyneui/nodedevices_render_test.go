@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// A node's drawer with its Devices (resource-parity › Nodes, G6): the resource slices that name the
+// A node's drawer with its Devices: the resource slices that name the
 // node, one section each under a Devices heading. PNGs: testdata/node_devices_drawer_*.png.
 
 // fixtureNodeSlices are two drivers' slices on the busy fixture node: GPUs with attributes and

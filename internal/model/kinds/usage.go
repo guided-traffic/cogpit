@@ -6,9 +6,9 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The CPU and Memory columns of the Pods and Nodes lists (resource-parity: Pods and Nodes; Lens
-// places them after Namespace and after the warning icon). They show the usage the Metrics API
-// reports and stay empty without it (architecture §9).
+// The CPU and Memory columns of the Pods and Nodes lists (Lens places them
+// after Namespace and after the warning icon). They show the usage the Metrics API reports
+// and stay empty without it (architecture §9).
 const (
 	titleCPU    = "CPU"
 	titleMemory = "Memory"

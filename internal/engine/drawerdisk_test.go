@@ -14,7 +14,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// The Nodes list's Disk column and a node drawer's disk (G12, D-90): node-exporter's filesystems
+// The Nodes list's Disk column and a node drawer's disk (D-90): node-exporter's filesystems
 // through Prometheus, matched to a node by its name or one of its addresses, polled only while
 // shown; the header's tooltip says where the numbers come from or why the column is empty.
 

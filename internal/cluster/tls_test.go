@@ -20,8 +20,8 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// The kubeconfig's TLS and proxy fields (platform parity: "Custom CA, tls-server-name,
-// insecure-skip-tls-verify" and "proxy-url in the kubeconfig"), through the real cluster layer:
+// The kubeconfig's TLS and proxy fields (a custom CA, tls-server-name,
+// insecure-skip-tls-verify and proxy-url), through the real cluster layer:
 // clientcmd builds the rest.Config from the kubeconfig and Connect proves the server answers.
 // Each server is the fake API server presenting a certificate of a test CA, and requires the
 // kubeconfig's token, so a connect that succeeds also proves where the token went.

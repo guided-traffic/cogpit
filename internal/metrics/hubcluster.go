@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The cluster as a whole (G12, the cluster Overview's charts): a scope whose object is the sum over
+// The cluster as a whole (the cluster Overview's charts): a scope whose object is the sum over
 // the cluster's nodes. It is polled like a drawer's object, through the same roles and fallback:
 // history from Prometheus once when the page opens or its range changes (the sums over the nodes'
 // root cgroups, promcluster.go), then the Metrics Server's live values (one list of the nodes'

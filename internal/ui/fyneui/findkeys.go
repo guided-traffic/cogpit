@@ -4,7 +4,7 @@ import (
 	"fyne.io/fyne/v2"
 )
 
-// ⌘F in the dock's editor tabs (the owner's gate walk, GW3: "⌘F does not open the Helm Upgrade
+// ⌘F in the dock's editor tabs (the owner's walk, GW3: "⌘F does not open the Helm Upgrade
 // tab's find bar", only its magnifier did). Every dock tab with a YAML editor has a find bar below
 // it (findbar.go): Edit, Create, Helm Upgrade and Helm Install; Edit had none before and has one
 // since, opened by ⌘F alone (it has no toolbar for a magnifier, as Lens's Edit tab has none). ⌘F

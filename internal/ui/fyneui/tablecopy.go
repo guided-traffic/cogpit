@@ -136,7 +136,7 @@ func newTableCopy(tv *tableView) *tableCopy {
 }
 
 // rowMenu opens the actions menu of the icon's row on a right-click, as a right-click anywhere
-// else on the row does (ui-parity › Tables).
+// else on the row does.
 func (tc *tableCopy) rowMenu(e *fyne.PointEvent) {
 	if c := tc.cell; c != nil && c.row == tc.row && tc.over(c) {
 		tc.tv.openRowMenu(c.row, e.AbsolutePosition)

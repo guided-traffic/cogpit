@@ -77,24 +77,6 @@ jobs:
       - name: The packages only the Windows app links
         run: make check-windows-only
 
-  # The parity checklists and the numbers the progress pages report (D-15).
-  parity:
-    name: Parity
-    runs-on: ${{ vars.LINUX_RUNNER || 'self-hosted' }}
-    timeout-minutes: 30
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Set up Go
-        uses: ./.github/actions/go-setup
-        with:
-          cache: parity
-          fyne-deps: "false"
-
-      - name: Parity checklists
-        run: make parity
-
   # gosec through golangci-lint, the shipped code only, for the Linux build and Windows' (as make
   # lint); accepted findings are excluded in .golangci.yml or marked #nosec, with their reason.
   gosec:
@@ -709,7 +691,7 @@ jobs:
   semantic-release:
     name: Semantic Release
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [lint, parity, gosec, govulncheck, cyclomatic-complexity, unit-tests, race-ui-build, race-ui, race-rest, kind, kind-drain, envtest, macos-tests, macos-app, windows-unit, windows-ui, linux-package, windows-package, coverage]
+    needs: [lint, gosec, govulncheck, cyclomatic-complexity, unit-tests, race-ui-build, race-ui, race-rest, kind, kind-drain, envtest, macos-tests, macos-app, windows-unit, windows-ui, linux-package, windows-package, coverage]
     runs-on: ${{ vars.LINUX_RUNNER || 'self-hosted' }}
     timeout-minutes: 30
     steps:

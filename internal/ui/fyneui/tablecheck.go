@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Row checkboxes and actions on a selection (ui-parity › Tables, G5, G7, G9). Captured: a checkbox
+// Row checkboxes and actions on a selection. Captured: a checkbox
 // column at the left of every list, the header's checkbox selects every row. The selection is the
 // engine's (UIState.Selected, set with ui.select), so a checkbox, a click and an agent change the
 // same selection, and each tab keeps its own.
@@ -82,7 +82,7 @@ type selectModeParams struct {
 // the window loses the focus, and GLFW drops the release of a key it never saw pressed, so a ⌘ that
 // went down outside the window can stay "held" until the next key event. A click takes its keys
 // from its own mouse event instead (tableCell.MouseDown, clickModifiers): a click once toggled every
-// row it hit as if ⌘ were held (G16). The test driver has no modifiers, so tests replace it.
+// row it hit as if ⌘ were held. The test driver has no modifiers, so tests replace it.
 var keyEventModifiers = func() fyne.KeyModifier {
 	if d, ok := fyne.CurrentApp().Driver().(desktop.Driver); ok {
 		return d.CurrentKeyModifiers()

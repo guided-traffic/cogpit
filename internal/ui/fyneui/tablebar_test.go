@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// The Nodes list's usage bars (G12; resource-parity › Nodes, captured: "CPU, Memory, Disk (usage
+// The Nodes list's usage bars (Lens's Nodes list, captured: "CPU, Memory, Disk (usage
 // bars)"): the share as text, a bar filled to it, coloured at the thresholds; a node without a
 // measurement has an empty cell, never 0%.
 

@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Create Secret (G9, D-19): the eighth create dialog, behind the Secrets view's "+". Its fields are
+// Create Secret (D-19): the eighth create dialog, behind the Secrets view's "+". Its fields are
 // inferred from Lens's documentation of the Secrets view (the dialog is not captured): name,
 // namespace, type, the data as key and value rows, labels and annotations. The command checks them
 // as the API server would (names, keys, the type's required keys, the sizes) before anything is

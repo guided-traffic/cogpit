@@ -29,7 +29,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Chart repositories (G11, D-29, architecture §8): the repositories Helm's own repositories.yaml
+// Chart repositories (D-29, architecture §8): the repositories Helm's own repositories.yaml
 // lists (repofile.go), their index (index.yaml) downloaded on an explicit update and, while the
 // Charts view or a Helm Install tab is open, when its time-to-live has passed or the repository
 // is new to Cogpit (engine/helmrepos.go), and the chart archives an install takes from them.

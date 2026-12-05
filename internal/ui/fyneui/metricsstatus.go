@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The metrics' source row under the drawer's and the Overview's charts (G12; the owner's WF24 and
+// The metrics' source row under the drawer's and the Overview's charts (the owner's WF24 and
 // WF25, D-88). One compact row: Prometheus at the left, the Kubernetes Metrics Server at the right,
 // each as "<name> ● <when>": the dot in the cluster dots' colours (conndot.go: green while it
 // answers, red while it fails or may not be read, grey while it is not found, a grey ring while

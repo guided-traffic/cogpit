@@ -16,8 +16,8 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Deep links (D-47, the lead's decision for the owner to confirm; ui-parity › Appearance and
-// application). The app bundle registers the URL scheme cogpit, and macOS hands Cogpit every
+// Deep links (D-47, the lead's decision for the owner to confirm).
+// The app bundle registers the URL scheme cogpit, and macOS hands Cogpit every
 // cogpit:// link any web page, mail or app opens, whether Cogpit runs or not. A link is untrusted
 // input: it only navigates, never writes. It is parsed strictly (ParseDeepLink), and what it asks
 // for is done through the navigation commands of DeepLinkCommands, dispatched with origin

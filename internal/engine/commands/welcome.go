@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The welcome page (engine/welcome.go; Help › Welcome, ui-parity › Layout and Application menu).
+// The welcome page (engine/welcome.go; Help › Welcome).
 // Which page the workspace shows is UI state, so agents open it as the user does (D-2: a UI
 // command, run freely).
 

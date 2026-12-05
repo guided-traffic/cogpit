@@ -10,8 +10,8 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// ui.setMetricsRange: the time range of one chart in the detail drawer's Metrics section (G12,
-// architecture §9). The range is UI state the engine holds for the open drawer, so the window's
+// ui.setMetricsRange: the time range of one chart in the detail drawer's Metrics section
+// (architecture §9). The range is UI state the engine holds for the open drawer, so the window's
 // range control and an agent set the same thing; ui.state lists every chart's range.
 
 type metricsRangeParams struct {

@@ -8,7 +8,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The kubeconfig sources (G2): add a kubeconfig file, add a sync folder,
+// The kubeconfig sources: add a kubeconfig file, add a sync folder,
 // remove a source, and allow a source context's credential plugin before its first run
 // (trust-boundaries H-1). Reading the sources and a plugin's description is open to every origin;
 // everything that adds what Cogpit may connect through, or lets a program run, is the user's own

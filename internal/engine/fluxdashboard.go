@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// The Flux CD Dashboard (resource-parity › Paid Lens Desktop views › Flux CD, G23, D-34): the Flux
+// The Flux CD Dashboard (D-34): the Flux
 // section's first item, a page as the Workloads Overview is (overview.go). Its upper part counts,
 // per Flux kind the cluster serves, the objects in the selected namespaces by state (Ready, Not
 // Ready, Reconciling, Suspended, Unknown: kinds.FluxState); its table lists every Flux object that

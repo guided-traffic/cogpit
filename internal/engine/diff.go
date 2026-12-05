@@ -17,7 +17,7 @@ const (
 )
 
 // DiffLine is one line of a line diff: the editor's diff of an edited object against the object
-// as the cache holds it (G9).
+// as the cache holds it.
 type DiffLine struct {
 	Op   DiffOp `json:"op"`
 	Text string `json:"text"`

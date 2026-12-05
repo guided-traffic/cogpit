@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Reading the audit log back (G17; D-2: "an audit log the user can read"): the window's Audit Log
+// Reading the audit log back (D-2: "an audit log the user can read"): the window's Audit Log
 // dock tab and agents (audit.list) read the entries of Options.AuditPath, the file the app and
 // cogpit-cli append to, newest first, from its last MaxAuditRead bytes. What is read is what was
 // written: commands, their parameters with Secret values, Helm values and proxy passwords already

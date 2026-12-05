@@ -8,7 +8,7 @@ import (
 	"k8s.io/apimachinery/pkg/util/validation"
 )
 
-// Accessible namespaces (G3, G13; docs/parity/ui-parity.md › Cluster settings): Lens's cluster
+// Accessible namespaces: Lens's cluster
 // setting for a user who may not list the cluster's namespaces, kept per context in
 // cluster-settings.json (ClusterSettings.AccessibleNamespaces). It only narrows what Cogpit reads:
 // the namespace filter offers these namespaces when Namespaces cannot be listed, and a namespaced

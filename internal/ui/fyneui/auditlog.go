@@ -14,7 +14,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The Audit Log dock tab (G17; D-2: "an audit log the user can read"; engine/auditlist.go): the
+// The Audit Log dock tab (D-2: "an audit log the user can read"; engine/auditlist.go): the
 // audit log's entries newest first, read-only, one line each: time, origin, command, context, the
 // objects it named and its outcome. Its origin filter is the tab's engine state (audit.open with an
 // origin), so agents see and set it as the user does. It reads the log through audit.list, again

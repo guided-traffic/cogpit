@@ -19,7 +19,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine/commands"
 )
 
-// The create dialogs (G7) against the fake engine: the "+" of each kind's view opens its dialog,
+// The create dialogs against the fake engine: the "+" of each kind's view opens its dialog,
 // the dialog offers roles and service accounts from the cache (resources.list), sends the
 // command's parameters, greys Create when the access reviews deny it, and stays open with the
 // reason when the create fails. Every parameter set a dialog sends is checked against the real

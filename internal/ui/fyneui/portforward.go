@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Port forwarding in the GUI (ui-parity › Port forwarding): the forward dialog after Lens's
+// Port forwarding in the GUI: the forward dialog after Lens's
 // (capture), opened by "Forward…" beside a pod's or a service's port and by Edit in the Port
 // Forwarding view; a port's link, which forwards at once to a free port and opens the browser; and
 // Open, which opens a forward's URL, also from a forwarded port's link in the drawer, whose stop

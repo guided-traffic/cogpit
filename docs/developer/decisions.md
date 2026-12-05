@@ -25,7 +25,7 @@ use or feedback changes them ([D-74](#d-74-how-the-leads-decisions-are-reviewed)
 | [D-12](#d-12-parity-sources) | Parity sources | built: current Lens Desktop only, clean-room |
 | [D-13](#d-13-cache) | Cache | built: watched, in memory only, Secrets watched in full |
 | [D-14](#d-14-terminal-widget) | Terminal widget | built: patched fyne-io/terminal copy, fuzzed, offered upstream |
-| [D-15](#d-15-progress-generators) | Progress generators | built: make parity in CI; scorecard by hand |
+| [D-15](#d-15-progress-generators) | Progress generators | withdrawn: no parity target ([D-182](#d-182-stable-at-100-without-a-parity-target)) |
 | [D-16](#d-16-releases-and-what-they-carry) | Releases and what they carry | built: semantic-release on green main; complete product, CLI inside |
 | [D-17](#d-17-token-files-outside-the-kubeconfigs-folder) | Token files outside the kubeconfig's folder | built: asked for in the plugin approval dialog |
 | [D-18](#d-18-secret-annotations-seen-by-agents) | Secret annotations seen by agents | built: shown to agents except kubectl's last-applied; risk accepted |
@@ -190,6 +190,7 @@ use or feedback changes them ([D-74](#d-74-how-the-leads-decisions-are-reviewed)
 | [D-179](#d-179-the-velero-page) | The Velero page | built: under Integrations while the cluster serves Velero's Backups; tiles, Needs attention, Failed volume backups, Schedules, Outside every schedule; read-only, from the cache |
 | [D-180](#d-180-calm-colours-on-the-integrations-pages) | Calm colours on the integrations' pages | built: grey ground, red to act now, amber to check, good states without colour; Image Security and Velero |
 | [D-181](#d-181-the-search-fields-clear-button-and-no-scroll-bar) | The search field's clear button and no scroll bar | built: × before Aa and .* while the view's search holds text; no search field draws a scroll bar |
+| [D-182](#d-182-stable-at-100-without-a-parity-target) | Stable at 1.0.0, without a parity target | built: 1.x with semantic versioning; open items in ROADMAP.md |
 
 ## D-1: UI toolkit
 
@@ -201,7 +202,7 @@ The UI is Fyne (`fyne.io/fyne/v2`, BSD-3-Clause), chosen after the spike gate
 | Criterion | Re-check |
 |---|---|
 | S7, packaging | Met: every CI run packages the macOS app, the Linux `.deb` and the Windows setup and runs the unit and UI tests on Windows ([releasing › CI](releasing.md#ci)). The universal macOS app is not built. |
-| S5, terminal | Open (M11): the local shell on ConPTY passes its session tests on Windows (own `KUBECONFIG`, resize, exit); the widget in a real window, copy and paste included, is not re-checked on Windows or Linux (X11, Wayland). |
+| S5, terminal | Open: the local shell on ConPTY passes its session tests on Windows (own `KUBECONFIG`, resize, exit); the widget in a real window, copy and paste included, is not re-checked on Windows or Linux (X11, Wayland). |
 
 A re-check that fails without a workaround reopens D-1 for that platform only: its UI moves to a
 separate Rust process with egui, and the engine stays in Go behind the serializable engine/UI seam
@@ -328,8 +329,7 @@ Windows through WinSparkle ([D-111](#d-111-cogpit-for-windows-an-nsis-setup-and-
 AppImage and tar.gz are not offered; winget, Flathub and rpm are open. The macOS download,
 `Cogpit-<v>-macos-arm64.dmg`, is signed, notarized and stapled ([D-16](#d-16-releases-and-what-they-carry));
 a failed signature or notarization leaves a release without it, never with an unsigned one. Not
-built: the universal (Intel) bundle and a Homebrew cask of the disk image that leaves updates to
-Sparkle (`auto_updates true`, [G14](../parity/gaps.md#g14-packaging-signing-and-updates-macos)).
+planned: the universal (Intel) bundle and a Homebrew cask.
 
 - **Sparkle 2** runs from macOS 12 (Cogpit needs 13.0); the [`Makefile`](../../Makefile) pins it by
   version and SHA-256 (Renovate writes both, never merging them itself). It ships without its XPC
@@ -404,11 +404,10 @@ Kubernetes' releases.
 
 Cogpit is written in Go. It is a desktop application installed on the user's machine, never a web
 UI and never deployed into a cluster ("Helm" in these documents is Lens's feature for managing Helm
-releases in the user's clusters). macOS comes first: the alpha and the beta are macOS milestones.
-Every release also ships Linux (a .deb for amd64 and arm64,
+releases in the user's clusters). macOS comes first. Every release also ships Linux (a .deb for amd64 and arm64,
 [D-108](#d-108-cogpit-for-linux-a-deb-and-an-apt-repository-on-pages)) and Windows (an x64 setup,
-[D-111](#d-111-cogpit-for-windows-an-nsis-setup-and-winsparkle)); their remaining work is M11
-([roadmap](../parity/roadmap.md#milestones)). Platform code sits in per-OS files, and CI runs the
+[D-111](#d-111-cogpit-for-windows-an-nsis-setup-and-winsparkle)); their open items are in
+[ROADMAP.md](../../ROADMAP.md#open). Platform code sits in per-OS files, and CI runs the
 tests on Linux, macOS and Windows ([releasing › CI](releasing.md#ci)).
 
 **Why:** the Kubernetes ecosystem ([D-6](#d-6-kubernetes-libraries)) is Go, and the team writes Go.
@@ -434,9 +433,9 @@ Lens Desktop gates twelve features behind paid plans
 
 | Lens feature | In Cogpit |
 |---|---|
-| Flux CD and Argo CD views | in the beta: curated kind profiles, both dashboards, Argo CD's Sync and Refresh ([G23](../parity/gaps.md#g23-flux-cd-and-argo-cd-views)) |
+| Flux CD and Argo CD views | built: curated kind profiles, both dashboards, Argo CD's Sync and Refresh |
 | Hotbar, the editor's diff | built: cheap with the interface and the editor |
-| Security Center, cost monitoring | after the beta, for the full target only ([G18](../parity/gaps.md#g18-paid-lens-desktop-features)) |
+| Security Center, cost monitoring | not planned; the Image Security page covers the images' vulnerabilities ([D-178](#d-178-the-image-security-page)) |
 | Extensions | not a target ([D-5](#d-5-extensions)) |
 | EKS, AKS and GKE: the account integrations and the credential plugins (`aws eks get-token`, `aws-iam-authenticator`, `gke-gcloud-auth-plugin`, `kubelogin`) | not a target, won't build |
 | MCP server, Ask AI | superseded by [D-2](#d-2-agent-interface-scope) and [D-10](#d-10-built-in-agent) |
@@ -445,18 +444,13 @@ Lens Desktop gates twelve features behind paid plans
 
 Cogpit runs any exec credential plugin a kubeconfig names once the user approved it
 ([D-26](#d-26-binding-a-credential-plugins-approval-to-its-program)), but nothing is built, tested
-or promised for the cloud providers' plugins; their checklist rows are `not a target`
-([platform](../parity/platform-parity.md#cluster-authentication-and-connectivity),
-[interface](../parity/ui-parity.md#preferences)). Feature breadth's paid component counts the
-premium list without extensions and the cloud account integrations: 10 features
-([target-app parity](../parity/target-app-parity.md#feature-breadth)).
+or promised for the cloud providers' plugins.
 
 **Why:** the owner's organisation keeps GitOps repositories for Flux CD and Argo CD, so their views
 are daily work, not a paid extra. Security Center and cost monitoring need data sources and are not
 the mainstream audience's daily work. Vendor features serve the vendor, not the user.
 
-**Rejected:** all paid features after the beta — the GitOps views late although used daily; all
-paid features in the beta — 150–320 h more before it, with cloud accounts and data sources;
+**Rejected:** every paid feature — cloud accounts and data sources for features few use daily;
 none — Cogpit behind Lens Pro, GitOps included.
 
 **Code:** [`kinds/flux.go`](../../internal/model/kinds/flux.go),
@@ -558,8 +552,8 @@ process off the release and tells the user after a crash what was left.
 
 **Status:** built · **By:** owner
 
-The target is the current Lens Desktop. Checklist rows come from its documentation and release
-notes and, where those are silent, from a capture of the running app. OpenLens and its fork
+Where Cogpit follows Lens Desktop, it follows the current version: its documentation and release
+notes and, where those are silent, the running app. OpenLens and its fork
 Freelens are not sources. No code, text or asset from Lens Desktop, OpenLens or Freelens is used.
 
 **Why:** OpenLens's source was retired in January 2024; it and Freelens describe an older Lens.
@@ -631,43 +625,11 @@ made and starts the shell before it can be put in a job object.
 
 ## D-15: Progress generators
 
-**Status:** built · **By:** owner
+**Status:** withdrawn · **By:** owner
 
-`make parity` ([`hack/parity`](../../hack/parity/main.go), CI's Parity job) checks the
-hand-written checklists and counts what they report. It refuses a row that appears twice, a row
-marked done or partial without evidence, a command id the registry does not know, a link to a
-missing file and an unknown test name, and compares its counts with the numbers ROADMAP.md and the
-progress pages report. A plain `go run ./hack/parity` also writes the generated
-[`parity-checklist.md`](../parity/parity-checklist.md) (every checklist row with its status and
-section, and the counts); under `-check`, as `make parity` runs it, a page that differs fails.
-
-`make scorecard` ([`hack/scorecard`](../../hack/scorecard/main.go)) writes
-[`scorecard.md`](../parity/scorecard.md) from the budget tests and benchmarks of
-[testing › Performance budgets](testing.md#performance-budgets), run without
-the race detector: per budget its proposed target, every measurement with its limit and result,
-the date, the machine (GOOS/GOARCH, CPU model and count, OS version, Go; no host name) and the
-budgets nothing measures. It runs by hand and the page is committed; a run in CI on a fixed
-runner, once budgets are measured there regularly, is decided, not built.
-
-- A budget test reports through `scorecard.Record`
-  ([`testkit/scorecard`](../../internal/testkit/scorecard/scorecard.go)): one JSON line per
-  measurement, with its limit, when `COGPIT_SCORECARD` names a directory. The package imports
-  nothing of Cogpit's, so the window's tests may call it.
-- Benchmarks are read from their `ns/op`. A line from a race build fails the run, and so does a
-  listed test that records nothing, which would otherwise drop its budget silently.
-- P8 is the editor widget's work per keystroke against 16 ms; the full software paint is context
-  only, since the software painter rasterises every text object on every capture.
-- The cluster tier's measurements (kind) are not part of a run; testing.md records them.
-
-**Why:** the checker keeps merged branches from listing a row twice and makes the counts
-reproducible; shared CI runners would measure their own load.
-
-**Rejected:** parsing the tests' `t.Logf` lines — their wording changes with every edit; the
-generated page written only on a flag — every checklist edit needs the flag remembered; generating
-it in CI only — the page would not be on GitHub to read.
-
-**Tests:** `TestRowChecks`, `TestChecklistPageWrittenOrRefused`, `TestCollectRefusesASilentTest`,
-`TestRecordWritesOneLinePerMeasurement`
+No progress pages and no generators: Cogpit has no parity target
+([D-182](#d-182-stable-at-100-without-a-parity-target)). The budget tests log their measurements
+and fail on their own bounds ([testing › Performance budgets](testing.md#performance-budgets)).
 
 ## D-16: Releases and what they carry
 
@@ -1422,12 +1384,12 @@ and the start is bound to what the confirmation named; access is checked in `kub
   ([H-71](../security/privilege-footprint.md#h-71-a-crash-leaves-the-node-shells-pod-until-the-next-connect)).
   An interruption keeps the pod for the tab's Reconnect ([D-58](#d-58-standby-and-lost-connections)).
 
-**Why:** Lens parity, bounded by a confirmation per start and a capped pod life. A pinned, supported
+**Why:** Lens Desktop users expect it, bounded by a confirmation per start and a capped pod life. A pinned, supported
 Alpine keeps a tag from changing what runs as root (Lens's tag `alpine:3.19` is out of support).
 Five minutes allow the image pull; a day covers a long session, never an idle root pod for days.
 
 **Rejected:**
-- No node shell — loses parity.
+- No node shell — loses what Lens Desktop users expect.
 - A `kubectl debug node/…`-style pod without the privileged flag as the default — not Lens's;
   possible later as a second profile ([H-7](../security/privilege-footprint.md#h-7-node-shell-is-root-on-the-node)).
 - Recording the pod only after its create — a crash between the two leaves it unrecorded.
@@ -1760,7 +1722,7 @@ refused whole otherwise ([trust boundaries](../security/trust-boundaries.md#boun
 - **Seen:** the window comes to the front, a toast says what the link opened or why not, and the
   audit log records `deeplink.open` with origin `deeplink`.
 - **Windows and Linux** register no scheme: a link there starts a second process, which needs a
-  hand-over to the running Cogpit that does not exist (G22).
+  hand-over to the running Cogpit that does not exist.
 
 **Why:** links serve runbooks, chat messages and alerts that point at an object, at the cost of
 nothing the user's identity can write. Asking before every connect turns a page that opens links
@@ -1770,7 +1732,7 @@ in a loop into questions, not connections
 **Rejected:**
 - Links that run commands with a confirmation — every web page becomes a prompt the user must read
   with care before a click acts with their identity (consent phishing).
-- No deep links — loses Lens's `lens://` parity.
+- No deep links — loses what Lens's `lens://` links give.
 - The login approval dialog raised by a link — a page could raise it at a moment of its choosing.
 
 **Code:** [`engine/deeplink.go`](../../internal/engine/deeplink.go),
@@ -1789,7 +1751,7 @@ off, on, waiting for approval with a button to Login Items, not found), read whe
 and after every change. Off by default; `preferences.setStartAtLogin` turns it on for the GUI only,
 agents and the CLI may turn it off; `preferences.openLoginItems` is GUI-only. A Cogpit that does
 not run from its app bundle (`bin/cogpit`, `go run`) reports not found without asking macOS.
-Windows and Linux show no row (G22) rather than a switch that does nothing.
+Windows and Linux show no row rather than a switch that does nothing.
 
 **Why:** with it on, Cogpit runs after every login without being opened, its MCP server included
 once the user switched that on
@@ -1942,8 +1904,7 @@ from choosing the change the user's next ↵ runs, while it can still show the u
 **Status:** open · **By:** owner
 
 The requirement: dragging a hotbar tile out of the window opens another Cogpit window with that
-cluster. Lens has several windows ([ui-parity](../parity/ui-parity.md)); the drag out is beyond
-Lens ([beyond Lens](../parity/beyond-lens.md)). Not built: a tile dropped outside the hotbar moves
+cluster. Lens has several windows; the drag out is Cogpit's own. Not built: a tile dropped outside the hotbar moves
 nothing ([`hotbardrag.go`](../../internal/ui/fyneui/hotbardrag.go)).
 
 **Decided (the direction):** model (a), one process and one session with several windows, each
@@ -2695,7 +2656,7 @@ charts point by point against Prometheus (MetricsQL's `rate` does not extrapolat
 Every file chooser is the operating system's own, and Cogpit raises no macOS privacy prompt by
 listing the user's folders. Built on macOS; Windows and Linux show Fyne's dialogs and, for Sync
 Files and Folders, Cogpit's own browser (Fyne's dialogs choose a file or a folder, never both).
-Not built: the system dialogs of Windows and Linux (M11).
+Not built: the system dialogs of Windows and Linux.
 
 - **Panels.** [`nativedialog`](../../internal/ui/nativedialog/) shows NSOpenPanel and NSSavePanel
   through cgo as a sheet on the window; a request while one is up is dropped. Every chooser goes
@@ -3083,8 +3044,7 @@ Kyverno; a badge for kinds without a Signals column — a new cell kind that doe
 **Status:** built · **By:** owner
 
 Every cluster can carry an accent colour, the user's mark of which cluster it is (red for
-production, say), so that nobody acts in production believing to be in development. Lens has none
-([beyond Lens › Everyday use](../parity/beyond-lens.md#everyday-use)).
+production, say), so that nobody acts in production believing to be in development. Lens has none.
 
 - `ClusterSettings.AccentColor` (`accentColor` in `cluster-settings.json`), none by default: one of
   the icon colour's eight names (`IconColors`) or a free `#rrggbb`, drawn in a shade legible on
@@ -3149,8 +3109,7 @@ connection.
   (`ErrReconnectLoginGUIOnly`): that runs the login program, which may open a browser.
 - The window offers it on every connected cluster: the ↻ on its row in the list of all clusters,
   above the Overview's charts, beside Disconnect in the cluster menus, in the connection banner and
-  in the palette. Lens has none
-  ([beyond Lens](../parity/beyond-lens.md#standby-and-lost-connections)).
+  in the palette. Lens has none.
 
 **Why:** Without a plugin only the file can renew a login. Making the new connection first keeps a
 failed reconnect from disconnecting the cluster; renewing a plugin login in place keeps what a
@@ -3230,8 +3189,7 @@ background. Only what the question ticks is read, while it asks.
 
 **Status:** built · **By:** owner
 
-Cogpit has one hotbar, without Lens's banks of twelve and without a limit
-([ui-parity › Hotbar](../parity/ui-parity.md#hotbar)): it holds every cluster the user pins and
+Cogpit has one hotbar, without Lens's banks of twelve and without a limit: it holds every cluster the user pins and
 scrolls when the tiles do not fit. F1–F12 open the first twelve tiles; a shifted F-key is not the
 hotbar's. A tile is a 50-point square in a 76-point bar.
 
@@ -3402,8 +3360,7 @@ address set while an integration is off is the only service Cogpit asks once it 
 probing services by name.
 
 **Rejected:**
-- Lens's "Metrics source" dropdown beside the sections — a third control for the same two switches
-  ([ui-parity › Cluster settings](../parity/ui-parity.md#cluster-settings));
+- Lens's "Metrics source" dropdown beside the sections — a third control for the same two switches;
 - greying an off integration's details — it would have to be on, and probing, before its address
   can be set.
 
@@ -3798,7 +3755,7 @@ namespace's own finalizer or calls `/finalize`. What the user sees:
   Delete, and the selection's menu): the selected objects it applies to, the others left out and
   counted in the confirmation. Its finalizers row lists every finalizer of those objects once; each
   object is patched with the finalizers it holds when its step runs, only while all of them are
-  among the confirmed ones, bound to its confirmed UID. More than ten run as a job (G4).
+  among the confirmed ones, bound to its confirmed UID. More than ten run as a job.
 - **The warning** (`engine.FinalizersWarning`, the owner's wish for this dialog alone): every
   confirmation of either command says below its table, in two or three sentences, why removing
   finalizers is usually wrong and when it is right, also for an object whose Delete was confirmed.
@@ -4030,8 +3987,7 @@ frames a second with the check (a frame's work p50 184 ms), 60 without (7.9 ms).
 **Rejected:** Fyne's own tag `migrated_fynedo` — it also makes Fyne's caches and queues
 single-threaded, so a stray call could end the app; a run-time flag — the mode is chosen per build.
 
-**Not covered:** Fyne draws on a fixed 60 Hz timer, not at the display's rate
-([G16](../parity/gaps.md#g16-stability-and-the-user-bug-backlog)); a SIGINT or SIGTERM that Fyne's
+**Not covered:** Fyne draws on a fixed 60 Hz timer, not at the display's rate; a SIGINT or SIGTERM that Fyne's
 own handler takes quits without the window's close.
 
 **Code:** [`fyneui.go`](../../internal/ui/fyneui/fyneui.go) `appMetadata`,
@@ -4225,7 +4181,7 @@ update it; unattended installs are each user's own system setting, never the pac
   `app.checkForUpdates` runs from the window only (`ErrUpdateCheckGUIOnly`): from an agent it would
   put a password prompt in front of the user.
 - **`cogpit://` links are not registered:** a link would start a second process, and no hand-over
-  to the running Cogpit exists ([G22](../parity/gaps.md#g22-windows-and-linux)).
+  to the running Cogpit exists.
 
 **Code:** [`deb.sh`](../../hack/linux/deb.sh), [`apt.sh`](../../hack/linux/apt.sh),
 [`packaging/linux`](../../packaging/linux), [`apt_linux.go`](../../internal/update/apt_linux.go),
@@ -5554,8 +5510,7 @@ Fyne gets **5 s** to end its run once Cogpit has handed it the quit (the constan
   ([D-112](#d-112-ci-and-test-time)).
 
 **Why:** Fyne 2.8.2's stop hook can reach the main loop's queue after the loop's last drain, and the
-process then waits for good with its window gone
-([G16](../parity/gaps.md#g16-stability-and-the-user-bug-backlog)); an update's setup on Windows and
+process then waits for good with its window gone; an update's setup on Windows and
 its restart on Linux wait for the process to end. The owner chose a bound in Cogpit and the fix in
 Fyne. With a development build on an Apple M1 Ultra, Fyne's teardown took 6 to 34 ms after a SIGTERM
 or the system's quit and about 100 ms at a quit at the first frame, the same with every CPU busy; in
@@ -5578,7 +5533,7 @@ signals left to Fyne's own handler — Cogpit's `a.Quit`, which usually comes fi
 close the window (the dock's streams, a copied Secret value).
 
 **Not covered:** a main loop that never takes the quit (a hang in Cogpit's own code) is not bounded;
-Fyne's preferences race at the stop still logs `Preferences load error:` (G16); a request whose call
+Fyne's preferences race at the stop still logs `Preferences load error:`; a request whose call
 is still on its way into Fyne's queue when the drain looks last is neither run nor released, and
 after Fyne's own handler nothing starts the bound (from Fyne's code, not seen).
 
@@ -7948,3 +7903,27 @@ placeholder: a typed long text would still show the bar.
 **Code:** [`fyneui/searchtoggles.go`](../../internal/ui/fyneui/searchtoggles.go) `clearSearch`;
 [`fyneui/searchkeys.go`](../../internal/ui/fyneui/searchkeys.go) `noScrollBars` · **Tests:**
 `TestSearchClearButton`, `TestSearchFieldsHaveNoScrollBar`
+
+## D-182: Stable at 1.0.0, without a parity target
+
+**Status:** built · **By:** owner
+
+Cogpit is stable and released from 1.0.0 on with semantic versioning: a breaking change makes a
+major release, `feat:` a minor and `fix:` a patch ([releasing](releasing.md#release-flow)); the
+next major version is the owner's call, so commits carry no `!` and no `BREAKING CHANGE:` footer
+without it ([conventions](conventions.md#commits-and-pull-requests)). Cogpit is measured by its own
+use, not by its distance to Lens Desktop: there are no parity checklists, no readiness numbers, no
+stages, no gap or milestone ids and no scorecard. What is open, Cogpit's own defects and features,
+is listed in [ROADMAP.md](../../ROADMAP.md#open). Where Cogpit follows Lens Desktop's behaviour, it
+does so clean room ([D-12](#d-12-parity-sources)).
+
+**Why:** every core workflow works on real clusters on all three systems, and Cogpit is distributed
+free and as is; numbers measured against Lens no longer steered the work and contradicted a stable
+release.
+
+**Rejected:** keeping the checklists without the stages — a second inventory beside
+[`usage.md`](usage.md) and [`commands.md`](commands.md) that every change would have to keep in
+step; renaming the stages only — the readiness numbers would still contradict a stable release.
+
+**Code:** [`.releaserc.json`](../../.releaserc.json),
+[`ROADMAP.md`](../../ROADMAP.md)

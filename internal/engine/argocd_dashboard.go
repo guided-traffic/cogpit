@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// Argo CD's Dashboard (resource-parity › Paid Lens Desktop views › Argo CD, G23): a page built from
+// Argo CD's Dashboard: a page built from
 // the cache. Lens's documentation (read, not captured) describes "a health strip with counts for
 // Applications, Synced, Healthy, Out of sync, Degraded, Missing, and Progressing", "a card per
 // resource kind", a "Needs attention" panel and a "Recent activity" timeline, with Sync and Refresh

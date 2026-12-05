@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/metrics"
 )
 
-// Cluster Settings › Prometheus, the integration's own section (G12; D-87, the owner's WF22: until
+// Cluster Settings › Prometheus, the integration's own section (D-87, the owner's WF22: until
 // then on Cluster Settings › Metrics, where Lens has them; engine/metricssettings.go,
 // cluster.prometheus and cluster.setPrometheus). Lens's Metrics page shows, captured: a "Prometheus"
 // dropdown (its query formats), a switch that filters empty containers out of the queries (on),

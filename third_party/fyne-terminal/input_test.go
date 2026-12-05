@@ -260,7 +260,7 @@ func TestTerminal_TypedKey_ModifierHeldOnFocusChange(t *testing.T) {
 	}
 }
 
-// TestTypedKey_ShiftReleaseNeverSeen: Cogpit's G16 GW8 (the owner's gate walk). ⇧⌘4 starts macOS's
+// TestTypedKey_ShiftReleaseNeverSeen: Cogpit's GW8 (the owner's walk). ⇧⌘4 starts macOS's
 // screenshot overlay, which takes the keys while the window stays key: the widget saw ⇧ go down and
 // never come up. It kept ⇧ "held", sent ← and → as ESC [ D ; 2 and ESC [ C ; 2, which zsh reads as
 // the arrow and the text ";2" (after a paste of "… | head -3", ← and → left "head -;23;2"), and

@@ -4,7 +4,7 @@ import (
 	"fyne.io/fyne/v2"
 )
 
-// A click on the empty area below a list's rows (the owner's gate walk, GW1: "a click below the
+// A click on the empty area below a list's rows (the owner's walk, GW1: "a click below the
 // rows should deselect the current pod, so its drawer closes") closes the drawer through
 // ui.closeDrawer, so the row it showed is no longer marked and agents see the drawer closed (UI
 // state is engine state). What it leaves, the lead's decision, open to revision (D-106): the

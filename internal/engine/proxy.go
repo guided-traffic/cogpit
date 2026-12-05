@@ -15,8 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// Proxies (G13; ui-parity › Cluster settings › Proxy and Preferences › HTTP proxy for non-cluster
-// traffic): an HTTP(S) or SOCKS5 proxy for one cluster's API traffic (ClusterSettings.Proxy, applied
+// Proxies: an HTTP(S) or SOCKS5 proxy for one cluster's API traffic (ClusterSettings.Proxy, applied
 // through rest.Config.Proxy at the next connect, connector.go and internal/cluster), and one for
 // the traffic that is no cluster's (Preferences.HTTPProxy: the Helm repositories' downloads and kubectl's). Both
 // are kept in Cogpit's own files, never in a kubeconfig; a cluster's replaces its kubeconfig's

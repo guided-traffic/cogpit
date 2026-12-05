@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// Namespaced watches (G3; architecture §5, "Namespaced watches"). The engine reads a namespaced
+// Namespaced watches (architecture §5, "Namespaced watches"). The engine reads a namespaced
 // kind in all namespaces, one watch, unless the user may not list it there: then it reads the kind
 // in each namespace the user named, one watch each, shared and reference-counted like every scope
 // (cache.AcquireNamespaces), and the view merges them. Users who may list a kind cluster-wide keep

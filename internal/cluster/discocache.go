@@ -21,7 +21,7 @@ import (
 	restclient "k8s.io/client-go/rest"
 )
 
-// The discovery cache on disk (G3, D-65; architecture §5). Connecting asks the API server which
+// The discovery cache on disk (D-65; architecture §5). Connecting asks the API server which
 // groups and resources it serves (ServedResources), and the REST mapper of the object writes asks
 // again; on a cluster with a few hundred custom resource definitions that is a large document (two
 // requests with aggregated discovery, one per group version without it). A connection with a

@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Editing (G9): Edit opens an object's YAML from the cache in a dock tab; editor_diff shows the
+// Editing: Edit opens an object's YAML from the cache in a dock tab; editor_diff shows the
 // edited text against the object as the cache holds it now; object_dryRun asks the server to
 // validate it; object_apply writes it with the resourceVersion the edit is based on as
 // precondition, so a concurrent change is never overwritten. Create resource tabs and

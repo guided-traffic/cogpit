@@ -8,7 +8,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// "Revert to original" of an Edit tab (G9; Lens's diff view's button, a paid feature there, not
+// "Revert to original" of an Edit tab (Lens's diff view's button, a paid feature there, not
 // captured): the tab's text becomes the object as Cogpit's cache holds it now, and the tab is
 // based on that version, as a freshly opened tab would be. Which original Lens means (the object as
 // the tab opened it, or as the cluster holds it now) is not captured: Cogpit takes the cluster's,

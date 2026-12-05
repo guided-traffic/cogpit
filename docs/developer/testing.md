@@ -28,7 +28,7 @@ platform CI runs, and the performance budgets. What each CI job runs and how lon
 | Real cluster | locally, opt-in, never in CI | `make test-real REAL_KUBECONFIG=<file> REAL_CONTEXT=<context>` (`COGPIT_REAL_KUBECONFIG`, `COGPIT_REAL_CONTEXT`) | discovery and the budgets P9–P11 against a real API server; node, Helm and Flux tests each need a variable naming what they may act on |
 | Live Argo CD | locally, opt-in | `COGPIT_REAL_KUBECONFIG` and `COGPIT_REAL_ARGOCD_NAMESPACE` | the Argo CD section against a live Argo CD |
 | Live sigstore | locally, opt-in | `COGPIT_SIGSTORE_LIVE=1` (or `download`) | the current kubectl release's signature and Rekor entry verified as a download verifies them |
-| Performance | locally | `make bench`, `make scorecard` | the [budgets](#performance-budgets) |
+| Performance | locally | `make bench`, the budget tests without `-race` | the [budgets](#performance-budgets) |
 
 ## Fixtures
 
@@ -102,7 +102,7 @@ depends on timing passes locally and fails there. The rules:
   `sh.now`, `fixedNow`), or ended by the test (`fireTimer`). A UI test never races a real tooltip,
   arming or copy-confirmation timer.
 - **Wall-clock budgets are not asserted under the race detector or in CI's loaded jobs.** The
-  no-race job and `make scorecard` measure them; elsewhere the test checks the structural part
+  no-race job measures them; elsewhere the test checks the structural part
   (work per event, requests per scenario).
 - **Open a counting window on a settled system and close it with a sentinel.** On a `MemorySource`
   wait for `testkit.Settled(cache, src)` (every informer synced and its watch open) before reading
@@ -177,16 +177,10 @@ vetted (`go vet`) but not linted ([releasing › Lint and GoSec per system](rele
 
 ## Performance budgets
 
-Targets to validate against Lens Desktop on the same machine before they are enforced. "Measured"
-holds Cogpit's numbers (Apple M1 Ultra; the cluster tier on kind and a real cluster), without a Lens
-comparison yet. `make scorecard` ([`hack/scorecard`](../../hack/scorecard/main.go),
-[D-15](decisions.md#d-15-progress-generators)) runs the budget tests and benchmarks without the race
-detector and writes [`docs/parity/scorecard.md`](../parity/scorecard.md): per budget the target, the
-values, pass or fail, the date and the machine. A budget test records each measurement with
-`scorecard.Record` ([`testkit/scorecard`](../../internal/testkit/scorecard/scorecard.go)), which
-writes a JSON line when `COGPIT_SCORECARD` names a directory. P3, P6 and P7 need a real window or
-Lens beside Cogpit and are measured by hand. Not in CI: run `make scorecard` on a quiet machine and
-commit the page.
+"Measured" holds Cogpit's numbers (Apple M1 Ultra; the cluster tier on kind and a real cluster).
+A budget test logs each measurement and fails on its own bound, more generous than the target where
+CI's loaded runners need it; run without the race detector, it measures the target. P3, P6 and P7
+need a real window and are measured by hand.
 
 | Id | Scenario | Proposed target | Measured |
 |---|---|---|---|
@@ -226,6 +220,5 @@ make test-darwin                             # macOS: the platform tests CI's ma
 make test-kind                               # the cluster tier before CI; needs make kind-up
 make test-kind-drain                         # cordon and drain; needs make kind-drain-up
 make test-envtest                            # the envtest tier; fetches its pinned binaries first
-make scorecard                               # only when a change moves a budget; then commit docs/parity/scorecard.md
 make test-windows-unit test-windows-ui       # on Windows (MSYS2 MINGW64): CI's two Windows test jobs
 ```

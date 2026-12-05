@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Moving tabs (the owner's gate walk, GW4; engine/tabmove.go): the tab bar's and the dock's. UI
+// Moving tabs (the owner's walk, GW4; engine/tabmove.go): the tab bar's and the dock's. UI
 // commands: they change only the order the window shows, never a cluster.
 
 type tabMoveParams struct {

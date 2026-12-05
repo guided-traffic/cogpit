@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The cluster Overview's Pods chart has history (G12) where Prometheus has kube-state-metrics: the
+// The cluster Overview's Pods chart has history where Prometheus has kube-state-metrics: the
 // hub asks for the pods on the group's nodes over the page's range once (metrics.WantPods,
 // promclusterpods.go), and the cache's counts continue it from the page's first sample on. The two
 // count the same pods (scheduled to a node of the group, not finished), so the seam does not jump.

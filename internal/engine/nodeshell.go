@@ -23,7 +23,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/terminal"
 )
 
-// The node shell (G7, G8; D-37; docs/security/privilege-footprint.md › Node shell): a root shell on
+// The node shell (D-37; docs/security/privilege-footprint.md › Node shell): a root shell on
 // a node, as Lens opens it. node.shell (commands/nodeshell.go), confirmed by the user for every
 // origin, creates a privileged pod in kube-system on the node that shares the host's PID
 // namespace; the dock's node shell tab waits for it to run (a watch on that pod) and execs nsenter

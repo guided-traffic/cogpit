@@ -14,7 +14,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/ui/fyneui/termview"
 )
 
-// The owner's GW7 (gate walk): zsh highlights pasted text until Enter, and Cogpit's terminal drew
+// The owner's GW7: zsh highlights pasted text until Enter, and Cogpit's terminal drew
 // the highlight as broken blocks, every other character without it. zsh highlights a paste with
 // reverse video (SGR 7); with oh-my-zsh and zsh-syntax-highlighting it sends SGR 7 again before
 // every character, which the terminal widget took as a toggle (third_party/fyne-terminal,

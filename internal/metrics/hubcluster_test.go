@@ -14,7 +14,6 @@ import (
 
 	"github.com/guided-traffic/cogpit/internal/metrics"
 	"github.com/guided-traffic/cogpit/internal/model"
-	"github.com/guided-traffic/cogpit/internal/testkit/scorecard"
 )
 
 // The cluster's totals (the cluster Overview's charts): a scope polled like a drawer's object,
@@ -376,9 +375,6 @@ func TestClusterBudget(t *testing.T) {
 	for n := 2; n <= 4; n++ {
 		nextPoll(t, h, sc, clk, 15*time.Second, polls, n)
 	}
-	how := "the hub over the real client-go stack against the fake API server and a fake Prometheus (no node-exporter) behind its service proxy, the polls driven by the test"
-	scorecard.Record(t, scorecard.Measurement{Budget: "P14", Metric: "Prometheus requests of the open Overview in 4 polls: 1 probe, 4 range queries and the root cgroups' 4",
-		Value: float64(c.proxyCount()), Unit: "requests", Limit: 1 + 4 + 4, How: how})
 	if n := c.proxyCount(); n != 1+4+4 {
 		t.Errorf("%d Prometheus requests after 4 polls, want 9 (1 probe + cpu and memory of every node and the master, once from node-exporter, which this one lacks, once from cAdvisor)", n)
 	}
@@ -398,7 +394,6 @@ func TestClusterBudget(t *testing.T) {
 	sub.SetWindows(2 * time.Hour)
 	waitPoll(t, polls, 5)
 	nextPoll(t, h, sc, clk, 15*time.Second, polls, 6)
-	scorecard.Record(t, scorecard.Measurement{Budget: "P14", Metric: "Prometheus requests of a range change", Value: float64(c.proxyCount() - 9), Unit: "requests", Limit: 4, How: how})
 	if n := c.proxyCount(); n != 1+8+4 {
 		t.Errorf("%d Prometheus requests after a range change, want 13", n)
 	}
@@ -408,7 +403,6 @@ func TestClusterBudget(t *testing.T) {
 	}
 	settled := c.conn.Counter().Snapshot().Total
 	h.Close() // waits for a poll still under way
-	scorecard.Record(t, scorecard.Measurement{Budget: "P14", Metric: "requests after the Overview closed", Value: float64(c.conn.Counter().Snapshot().Total - settled), Unit: "requests", How: how})
 	if got := c.conn.Counter().Snapshot().Total; got != settled {
 		t.Errorf("%d requests after the release", got-settled)
 	}

@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The audit log in the window (G17; D-2: every agent-initiated command is in an audit log the user
+// The audit log in the window (D-2: every agent-initiated command is in an audit log the user
 // can read; engine/auditlist.go): audit.open shows it in a dock tab, audit.list reads it. Agents may
 // read it too (Cogpit's default, inferred: it holds no Secret value, Helm value or proxy password,
 // and of what the user did in the window only the switches that are no command, AuditUser).

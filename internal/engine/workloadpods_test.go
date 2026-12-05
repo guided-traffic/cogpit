@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// A workload's Pods table in its drawer (D-40, G6): the pods it controls, from the cache through
+// A workload's Pods table in its drawer (D-40): the pods it controls, from the cache through
 // the drawer's own related-objects indexes (DetailNeeds), which live only while the drawer is open,
 // so that the workload lists do not rebuild on every pod change; CPU and Memory from the metrics
 // hub as in a node's drawer, sorted by the same engine state, the rest of a long table counted.

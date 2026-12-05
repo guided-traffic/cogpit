@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// TestShowingAnOpenDockTabOpensTheDock (the owner's alpha walk, AW9: with the dock minimised, Edit
+// TestShowingAnOpenDockTabOpensTheDock (the owner's walk, AW9: with the dock minimised, Edit
 // on an object whose Edit tab was open "sometimes" did nothing): a command that shows a dock tab
 // opens the collapsed dock, also when it reuses the tab open on the same thing and that tab is the
 // active one, which left the dock collapsed. The same for each command that reuses a tab, and for

@@ -13,7 +13,7 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 )
 
-// Argo CD's Sync and Refresh (G23) through the Kubernetes API alone: Cogpit never talks to Argo
+// Argo CD's Sync and Refresh through the Kubernetes API alone: Cogpit never talks to Argo
 // CD's own API server. Refresh sets the annotation the application controller watches for and
 // removes after refreshing; Sync writes the Application's operation field, which the controller
 // picks up and runs as it runs one argocd app sync started (its API server writes the same

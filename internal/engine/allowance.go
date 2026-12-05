@@ -2,7 +2,7 @@ package engine
 
 import "errors"
 
-// The allowance of agent writes (D-2; G17; docs/security/agents-and-mcp.md › H-14): for one
+// The allowance of agent writes (D-2; docs/security/agents-and-mcp.md › H-14): for one
 // context, the user may let agents' mutating commands run without asking. It is a cluster setting
 // (ClusterSettings.AgentWrites, kept in cluster-settings.json, shown in UIState.ClusterSettings and
 // cluster.settings.get, so agents see whether their writes will ask), off by default, and only the

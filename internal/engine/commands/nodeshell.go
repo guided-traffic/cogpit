@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The node shell (G7, G8; D-37; engine/nodeshell.go): node.shell opens a root shell on a node
+// The node shell (D-37; engine/nodeshell.go): node.shell opens a root shell on a node
 // through a privileged pod in kube-system, Lens's node shell, and cluster.settings.setNodeShell
 // sets its image, image pull secret and maximum duration (Cluster Settings › Node Shell). node.shell is destructive:
 // every origin confirms it, the GUI too, and the confirmation names the node, the namespace, the

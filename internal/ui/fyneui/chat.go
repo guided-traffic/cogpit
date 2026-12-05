@@ -21,7 +21,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The built-in agent's chat column (D-10, M12; engine/chat.go). A column at the window's right
+// The built-in agent's chat column (D-10; engine/chat.go). A column at the window's right
 // edge, the full height beside the navigator's work area, the drawer and the dock, shown while
 // UIState.Chat is set (chat.toggle, ⌘I); its width is dragged and kept like the sidebar's and the
 // drawer's (panelwidths.go). A settings page replaces the work area only: the column stays beside

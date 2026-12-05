@@ -19,7 +19,7 @@ import (
 // walkCertCause is the cause of the owner's walk-cert-gone failure as the engine now says it.
 const walkCertCause = "the client certificate file /Users/hfi/walk-cert/client.crt does not exist"
 
-// walkCertError is the owner's walk-cert-gone error of the alpha walk as the engine wrote it until
+// walkCertError is the owner's walk-cert-gone error of his walk as the engine wrote it until
 // D-114: the whole chain, in one line.
 const walkCertError = `context "walk-cert-gone": invalid kubeconfig: invalid configuration: unable to read client-cert /Users/hfi/walk-cert/client.crt for walk-cert-gone due to open /Users/hfi/walk-cert/client.crt: no such file or directory`
 

@@ -99,7 +99,7 @@ func TestRenderJobTab(t *testing.T) {
 	}
 }
 
-// deleteJob is Delete of 24 selected pods as a job (G4) while its eleventh step is under way: ten
+// deleteJob is Delete of 24 selected pods as a job while its eleventh step is under way: ten
 // steps ended, one of them failed, the rest waiting.
 func deleteJob() engine.DockTab {
 	steps := make([]engine.JobStep, 24)
@@ -123,7 +123,7 @@ func deleteJob() engine.DockTab {
 	}
 }
 
-// TestJobTabCancel (G4): while a job runs its header shows the progress from the steps' counts and
+// TestJobTabCancel: while a job runs its header shows the progress from the steps' counts and
 // a Cancel button, which asks the engine (job.cancel) and waits for its answer; once the job ended
 // the button goes and the outcome takes the progress's place.
 func TestJobTabCancel(t *testing.T) {
@@ -163,7 +163,7 @@ func TestJobTabCancel(t *testing.T) {
 }
 
 // TestRenderJobTabDelete: Delete of 24 pods as a job in the dock while it runs, a failed step and
-// Cancel, dark and light (G4).
+// Cancel, dark and light.
 func TestRenderJobTabDelete(t *testing.T) {
 	for _, mode := range []ThemeMode{ThemeDark} {
 		f := connectedFake(t, 200)

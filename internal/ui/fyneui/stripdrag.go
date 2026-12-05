@@ -9,7 +9,7 @@ import (
 	"fyne.io/fyne/v2/theme"
 )
 
-// Moving a tab by dragging it (the owner's gate walk, GW4: "Man muss Tab beliebig anordnen
+// Moving a tab by dragging it (the owner's walk, GW4: "Man muss Tab beliebig anordnen
 // können"), in the tab bar (tabbar.go) and in the dock's strip (dock.go) alike. The move is a
 // command, ui.tab.move or dock.move, so that agents see the new order in UIState.Tabs or
 // UIState.Dock as the bar does (UI state is engine state); nothing reaches the engine before the

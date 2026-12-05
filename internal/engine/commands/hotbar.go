@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The hotbar (G13; engine/hotbar.go): the clusters the user pinned to the bar at the window's left
+// The hotbar (engine/hotbar.go): the clusters the user pinned to the bar at the window's left
 // edge, one list top to bottom (D-83: one hotbar, no banks). Every command but hotbar.list changes
 // Cogpit's own preferences only (the hotbar's file under Cogpit's configuration directory), never a
 // cluster and never a kubeconfig, so they are UI commands that agents run freely (D-2) and the

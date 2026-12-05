@@ -44,7 +44,7 @@ var goos = runtime.GOOS
 // Cogpit patch: the widget kept ⇧, Ctrl and Alt itself from the KeyDown and KeyUp it saw, and a
 // release it never saw left a key "held": ⇧⌘4 starts macOS's screenshot overlay, which takes the
 // keys while the window stays key, and every arrow key went out with ⇧ and Return as nothing until
-// the focus changed (Cogpit's G16 GW8). A key's modifiers now come from the key itself.
+// the focus changed (Cogpit's GW8). A key's modifiers now come from the key itself.
 var keyModifiers = func() fyne.KeyModifier {
 	a := fyne.CurrentApp()
 	if a == nil {

@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-// The navigator's scope (ui-parity › Layout and Clusters, G5, G13). Captured from Lens Desktop: the
+// The navigator's scope. Captured from Lens Desktop: the
 // navigator's header has a dropdown of the scope its tree shows, one cluster or a section such as
 // "Local Kubeconfigs"; a cluster's root has a › and a ‹ to go back. Lens's documentation: the
 // navigator's sections are Kubernetes Clusters (Local Kubeconfigs and the cloud sections), Teamwork
@@ -17,8 +17,8 @@ import (
 //
 // Cogpit's defaults (inferred, not the owner's decision):
 //   - one section, Local Kubeconfigs under Kubernetes Clusters: every context the kubeconfig
-//     sources offer, the one list that chooses a cluster (D-57). The cloud sections (G18, after the
-//     beta), Teamwork (D-9) and Extensions (D-5) are not built, so the section level has nothing
+//     sources offer, the one list that chooses a cluster (D-57). The cloud sections,
+//     Teamwork (D-9) and Extensions (D-5) are not built, so the section level has nothing
 //     above it;
 //   - the scope is NavScopeLocal or NavScopeCluster(<context id>): at start, and whenever no
 //     cluster is connected or connecting (after a disconnect, a failed connect, a connection Cogpit

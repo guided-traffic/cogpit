@@ -18,7 +18,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Preferences (G13, docs/parity/ui-parity.md › Preferences): Cogpit's own settings that are not a
+// Preferences: Cogpit's own settings that are not a
 // cluster's, as Lens's Preferences page holds them: the theme, the time zone absolute times are
 // shown in, the tables' row height and how they share their free width, the editor's font size,
 // line numbers and tab size, and the local terminal's font size, shell and shell arguments, the

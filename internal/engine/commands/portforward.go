@@ -12,7 +12,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The port-forward commands (gap G10; resource-parity › Network › Port Forwarding). Starting a
+// The port-forward commands. Starting a
 // forward opens a stream into a pod with the user's identity, so pod.portForward,
 // service.portForward and portforward.edit are mutating: an agent's request waits for the user's
 // acceptance (D-2). Opening, stopping and deleting a forward touch nothing in the cluster: they

@@ -186,7 +186,7 @@ func TestCronJobDrawerPodsThroughJobs(t *testing.T) {
 }
 
 // The lists of the workloads read no related objects: the pods' indexes are the drawer's alone
-// (DetailNeeds), so a pod's change rebuilds no workload row (G6).
+// (DetailNeeds), so a pod's change rebuilds no workload row.
 func TestWorkloadListsDoNotNeedPods(t *testing.T) {
 	want := map[string][]string{
 		"deployments": {"replicasets/byOwner", "pods/byOwner"}, "cronjobs": {"jobs/byOwner", "pods/byOwner"},

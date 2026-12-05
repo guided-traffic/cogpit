@@ -12,7 +12,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// A job tab (engine/jobs.go; A91, G4): a background job's progress in the dock, as the engine's
+// A job tab (engine/jobs.go; A91): a background job's progress in the dock, as the engine's
 // state holds it (DockTab.Job), so that the window shows what agents read with ui_state. A header
 // with the job's state, its times, its progress while it runs ("120 of 500 done, 2 failed") and its
 // outcome once it ended, and a Cancel button while it runs (job.cancel: the steps not started are

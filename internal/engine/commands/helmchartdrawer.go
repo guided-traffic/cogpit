@@ -8,7 +8,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// ui.setChartVersion: the version a Helm chart's drawer shows (G11, HELM2; engine/helmchartdrawer.go).
+// ui.setChartVersion: the version a Helm chart's drawer shows (HELM2; engine/helmchartdrawer.go).
 // Like a metrics chart's variant it is UI state of the open drawer, so the drawer's version picker
 // and an agent set the same thing; it ends when the drawer closes or shows another object. The
 // drawer then shows that version's properties and README, which Cogpit downloads from the chart's

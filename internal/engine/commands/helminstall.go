@@ -12,7 +12,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// Installing a chart (G11, architecture §8): Install on a chart (the Charts view's row menu and
+// Installing a chart (architecture §8): Install on a chart (the Charts view's row menu and
 // drawer) opens a "Helm Install: <chart>" dock tab with the chart's values.yaml from its
 // repository; helm.chart.preview renders the install against the cluster without changing it and
 // names the objects; helm.chart.install installs the chart through the Helm SDK in Cogpit's

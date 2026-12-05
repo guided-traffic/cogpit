@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Background jobs (A91, the owner's decision; G4). A command whose work outlives its call, as
+// Background jobs (A91, the owner's decision). A command whose work outlives its call, as
 // Reconcile with Source does while it waits for Flux's controllers, or an action on a selection of
 // more than DirectSelection objects, starts a job: the command returns at once with the job's dock
 // tab, and the job runs on a goroutine of the session's. The tab is engine state (DockTab.Job): the

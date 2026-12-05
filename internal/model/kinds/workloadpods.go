@@ -15,7 +15,7 @@ import (
 //
 // The pods are found by their controlling owner's UID, through the related-objects indexes below,
 // which the profiles name in DetailNeeds, not Needs: only an open drawer holds them, so the
-// workload lists do not rebuild their rows on every pod change (G6). A Deployment's pods are those
+// workload lists do not rebuild their rows on every pod change. A Deployment's pods are those
 // of every replica set it controls, old ones during a rollout included; a Cron Job's those of every
 // job it controls; the others' those they control themselves. An owner reference counts only in
 // its object's own namespace, as Kubernetes's garbage collector reads it: the indexes file an

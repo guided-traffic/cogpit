@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The settings pages (G13): Preferences (⌘,) and a cluster's Settings (⌘⇧,). Lens shows both as
+// The settings pages: Preferences (⌘,) and a cluster's Settings (⌘⇧,). Lens shows both as
 // pages (its cluster settings as a tab "Settings - <context>" with the cluster's icon and a page
 // list on the left, captured; its Preferences as a page, inferred); Cogpit's title reads "Cluster
 // Settings: <name>" (the owner's VW11). Cogpit shows them as a card over the whole window, Cogpit

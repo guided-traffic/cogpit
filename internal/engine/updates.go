@@ -8,7 +8,7 @@ import (
 	"sync"
 )
 
-// Updates (D-4, G14; docs/security/updates.md): the macOS app updates itself through Sparkle 2, the
+// Updates (D-4; docs/security/updates.md): the macOS app updates itself through Sparkle 2, the
 // Linux package through apt (D-108), which the binary wires in (internal/update) as an Updater; the
 // engine does no OS calls itself.
 // Two preferences are Cogpit's, kept with the others and shown in UIState.Preferences:

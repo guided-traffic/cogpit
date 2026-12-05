@@ -9,7 +9,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
 
-// Helm's storage drivers (G11, architecture §8). Helm keeps one record per release revision in the
+// Helm's storage drivers (architecture §8). Helm keeps one record per release revision in the
 // release's namespace: a Secret by default, a ConfigMap with HELM_DRIVER=configmap, both named
 // sh.helm.release.v1.<release>.v<revision> and labelled owner=helm, name, status and version.
 // Cogpit reads both (the Releases view, the drawer, the Upgrade tab's values) and runs every

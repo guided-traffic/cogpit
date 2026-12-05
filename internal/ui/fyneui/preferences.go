@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/ui/fyneui/yamlview"
 )
 
-// Preferences (G13, ⌘,; engine/preferences.go). The window applies UIState.Preferences whenever
+// Preferences (⌘,; engine/preferences.go). The window applies UIState.Preferences whenever
 // it changes, whoever changed it: the theme (unless --theme set one for the run) and the tables'
 // row height through Cogpit's theme, the time zone in every absolute time the window writes
 // (timeFormat; the engine writes the drawer's in it), the editor's font size, line numbers and tab size in

@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The navigator's scope (engine/navscope.go; ui-parity › Layout and Clusters). Which level the
+// The navigator's scope (engine/navscope.go). Which level the
 // navigator shows is UI state (the tab bar shows the shown cluster's tabs at either level, GW11), so agents see and drive
 // it as the user does (D-2: a UI command, run freely; into another cluster it connects, as
 // cluster.connect does, which only reads).

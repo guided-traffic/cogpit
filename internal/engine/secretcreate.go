@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Create Secret (G9; D-19, owner): Lens's eighth create dialog, behind the Secrets view's "+". Its
+// Create Secret (D-19, owner): Lens's eighth create dialog, behind the Secrets view's "+". Its
 // command (package commands, secretcreate.go) builds the Secret from the dialog's fields and
 // creates it as the other create dialogs do (CreateManifest), for the GUI only: an agent or the CLI
 // is refused before anyone is asked. What the engine adds here: the types and the keys the dialog

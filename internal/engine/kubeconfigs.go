@@ -19,7 +19,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// Kubeconfig sources (G2, docs/developer/architecture.md §6): kubeconfig files the user adds,
+// Kubeconfig sources (docs/developer/architecture.md §6): kubeconfig files the user adds,
 // and sync folders whose kubeconfig files Cogpit picks up as they appear. Each file is read on its own, never merged with another, so
 // a context in one file can never borrow the user or cluster entry of another (a dropped file
 // naming the user's real user entry with its own server). An exec credential plugin of a source

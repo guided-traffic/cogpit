@@ -19,7 +19,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Port forwards (gap G10; architecture §6). A forward listens on 127.0.0.1 only
+// Port forwards (architecture §6). A forward listens on 127.0.0.1 only
 // (cluster.ListenLoopback) for as long as it runs, and carries every local connection over one
 // port-forward connection at a time to the pod behind it. Each forward is an object of the local
 // kind portforwards (model/kinds/portforwards.go) in the backend's local store, so views, the

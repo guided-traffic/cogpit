@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// The servers that speak the Prometheus HTTP API (G12, D-71, night run): besides Prometheus itself,
+// The servers that speak the Prometheus HTTP API (D-71, night run): besides Prometheus itself,
 // Thanos's Querier and its query frontend, which answer for the Prometheus servers and the object
 // storage behind them, and VictoriaMetrics, single-node or the cluster's vmselect, which serves the
 // API under /select/<tenant>/prometheus. Cogpit asks each the same queries through the service

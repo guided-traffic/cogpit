@@ -8,7 +8,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// kinds.list (G17; resources.go registers it): every kind a connected cluster serves as Cogpit
+// kinds.list (resources.go registers it): every kind a connected cluster serves as Cogpit
 // shows it, with what an agent can do with its objects: the tools of an object's row menu and
 // drawer, of a selection's menu and the kind's other tools (its create dialog), whether Cogpit's
 // cache holds it now, and, with all, the built-in kinds the cluster does not serve.

@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// Argo CD in the window (G23): the navigator's group, the Sync and Refresh dialogs, the
+// Argo CD in the window: the navigator's group, the Sync and Refresh dialogs, the
 // Dashboard's panel (argocd_dashboard.go).
 //
 // Lens's documentation (read, not captured) lists the group's entries: Dashboard, Applications,

@@ -6,7 +6,7 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-// Follow by scrolling (the owner's alpha walk, AW14, verbatim): "Ich vergesse immer das Follow-Flag
+// Follow by scrolling (the owner's walk, AW14, verbatim): "Ich vergesse immer das Follow-Flag
 // raus zu nehmen wenn ich hoch scrolle. Bekommen wir das automatisiert, wenn der Nutzer 5-6 Zeilen
 // nach oben scrollt, wird das Follow-Flag entfernt und wenn er wieder runter scrollt, bis zur
 // aktuellen Zeile im Log, wird Follow wieder aktiviert? Ist er auf der aktuellen Zeile des Logs und

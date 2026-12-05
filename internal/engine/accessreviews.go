@@ -13,7 +13,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Bounds of the access reviews (gaps G2 and G4; architecture §5).
+// Bounds of the access reviews (architecture §5).
 const (
 	// accessConcurrency bounds the reviews in flight per cluster.
 	accessConcurrency = 4
@@ -409,8 +409,8 @@ func (a *accessReviews) allowedLocked(q cluster.AccessAttributes) (allowed, know
 	return false, true
 }
 
-// listable answers kinds.list for the sidebar: whether the user may list a kind (resource-parity
-// › Every kind, "hidden otherwise"). It reads only answers that are cached or cheap: a
+// listable answers kinds.list for the sidebar: whether the user may list a kind (a kind
+// the user may not list is hidden). It reads only answers that are cached or cheap: a
 // cluster-scoped kind is listable when the default namespace's rules name it (one RoleBinding
 // naming a cluster-scoped kind is told apart only where an access review was asked anyway, for
 // namespaces); a namespaced kind is listable when the rules of any namespace reviewed so far
@@ -648,7 +648,7 @@ func (a *accessReviews) finishAccess(q cluster.AccessAttributes, c *accessCheck,
 }
 
 // Listable reports whether the connected user may list a kind, for the sidebar and kinds.list
-// (resource-parity › Every kind: a kind the user may not list is hidden). filter is the namespace
+// (a kind the user may not list is hidden). filter is the namespace
 // filter. known is false while the access reviews that would answer it are pending or cannot
 // answer it, and those start in the background; an unknown kind is shown. Local kinds and
 // backends without access reviews (the demo cluster) list everything.

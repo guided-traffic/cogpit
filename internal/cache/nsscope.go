@@ -10,7 +10,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
 
-// Namespaced watches (architecture §5, G3). A user who may not list a kind in all namespaces can
+// Namespaced watches (architecture §5). A user who may not list a kind in all namespaces can
 // still read it in the namespaces a Role grants: the engine then reads the kind through one scope
 // per namespace (Scope.Namespace set), each an informer of its own, shared and reference-counted
 // like every other scope, and AcquireNamespaces merges them into one handle. A scope the API server
@@ -171,7 +171,7 @@ func IsRefused(err error) bool { return isRefused(err) }
 // (403 Forbidden), whether a handle holds the scope or it is only warm; nil unregisters. fn runs on
 // the informer's goroutine, once per refused request (client-go retries a held scope with its
 // backoff), and must not block. The engine reads a namespaced kind namespace by namespace once a
-// read of it in all namespaces was refused, whichever consumer's read it was (G3).
+// read of it in all namespaces was refused, whichever consumer's read it was.
 func (c *Cache) OnRefused(fn func(Scope)) {
 	if fn == nil {
 		c.refused.Store(nil)

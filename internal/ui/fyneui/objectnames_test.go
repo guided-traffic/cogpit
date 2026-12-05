@@ -41,7 +41,7 @@ func TestObjectNamesSetTheKindApart(t *testing.T) {
 	}
 }
 
-// A dialog's Context row (the owner's alpha walk, AW7: "Dann lass es gerne in dem Format wie es
+// A dialog's Context row (the owner's walk, AW7: "Dann lass es gerne in dem Format wie es
 // ist, aber grau wäre top"): a source context's id stays as it is, "<context> [<label>]", the
 // context in the text colour and its source label in the kind word's grey, on the context's line
 // where it fits, else wrapped as before; the paragraph keeps the whole id; an id without a label is

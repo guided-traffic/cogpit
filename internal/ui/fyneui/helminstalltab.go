@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// helmInstallTab is the "Helm Install: <chart>" dock tab (G11; inferred: Lens's install tab is not
+// helmInstallTab is the "Helm Install: <chart>" dock tab (inferred: Lens's install tab is not
 // captured, so its layout follows the captured Helm Upgrade tab): Install and search icons, the
 // chart as "/<repository>/<chart>" with a version picker of every version its repository lists,
 // whether the archive matched the index's digest, the namespace and release name to install into

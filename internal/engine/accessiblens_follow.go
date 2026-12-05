@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Following a refusal (G3; architecture §5, "A refusal counts, whoever met it"). A user whose one
+// Following a refusal (architecture §5, "A refusal counts, whoever met it"). A user whose one
 // RoleBinding is in the context's namespace gets a plan that reads a kind in all namespaces first:
 // that namespace's rules allow the kind, and nothing else says no. The API server refuses that
 // read (403 Forbidden). From then on the kind is read namespace by namespace, whoever met the

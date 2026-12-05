@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// A node's Devices in its drawer (resource-parity › Nodes, G6): the devices dynamic resource
+// A node's Devices in its drawer: the devices dynamic resource
 // allocation drivers publish for the node in resource slices, from the cache through the
 // related-objects index SlicesByNode. Lens's documentation (its Device Resources pages, read, not
 // captured) names the section and that it lists each device a slice publishes for the node with its

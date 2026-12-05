@@ -10,5 +10,5 @@ import (
 
 // installDeepLinks returns no queue: only the macOS app registers the cogpit URL scheme so far
 // (D-47). The Linux package (D-108) registers none yet: there a link starts a second process, which
-// needs a hand-over to the running Cogpit that does not exist (G22); Windows packages come with M11.
+// needs a hand-over to the running Cogpit that does not exist. It is not built on Windows either.
 func installDeepLinks(*slog.Logger) *engine.DeepLinkQueue { return nil }

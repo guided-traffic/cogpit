@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// What the dock's logs and terminal tabs show, for agents (G17, D-44; engine/dockoutput.go): the
+// What the dock's logs and terminal tabs show, for agents (D-44; engine/dockoutput.go): the
 // window is the engine's DockOutputReader, which pages a tab's lines on the main goroutine, where
 // the widgets hold them. A terminal tab's strip offers the switch that lets agents read it,
 // "Agents may read", off when a tab opens; only this window sets it (dock.allowAgentRead is

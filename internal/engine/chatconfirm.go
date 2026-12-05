@@ -1,6 +1,6 @@
 package engine
 
-// What the built-in agent's chat shows while one of its tool calls runs (D-10, M12): a call that
+// What the built-in agent's chat shows while one of its tool calls runs (D-10): a call that
 // waits for the user's confirmation says so ("waiting for your confirmation") instead of
 // "running". The agent cannot see inside Dispatch whether the window's confirmer is showing, so it
 // asks beforehand with the same rules Dispatch applies.

@@ -8,7 +8,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The rows the user sees (G17, view.rows): a page of the open view's table as the window draws it,
+// The rows the user sees (view.rows): a page of the open view's table as the window draws it,
 // read from the view's snapshot, never from the API server. The snapshot is what the table shows:
 // the namespace filter, the search with its toggles, the status filter and the sort applied, its columns hidden and
 // arranged as the user left them (TableSnapshot.Columns, DisplayOrder), each cell's text as the

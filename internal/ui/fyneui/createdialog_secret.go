@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Create Secret (G9, D-19): the Secrets view's "+" opens the eighth create dialog. Its fields are
+// Create Secret (D-19): the Secrets view's "+" opens the eighth create dialog. Its fields are
 // inferred from Lens's documentation of the Secrets view (the dialog is not captured): the name,
 // the namespace, the type (Kubernetes' built-in types, Opaque first), the data as rows of a key and
 // a value, and labels and annotations as rows. A value is masked while typed or pasted, as a

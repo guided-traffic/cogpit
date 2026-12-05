@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// An Edit tab's "Revert to original" and its undo (G9, engine/editrevert.go). Neither writes to a
+// An Edit tab's "Revert to original" and its undo (engine/editrevert.go). Neither writes to a
 // cluster.
 
 func registerRevert(g *registrar) {

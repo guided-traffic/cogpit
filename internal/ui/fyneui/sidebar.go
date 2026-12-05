@@ -86,7 +86,7 @@ const (
 )
 
 // navLayout is the navigator's tree in the order of Lens's sidebar as captured from the running
-// app (docs/parity/ui-parity.md, Cluster sidebar): top-level kinds and groups of kinds, with
+// app: top-level kinds and groups of kinds, with
 // sub-groups (Config › Admission Policies, Network › Gateway API). Only kinds the cluster serves
 // appear, and a group without any is left out: the Gateway API sub-group appears with its CRDs.
 // Custom Resources is built from the cluster's kinds: Definitions, then one collapsed group per
@@ -130,7 +130,7 @@ var navLayout = []navEntry{
 	navGroup("devices", "Device Resources", "resourceclaims", "resourceclaimtemplates", "deviceclasses", "resourceslices"),
 	{id: kindNamespaces},
 	{id: kindEvents},
-	navGroup("helm", "Helm", "helmcharts", "helmreleases"), // Charts from the repositories of Helm's repositories.yaml (G11, D-29)
+	navGroup("helm", "Helm", "helmcharts", "helmreleases"), // Charts from the repositories of Helm's repositories.yaml (D-29)
 	navGroup("access", "Access Control",
 		"serviceaccounts", "clusterroles", "roles", "clusterrolebindings", "rolebindings", "podsecuritypolicies"),
 	{id: customGroup, title: "Custom Resources", items: []navEntry{{id: kindDefinitions}}},

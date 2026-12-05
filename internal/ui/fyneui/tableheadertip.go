@@ -7,7 +7,7 @@ import (
 )
 
 // A column header's tooltip: the snapshot's ColumnTips by column id (the Nodes list's Disk says
-// where its numbers come from, or why it is empty: G12), after the title whole when the column is
+// where its numbers come from, or why it is empty), after the title whole when the column is
 // too narrow for it (headerCell.cut). A header without either shows none. The
 // table follows the pointer itself (resourceTable.MouseMoved, which also drives the resize cursor
 // over the header's gaps), so a header cell is not hoverable: the table asks which header is under

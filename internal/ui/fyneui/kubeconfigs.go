@@ -14,7 +14,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// The kubeconfig sources in the GUI (G2): the Cluster menu's, the welcome page's, the navigator
+// The kubeconfig sources in the GUI: the Cluster menu's, the welcome page's, the navigator
 // header's "+" and the section root's "Add Kubeconfigs" (one dialog for files and folders,
 // syncpicker.go), the sources dialog with its Remove confirmation, the log of a connect (the
 // welcome page's warning icon, a section row's Show Connection Updates…), and the dialog that shows

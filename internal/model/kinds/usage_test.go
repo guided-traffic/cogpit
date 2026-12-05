@@ -59,7 +59,7 @@ func TestUsageCells(t *testing.T) {
 	}
 }
 
-// A part the provider did not measure is an empty cell, not "0%" (G12: a Nodes list right after
+// A part the provider did not measure is an empty cell, not "0%" (a Nodes list right after
 // connecting showed CPU 0% beside a memory value, when Prometheus's CPU rate had no series yet).
 func TestUsageCellsLeaveAMissingPartEmpty(t *testing.T) {
 	nodes := profile(t, "nodes")

@@ -13,7 +13,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The tab bar of cluster views (ui-parity › Layout, G5). Captured from Lens Desktop: a single click
+// The tab bar of cluster views. Captured from Lens Desktop: a single click
 // in the navigator opens a preview tab, a double click (or ⇧↵) a fixed tab; a tab reads "<view> -
 // <context>" with the cluster's icon and a close button; the preview tab's title is italic. From
 // Lens's shortcuts page: ⌘W closes the tab, ⌃- and ⌃⇧- go back and forward in the tab's history,

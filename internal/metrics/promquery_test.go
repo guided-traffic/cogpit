@@ -16,8 +16,8 @@ func promProviderWith(t *testing.T, c *promCluster, q metrics.QuerySettings) met
 	return promProvider(t, c, metrics.PrometheusOptions{Query: q})
 }
 
-// A query format that fixes where a node's series come from asks that source alone (G12,
-// Cluster Settings › Metrics): the Prometheus Operator's never the root cgroup its kubelet
+// A query format that fixes where a node's series come from asks that source alone (Cluster
+// Settings › Metrics): the Prometheus Operator's never the root cgroup its kubelet
 // ServiceMonitor drops, cAdvisor-only never node-exporter.
 func TestQueryFormatFixesTheNodeSource(t *testing.T) {
 	ctx := context.Background()

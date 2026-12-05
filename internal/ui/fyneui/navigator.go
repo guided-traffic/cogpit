@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The navigator's header and tree (ui-parity › Layout and Clusters). Captured from Lens Desktop:
+// The navigator's header and tree. Captured from Lens Desktop:
 // above the tree a dropdown of the scope the tree shows (one cluster, or a section such as "Local
 // Kubeconfigs") and a search button; the tree's root is the cluster, with its icon, a connection
 // dot and a ›, and a ‹ to go back; hovering an item shows "<item> - <context>". From Lens's

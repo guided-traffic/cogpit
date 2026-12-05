@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Flux CD (G23, D-9, D-33): curated profiles of the Flux toolkit's kinds, registered with the
+// Flux CD (D-9, D-33): curated profiles of the Flux toolkit's kinds, registered with the
 // other curated CRD profiles (verticalpodautoscalers.go) by this file's init. Lens shows them in its
 // paid Flux section (captured: the navigator's structure only); its columns, drawers and actions
 // are not captured, so everything here is Cogpit's reading of Flux's own conventions (inferred):

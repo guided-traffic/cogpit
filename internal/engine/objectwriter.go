@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// ObjectWriter is the cluster side of editing, creating and deleting objects of any kind (G9):
+// ObjectWriter is the cluster side of editing, creating and deleting objects of any kind:
 // mapping kinds to resources through discovery, and the generic writes through the dynamic
 // client. *cluster.Conn implements it; tests put a fake in Backend.Actions. The engine reaches it
 // with a type assertion on Backend.Writer, so that this area never grows Actions.

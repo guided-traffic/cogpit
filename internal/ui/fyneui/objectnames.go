@@ -160,7 +160,7 @@ func placeRows(rows *fyne.Container, context string, namespaces []string, objs [
 // contextValue is a dialog's Context row value: the context's id as it is, "kind-cogpit
 // [kubernetes_configs/walk-kind.yaml]", the context in the text colour and the source label that
 // tells two files' contexts of one name apart (D-28, engine.SourceContextID) in the kind word's
-// grey (the owner's alpha walk, AW7: "Dann lass es gerne in dem Format wie es ist, aber grau wäre
+// grey (the owner's walk, AW7: "Dann lass es gerne in dem Format wie es ist, aber grau wäre
 // top"), wrapped as before: on the context's line where it fits. An id without a label (the demo)
 // is the context alone.
 func contextValue(id string, width float32) *paragraph {

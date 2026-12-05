@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// The Flux CD actions (resource-parity › Paid Lens Desktop views › Flux CD, G23; D-33, decided by
+// The Flux CD actions (D-33, decided by
 // the owner): Reconcile, Reconcile with Source, Reset, Suspend and Resume on one Flux object and on
 // a selection, each one JSON merge patch per object as the flux CLI sends it (cluster.FluxPatch),
 // bound to the object's UID. Lens's Flux actions are not documented or captured: their names, menu

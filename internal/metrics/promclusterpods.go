@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The cluster Overview's Pods history (G12): the pods on the cluster's nodes over the chart's range,
+// The cluster Overview's Pods history: the pods on the cluster's nodes over the chart's range,
 // from kube-state-metrics through Prometheus, asked for once when the page opens or its range
 // changes; the cache counts the pods after that (engine/clusteroverview_charts.go). The count is
 // the cache's rule: the pods scheduled to a node of the group that have not finished (neither

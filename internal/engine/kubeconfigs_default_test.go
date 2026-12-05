@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// The default synced folder (~/.kube, G2). Every test names a temporary directory as "the home":
+// The default synced folder (~/.kube). Every test names a temporary directory as "the home":
 // the engine takes the folder as an option and never looks up the home directory, so none of these
 // tests can read the developer's real ~/.kube.
 

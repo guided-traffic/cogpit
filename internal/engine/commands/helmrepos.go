@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Helm chart repositories (G11, D-29, architecture §8): the repositories Helm's own
+// Helm chart repositories (D-29, architecture §8): the repositories Helm's own
 // repositories.yaml lists. They are added and removed with the helm CLI only (helm repo add, helm
 // repo remove; owner): Cogpit writes nothing into Helm's file or folders, so there is no command
 // that adds or removes one. The list reads them (name, URL without a user or password, whether

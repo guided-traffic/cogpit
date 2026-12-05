@@ -22,7 +22,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// Helm chart repositories (G11, D-29, architecture §8): the repositories Helm's own
+// Helm chart repositories (D-29, architecture §8): the repositories Helm's own
 // repositories.yaml lists. The helm CLI adds and removes them (helm repo add, helm repo remove);
 // Cogpit reads the file, never writes it or anything in Helm's folders. The file's size and
 // modification time are looked at every 2 seconds (as the kubeconfig sync folders are) and the file

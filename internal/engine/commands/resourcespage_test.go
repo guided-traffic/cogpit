@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// TestResourcesListPagesThroughEveryNamespace (the side finding of the gate walk's GW9, D-106): a
+// TestResourcesListPagesThroughEveryNamespace (the side finding of the owner's GW9, D-106): a
 // resources.list without a limit answers 100 rows, so the namespace filter, which asked so, offered
 // the first 100 namespaces of a larger cluster; with offset every row is read page by page, in the
 // name order, each row once.

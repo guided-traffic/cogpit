@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The owner's evening requirements (G12) on a hub over both providers, with a clock the test moves
+// The owner's evening requirements on a hub over both providers, with a clock the test moves
 // and polls the test starts (metrics.Kick): history from Prometheus once, then the Metrics Server's
 // live values; the network and the filesystem only while shown; falling back to one provider only
 // while the other fails; the seam without a point twice and the gap filled once; the status line's

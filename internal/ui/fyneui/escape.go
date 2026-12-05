@@ -7,7 +7,7 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-// Escape closes the innermost thing open, and only that (the owner's alpha walk, AW2, AW3, AW4 and
+// Escape closes the innermost thing open, and only that (the owner's walk, AW2, AW3, AW4 and
 // AW19; D-116). Before, the window's Escape knew the palette, the notifications, a settings page
 // and the drawer only, so over a dialog it closed the drawer behind it (Rollback's confirmation,
 // AW3) or did nothing (Connection Updates, AW19); and Fyne hands a key to the widget that has the

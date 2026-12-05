@@ -19,7 +19,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// The one dialog that adds kubeconfigs (G2): "Sync Files and Folders". Lens opens the system's file
+// The one dialog that adds kubeconfigs: "Sync Files and Folders". Lens opens the system's file
 // dialog titled "Sync file(s)" or "Sync Files and Folders" with the button "Sync", which takes
 // files and folders together (captured). Fyne's own file dialogs choose either a file or a folder,
 // so this is a small browser of Cogpit's own with the same semantic: select a file or a folder in
@@ -27,7 +27,8 @@ import (
 // files are listed (kubeconfigs may be named .kubeconfig), and the status line names the path that
 // will be synced. The dialog reads directory listings only, never file contents. On macOS the
 // system's own open panel stands in (D-72) (pickFiles, filepicker_choosers.go): this browser is the
-// fallback where the system has no panel (Windows and Linux until M11, Fyne's test driver).
+// fallback where the system has no panel (Windows and Linux, whose panels are not built, and Fyne's
+// test driver).
 
 // maxSyncPickerEntries bounds the rows of one folder: a folder with more is not a folder of
 // kubeconfigs, and building thousands of rows would stall the window.

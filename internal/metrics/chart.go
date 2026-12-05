@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// chart is an object scope's series while a drawer shows the object (G12, owner): the
+// chart is an object scope's series while a drawer shows the object (owner): the
 // history a provider with history (Prometheus) gave when the drawer opened or a range changed,
 // continued by the live values (the Metrics Server's measurements, or Prometheus's newest points
 // when the Metrics Server does not answer). Per target: "" is the pod or node, then a pod's

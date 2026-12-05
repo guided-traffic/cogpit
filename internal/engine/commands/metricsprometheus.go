@@ -9,7 +9,7 @@ import (
 )
 
 // cluster.prometheus and cluster.setPrometheus: which Prometheus a connected cluster's metrics
-// come from (G12; Lens: Cluster settings → Metrics, the Prometheus service address and a path
+// come from (Lens: Cluster settings → Metrics, the Prometheus service address and a path
 // prefix). The setting is kept in Cogpit's own preferences per context, never in the kubeconfig or
 // the cluster.
 

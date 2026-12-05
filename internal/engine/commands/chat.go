@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The built-in agent's chat column (D-10, M12; engine/chat.go). Whether it is shown is UI state, so
+// The built-in agent's chat column (D-10; engine/chat.go). Whether it is shown is UI state, so
 // agents see in ui_state that the user has the chat open and can open it for them; what is said
 // in it stays in the window (the chat itself is no command and no MCP tool).
 

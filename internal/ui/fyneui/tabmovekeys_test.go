@@ -20,7 +20,7 @@ func dockStepIDs(u engine.UIState) []string {
 	return out
 }
 
-// TestMoveTabKeysMoveTheDocksTab (the owner's alpha walk, AW10: ⌘⌥⇧← and ⌘⌥⇧→ did nothing in the
+// TestMoveTabKeysMoveTheDocksTab (the owner's walk, AW10: ⌘⌥⇧← and ⌘⌥⇧→ did nothing in the
 // dock): View › Move Tab Left and Right move the active tab of the bar the keyboard works in. The
 // dock's while the keys are in it: its Edit tab's editor, also after a click on that tab, which
 // gives the editor the keys (D-115), and after ⌘⌥→ switched the tab bar's tabs, which leaves them

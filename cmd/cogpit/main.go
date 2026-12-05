@@ -392,7 +392,7 @@ func openWorkspace(logger *slog.Logger) *engine.Workspace {
 }
 
 // openHotbar keeps the hotbar's pinned clusters in <user config dir>/Cogpit/hotbar.json (D-83: one list),
-// owner-only (G13). Without a configuration directory the hotbar lives in memory for the run.
+// owner-only. Without a configuration directory the hotbar lives in memory for the run.
 func openHotbar(logger *slog.Logger) *engine.Hotbar {
 	dir, err := os.UserConfigDir()
 	if err != nil {
@@ -403,7 +403,7 @@ func openHotbar(logger *slog.Logger) *engine.Hotbar {
 }
 
 // openPreferences keeps Cogpit's preferences (theme, time zone, editor, terminal, tables) in
-// <user config dir>/Cogpit/preferences.json, owner-only (G13). Without a configuration directory
+// <user config dir>/Cogpit/preferences.json, owner-only. Without a configuration directory
 // they live in memory for the run.
 func openPreferences(logger *slog.Logger) *engine.PreferencesStore {
 	dir, err := os.UserConfigDir()
@@ -429,7 +429,7 @@ func openKubectl(logger *slog.Logger) *engine.Kubectl {
 
 // openClusterSettings keeps each cluster's display name, icon and terminal settings in
 // <user config dir>/Cogpit/cluster-settings.json and its uploaded icons in cluster-icons/, owner-only,
-// never in the kubeconfig (G13). Without a configuration directory they live in memory for the run.
+// never in the kubeconfig. Without a configuration directory they live in memory for the run.
 func openClusterSettings(logger *slog.Logger) *engine.ClusterSettingsStore {
 	dir, err := os.UserConfigDir()
 	if err != nil {
@@ -458,7 +458,7 @@ func openMetricsSettings(logger *slog.Logger) *engine.MetricsSettings {
 // openHelmRepos reads the Helm chart repositories of Helm's own repositories.yaml, resolved here
 // and only here as the helm CLI resolves it ($HELM_REPOSITORY_CONFIG, else $HELM_CONFIG_HOME, else
 // Helm's configuration folder; helm.RepositoryConfigPath), and keeps their indexes in
-// <user cache dir>/Cogpit/helm/indexes, owner-only (D-29, G11). Cogpit writes nothing into Helm's
+// <user cache dir>/Cogpit/helm/indexes, owner-only (D-29). Cogpit writes nothing into Helm's
 // file or folders. Without a cache directory the indexes go under the configuration directory;
 // without either there are no repositories. The user's allowances to send a repository's user and
 // password over plain http live in <user config dir>/Cogpit/helm-http-approvals.json, owner-only

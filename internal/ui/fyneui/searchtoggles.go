@@ -13,7 +13,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The search field's toggles (ui-parity › Tables, G5): match case ("Aa") and regular expression
+// The search field's toggles: match case ("Aa") and regular expression
 // (".*"), captured in Lens Desktop's search field. Their state is the engine's
 // (UIState.FilterOptions, set with ui.setFilter), each tab its own, so an agent sees and sets what
 // the user sees. Cogpit's look and rules, inferred (Lens's are not captured): the two sit inside
