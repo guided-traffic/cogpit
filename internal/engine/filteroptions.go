@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The search field's toggles (ui-parity › Tables, G5): match case ("Aa") and regular expression
+// The search field's toggles: match case ("Aa") and regular expression
 // (".*"), captured from Lens Desktop without their rules. Cogpit's reading, inferred (Cogpit's
 // defaults, not the owner's decision):
 //   - both off: every whitespace-separated term must occur in one of the row's cells, ignoring

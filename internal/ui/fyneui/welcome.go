@@ -20,7 +20,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// The welcome page (ui-parity › Layout, "Welcome page (Help › Welcome)"; G5, G13). Lens has one
+// The welcome page. Lens has one
 // behind Help › Welcome; its content is not captured, so the page, its wording and its layout are
 // Cogpit's own (inferred, Cogpit's defaults, not the owner's decision):
 //   - Cogpit's logo, "Welcome to Cogpit" and a line saying what Cogpit is;

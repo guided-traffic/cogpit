@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The Helm charts are a local kind (architecture §5, "Scopes, local and virtual kinds"; G11):
+// The Helm charts are a local kind (architecture §5, "Scopes, local and virtual kinds"):
 // Cogpit makes one object per chart of the chart repositories Helm's repositories.yaml lists (D-29), from their
 // downloaded indexes (engine/helmrepos.go), and writes them into the connected backend's local
 // store. Nothing about them comes from a cluster. Their shape:
@@ -59,7 +59,7 @@ var helmCharts = &model.KindProfile{
 	DetailTitle: "Chart",
 	Namespaced:  false,
 	Local:       true,
-	// The columns of Lens's Charts view (resource-parity › Helm), the chart's icon first, without a
+	// The columns of Lens's Charts view, the chart's icon first, without a
 	// title (inferred: Lens draws icons; their column is not captured). The window fetches an icon
 	// only while it shows the row and Preferences › Load chart icons is on (D-46).
 	Columns: []model.Column{

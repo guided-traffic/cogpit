@@ -4,7 +4,7 @@ package metrics
 // Prometheus, Kubernetes Metrics Server, No metrics, captured; Cogpit: the switches of the two
 // metrics integrations, each on its section of Cluster Settings since D-87, and
 // cluster.settings.set's metricsSource). Automatic is Cogpit's normal case, both providers together
-// (the owner's requirement, G12); the others turn one provider or both off for the cluster: an off
+// (the owner's requirement); the others turn one provider or both off for the cluster: an off
 // provider is never detected nor asked, and leaves the source row under the charts.
 
 // Source is a cluster's metrics source.

@@ -6,13 +6,13 @@ import (
 	"slices"
 )
 
-// Moving tabs (the owner's gate walk, GW4: "Man muss Tab beliebig anordnen können"). A tab of the
+// Moving tabs (the owner's walk, GW4: "Man muss Tab beliebig anordnen können"). A tab of the
 // tab bar, or of the dock, moves to another place among the tabs its bar shows: the tab bar's are
 // the shown cluster's (TabsShown), the dock's the shown cluster's and those of no cluster
 // (DockInScope). The tabs the bar does not show keep their places among the others. The window
 // drags a tab there (tabbar.go, dock.go, stripdrag.go); ui.tab.moveLeft and ui.tab.moveRight move
 // the active tab one place (View › Move Tab Left and Right), the tab bar's, or with dock the dock's
-// (the owner's alpha walk, AW10: the keys did nothing in the dock; the window sends dock while the
+// (the owner's walk, AW10: the keys did nothing in the dock; the window sends dock while the
 // keyboard works in the dock, tabmovekeys.go). The order is UI state: agents see it in ui_state,
 // and the tab bar's survives a restart with the tabs (persist.go keeps their order). The lead's
 // decisions, open to revision (D-106).

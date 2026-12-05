@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The command palette (G13, ⌘⇧P; ui-parity › Command palette): a searchable list of what the
+// The command palette (⌘⇧P): a searchable list of what the
 // window's menus offer in the current UI state. Registry.Palette builds it from the registry's
 // metadata, so a command appears in it without palette code; which commands, and with which
 // parameters (decided, Cogpit's reading, Lens's palette is not captured beyond its "Switch to" and

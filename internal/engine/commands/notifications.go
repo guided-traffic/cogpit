@@ -6,9 +6,9 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The notification log's commands (engine/notifications.go, ui-parity › Appearance: "Notifications
-// in the title bar"): what the user was told, for the title bar's bell and for agents. Reading it
-// is a read of Cogpit's own state, marking and clearing are the window's (A18): none reaches a
+// The notification log's commands (engine/notifications.go): what the user was told, for the
+// title bar's bell and for agents. Reading it is a read of Cogpit's own state, marking and
+// clearing are the window's (A18): none reaches a
 // cluster. A message the window raised itself, or one quoting a Helm action's error, reaches every
 // other caller filtered: the cached Secrets' values replaced, the action's inline values removed
 // (A19).

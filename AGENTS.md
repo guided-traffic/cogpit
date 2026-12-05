@@ -1,14 +1,14 @@
 # AGENTS.md: guide for AI agents and contributors
 
-Cogpit is an open-source, native Kubernetes IDE written in **Go**: a clean-room reimplementation of
-the current Lens Desktop for macOS, Linux and Windows. The goal is Lens parity (the same navigation,
-resource views, actions, shortcuts and workflows), a UI that stays fast because it reads only from a
-cache, and a tool that agents can drive completely over MCP, the UI included. The product name is
+Cogpit is an open-source, native Kubernetes IDE written in **Go** for macOS, Linux and Windows: the
+navigation, resource views, actions, shortcuts and workflows a Lens Desktop user knows, built clean
+room, a UI that stays fast because it reads only from a cache, and a tool that agents can drive
+completely over MCP, the UI included. The product name is
 always written **Cogpit** in user-facing text; machine names stay lowercase (module
 `github.com/guided-traffic/cogpit`, binaries `cogpit` and `cogpit-cli`). Read this file first, then
 `docs/`.
 
-**State:** alpha. What is built and what comes next: [`ROADMAP.md`](ROADMAP.md) and
+**State:** stable, released as 1.x with semantic versioning. What is built and what is open: [`ROADMAP.md`](ROADMAP.md) and
 [architecture](docs/developer/architecture.md). Releases (a signed, notarized macOS disk image with
 Sparkle updates, a Windows setup with WinSparkle updates, Linux `.deb` packages with an APT
 repository) and their notes: the GitHub releases. The documentation method comes from
@@ -18,14 +18,9 @@ repository) and their notes: the GitHub releases. The documentation method comes
 
 | Read | Why |
 |---|---|
-| [`ROADMAP.md`](ROADMAP.md) | One page: stage, headline numbers, every dimension, what's next |
+| [`ROADMAP.md`](ROADMAP.md) | One page: what Cogpit runs on, what is open, the work list |
 | [`docs/developer/decisions.md`](docs/developer/decisions.md) | What is decided and why, what is open |
 | [`docs/developer/architecture.md`](docs/developer/architecture.md) | Packages, layering, the engine/UI seam, the cache, MCP and the agent |
-| [`docs/parity/target-app-parity.md`](docs/parity/target-app-parity.md) | The assessment against Lens Desktop 2026.10.51501 |
-| [`docs/parity/gaps.md`](docs/parity/gaps.md) | Every open shortfall, ranked: the work list to pick from |
-| [`docs/parity/roadmap.md`](docs/parity/roadmap.md) | Alpha gate, milestones, **current focus** |
-| [`docs/parity/ui-parity.md`](docs/parity/ui-parity.md), [`resource-parity.md`](docs/parity/resource-parity.md), [`platform-parity.md`](docs/parity/platform-parity.md), [`beyond-lens.md`](docs/parity/beyond-lens.md) | The checklists |
-| [`docs/parity/README.md`](docs/parity/README.md) | How the progress pages work and the rules for updating them |
 | [`docs/developer/conventions.md`](docs/developer/conventions.md) | The rules in detail, the documentation rules included |
 | [`docs/developer/extending.md`](docs/developer/extending.md) | Checklists: adding a command, a kind profile, a package, a cache consumer |
 | [`docs/developer/testing.md`](docs/developer/testing.md) | Test tiers, fixtures, the rules against flaky tests, the budgets |
@@ -102,15 +97,14 @@ tests with the race detector.
 
 1. **Everything is a command.** New user-visible behaviour is an engine command with an id, label,
    menu path, shortcut, parameter type, `enabled` (with a reason), `verbs`, `danger` and `run`, plus
-   tests. It becomes an MCP tool automatically. Use the ids in
-   [`resource-parity.md`](docs/parity/resource-parity.md) and
-   [`ui-parity.md`](docs/parity/ui-parity.md).
+   tests. It becomes an MCP tool automatically. Ids follow the existing ones in
+   [`commands.md`](docs/developer/commands.md) ([extending](docs/developer/extending.md#adding-a-command)).
 2. **UI state is engine state.** The GUI changes view, filter, selection and drawer only through
    `ui.*` commands, so agents see and drive the same state.
 3. **Discover, don't assume.** Kinds, versions, permissions and metrics providers come from the
    cluster at runtime. A missing kind, permission or provider is a state the UI shows, not an error.
-4. **Clean-room against the current Lens Desktop.** Behaviour and look by observation and its
-   documentation. No code, text or asset from Lens Desktop, OpenLens or Freelens
+4. **Clean room.** Where Cogpit follows Lens Desktop, it does so by observing its behaviour and
+   look and reading its documentation. No code, text or asset from Lens Desktop, OpenLens or Freelens
    ([D-12](docs/developer/decisions.md#d-12-parity-sources)).
 5. **Tests are the gate** ([`testing.md`](docs/developer/testing.md)). Tests never read the
    developer's `~/.kube/config`; cluster tests create their own `kind` cluster or envtest control
@@ -126,10 +120,9 @@ tests with the race detector.
    a failed login, scrubbed and capped, into the connection log (D-66)
    ([credentials](docs/security/credentials.md), [agents and MCP](docs/security/agents-and-mcp.md)).
 10. **The docs show the current state, and only that.** Every change updates the documentation it
-    affects in the same commit: the checklist row, the gap and the numbers they feed
-    ([rules](docs/parity/README.md#rules-for-every-progress-page)), the decision's status, the
-    security page whose mechanism changed and the `H-<n>` it opens or closes, architecture,
-    `usage.md` for what a user sees, the current focus in `roadmap.md`. Docs carry **no history**
+    affects in the same commit: the open item in [`ROADMAP.md`](ROADMAP.md), the decision's status,
+    the security page whose mechanism changed and the `H-<n>` it opens or closes, architecture,
+    `usage.md` for what a user sees. Docs carry **no history**
     (no dates, release versions, "since", "no longer", change lines or revision tables: git and the
     GitHub releases hold them), **no stories of fixed bugs**, **no process meta** (quotes, walk or
     finding ids, session names), and **no long text for simple facts**; each fact has one home and
@@ -149,15 +142,12 @@ tests with the race detector.
 
 ## 4. Picking work
 
-Priorities: infrastructure first, then the alpha-gate workflows, then breadth, then the long tail.
+Priorities: bugs users report first, then what keeps a release safe (stability, the
+[performance budgets](docs/developer/testing.md#performance-budgets)), then the open items.
 
-0. **Read [`ROADMAP.md`](ROADMAP.md), then [`docs/parity/gaps.md`](docs/parity/gaps.md).** When
-   your work moves a number or closes a gap, update the checklist row, the gap entry and the
-   numbers they feed in the same pull request
-   ([rules](docs/parity/README.md#rules-for-every-progress-page)).
-1. [`docs/parity/roadmap.md`](docs/parity/roadmap.md) → **Current focus**.
-2. The scorecard ([`docs/parity/scorecard.md`](docs/parity/scorecard.md), `make scorecard`): the
-   budgets not met and the ones not measured yet.
+1. The issues assigned to you, then the bugs reported on GitHub.
+2. [`ROADMAP.md`](ROADMAP.md) → **Open**: when your work closes an item, remove it in the same
+   pull request.
 3. `log/devlog.md` (local, gitignored) → the "Still open" bullets of recent entries.
 
 ## 5. Before you finish a task
@@ -169,15 +159,13 @@ go build ./...                          # the tree builds
 go vet ./internal/<pkg>/...             # the packages you touched
 go test ./internal/<pkg>/...            # their tests, without -race
 make test-ui                            # internal/ui/fyneui's tests in parallel shards (D-112)
-go run ./hack/parity                    # only when a checklist or a progress page changed; rewrites
-                                        # docs/parity/parity-checklist.md, commit it with the change
 go run ./hack/readmecmds                # only when commands changed: the table in docs/developer/commands.md
 # -race on the one package only when the change is about concurrency (cache, journals, terminal)
 ```
 
 CI ([`release.yml`](.github/workflows/release.yml), one job per check with its own make target,
 none longer than ten minutes: [releasing › CI](docs/developer/releasing.md#ci)) runs on every push
-and pull request: lint (depguard layering included), parity, GoSec, govulncheck, cyclomatic
+and pull request: lint (depguard layering included), GoSec, govulncheck, cyclomatic
 complexity, the race tests (the UI's package in five shards), the tests the race detector keeps
 from running, the kind, drain and envtest cluster tests, the macOS-only tests and the app, every
 test on Windows, the Linux and Windows packages, on Linux and Windows the shipped app started once
@@ -193,8 +181,8 @@ sentence that no longer holds.
 
 Then commit and push, in [Conventional Commits](docs/developer/conventions.md#commits-and-pull-requests)
 form, **without `Co-Authored-By` trailers or "Generated with" lines**, and **never with `!` or a
-`BREAKING CHANGE:` footer** (1.0.0 is the owner's call; until then `.releaserc.json` turns a
-breaking change into a minor release). A commit that only changes documentation carries
+`BREAKING CHANGE:` footer** (a breaking change makes a major release, and the next major version
+is the owner's call). A commit that only changes documentation carries
 `[skip ci]` and is never the newest commit of a push with code. Agents may commit and push to
 `main` on their own; don't wait for CI before the next step. Append a terse entry to
 `log/devlog.md`: what landed, numbers, what's still open. Keep the tree building at every step.
@@ -217,7 +205,7 @@ breaking change into a minor release). A commit that only changes documentation 
   (`git switch -c <topic> origin/main`) and ends as a pull request the lead merges itself once CI
   is green: rebase on `main` first. The worktree stays for the lead's next task and goes, once
   clean, when the owner closes that lead.
-- **Numbers at merge time.** A new decision, gap or security gap is written `D-153`, `G-new`,
+- **Numbers at merge time.** A new decision or security gap is written `D-new` or
   `H-new` on the branch and gets the next free number on `main` in the rebase before the merge, so
   two leads never take the same one.
 - **One real app at a time.** Every Cogpit process shares `<user config dir>/Cogpit` (sources,
@@ -231,8 +219,7 @@ breaking change into a minor release). A commit that only changes documentation 
 
 ## 7. Where things are tracked
 
-- [`ROADMAP.md`](ROADMAP.md) and [`docs/parity/`](docs/parity/README.md): where Cogpit stands
-  against Lens, what's next, the work list.
+- [`ROADMAP.md`](ROADMAP.md): what Cogpit runs on and what is open, the work list.
 - [`docs/developer/decisions.md`](docs/developer/decisions.md): decisions, open and taken.
 - [`docs/security/`](docs/security/README.md): the security architecture and its open gaps
   (`H-<n>`).

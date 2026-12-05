@@ -7,9 +7,9 @@ import (
 	"sync"
 )
 
-// Start at login (D-48, the lead's decision for the owner to confirm; ui-parity › Preferences ›
-// Start at login; Lens's Preferences › Application › "Automatic start-up", inferred from its
-// documentation). Whether Cogpit starts when the user logs in is the operating system's state, not
+// Start at login (D-48, the lead's decision for the owner to confirm; Lens's Preferences ›
+// Application › "Automatic start-up", inferred from its documentation). Whether Cogpit starts
+// when the user logs in is the operating system's state, not
 // Cogpit's file: on macOS 13 and later the app's own login item (SMAppService.mainAppService),
 // which the user also sees and switches in System Settings › General › Login Items. So Cogpit keeps
 // no copy: UIState.LoginItem shows the status as macOS reports it, read when the Preferences ask

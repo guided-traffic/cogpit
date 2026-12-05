@@ -7,8 +7,8 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// A cluster's menu beyond connecting (ui-parity › Clusters, "Cluster menu: connect, disconnect,
-// settings, add to hotbar, remove"): Disconnect closes Cogpit's connection, Remove from Cogpit
+// A cluster's menu beyond connecting (connect, disconnect, settings, add to
+// hotbar, remove): Disconnect closes Cogpit's connection, Remove from Cogpit
 // unlinks the context's kubeconfig file (engine/contextlink.go, engine/disconnect.go). Neither
 // sends anything to a cluster, and neither writes or deletes a kubeconfig file.
 

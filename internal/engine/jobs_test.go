@@ -202,7 +202,7 @@ func TestJobsRace(t *testing.T) {
 	})
 }
 
-// TestJobCancelKeepsItsTab (G4): job.cancel's CancelJob stops a job's work and keeps its tab, whose
+// TestJobCancelKeepsItsTab: job.cancel's CancelJob stops a job's work and keeps its tab, whose
 // outcome says it was cancelled (by an agent, when one did) and adds what Run said it did and did
 // not do; the steps' counts follow the steps. A job that ended, a tab that is no job and an unknown
 // tab cannot be cancelled.
@@ -283,7 +283,7 @@ type jobProbeParams struct {
 	Steps int `json:"steps"`
 }
 
-// TestJobKeepsItsCommandsContext (G4): a job started by a command keeps the command's context
+// TestJobKeepsItsCommandsContext: a job started by a command keeps the command's context
 // values (its origin, the confirmation that bound it) but outlives the call; an agent's job gets an
 // "ended" audit line after its command's "requested" and "done" lines, with its outcome.
 func TestJobKeepsItsCommandsContext(t *testing.T) {

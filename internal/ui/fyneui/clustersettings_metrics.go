@@ -12,7 +12,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Cluster settings › Metrics › Hide metrics from the UI (G12, G13; engine/hidemetrics.go). Lens
+// Cluster settings › Metrics › Hide metrics from the UI (engine/hidemetrics.go). Lens
 // has a multi-select of metrics, "Hide all metrics" and "Reset" buttons and a line that says all
 // metrics are visible when none is hidden (captured). Cogpit's control: two rows of checks, the
 // places metrics show in (Cluster: the Overview's charts; Nodes; Pods; Containers) and what they

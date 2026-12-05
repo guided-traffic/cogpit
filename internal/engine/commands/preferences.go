@@ -8,7 +8,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Preferences (G13; engine/preferences.go): Cogpit's own settings, the Preferences page (⌘,).
+// Preferences (engine/preferences.go): Cogpit's own settings, the Preferences page (⌘,).
 // preferences.set changes only Cogpit's preferences file, never a cluster or a kubeconfig, so it
 // is a UI command that agents run freely (D-2), except the local terminal's shell and its
 // arguments, which name a program Cogpit runs and are refused for every origin but the GUI

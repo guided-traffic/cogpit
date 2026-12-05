@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// A cluster's Settings › Node Shell (G13, D-37; engine/nodeshell.go), as Lens's page holds it (its
+// A cluster's Settings › Node Shell (D-37; engine/nodeshell.go), as Lens's page holds it (its
 // capture: the image, Lens's default shown as the field's placeholder, and an optional image pull
 // secret in kube-system): the image of the privileged pod a node shell runs, by its short name with
 // the pin behind it (the owner's R30, as Preferences' debug image and the debug dialog show one;

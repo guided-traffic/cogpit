@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// Helm upgrade (G11, architecture §8): Lens's Upgrade opens a "Helm Upgrade: <name>" dock tab
+// Helm upgrade (architecture §8): Lens's Upgrade opens a "Helm Upgrade: <name>" dock tab
 // with the release's values (captured); helm.release.upgrade upgrades the release with the tab's
 // values, or with values a caller passes (the drawer's Save), through the Helm SDK in Cogpit's
 // process, mutating (privilege-footprint.md), recorded in the Helm journal first (D-11). The chart

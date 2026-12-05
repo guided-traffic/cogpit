@@ -16,7 +16,7 @@ anything you send.
 
 ## Supported versions
 
-Cogpit is released as 0.x versions from `main` on the
+Cogpit is released from `main` on the
 [releases page](https://github.com/guided-traffic/cogpit/releases). Only the latest release
 receives security fixes: a fix ships in a new release, never as a patch to an older one
 ([how a release is built and how the app updates](docs/security/updates.md)).

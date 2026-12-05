@@ -13,7 +13,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Logs tabs (ui-parity › Logs, gap G8). A logs tab shows a pod's container (pod.logs) or every
+// Logs tabs. A logs tab shows a pod's container (pod.logs) or every
 // container of the pods a controlling resource owns (workload.logs). Its options live in the
 // engine, on the tab (DockTab.Logs), so that agents read them with ui_state and set them with
 // logs_setOptions like the user does; the GUI renders them. Previous changes the request to the

@@ -13,7 +13,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The view header's status filter (D-34, owner; ui-parity › Tables): beside the namespace filter, a
+// The view header's status filter (D-34, owner): beside the namespace filter, a
 // button naming the selection ("All states", the one state, "3 states") opens the states the view's
 // rows carry (the snapshot's StateChoices): "All states", then a check per state with a dot in its
 // colour and its count, under its column's title when the view has several state columns (an Argo

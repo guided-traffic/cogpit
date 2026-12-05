@@ -7,8 +7,8 @@ import (
 	fyneterm "github.com/fyne-io/terminal"
 )
 
-// What the stream widgets show, as text for a reader outside them: an agent's dock.read (G17,
-// D-44; engine/dockoutput.go pages it). Both are read on the main goroutine, like the widgets.
+// What the stream widgets show, as text for a reader outside them: an agent's dock.read (D-44;
+// engine/dockoutput.go pages it). Both are read on the main goroutine, like the widgets.
 
 // LogOutput is what a log view shows, line by line, oldest first: the lines its rows show (the
 // sources it narrows to and its filter applied), each as shown (resource names and timestamps as

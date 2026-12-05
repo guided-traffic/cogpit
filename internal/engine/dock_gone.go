@@ -5,7 +5,7 @@ import (
 	"strconv"
 )
 
-// The dock's tabs of a context that leaves Cogpit (G5, G13). A removed kubeconfig source's
+// The dock's tabs of a context that leaves Cogpit. A removed kubeconfig source's
 // contexts (closeTabsOfSource) and those whose file is gone (closeTabsOfGoneFiles) lose their
 // cluster tabs (UIState.dropContexts) and their dock tabs with them: logs, terminals, shells, a node shell, editors and Helm tabs, every
 // tab bound to one of those contexts (a tab without a context, the Audit Log, stays). What a

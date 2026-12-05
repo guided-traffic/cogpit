@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The namespace filter when Namespaces cannot be listed (G3; engine/accessiblens_plan.go): it
+// The namespace filter when Namespaces cannot be listed (engine/accessiblens_plan.go): it
 // offers the cluster's accessible namespaces (Cluster Settings › Namespaces) and the namespaces
 // the open view reads one by one, instead of nothing (inferred: Lens's filter offers the
 // accessible namespaces then). Both come from the engine's state: UIState.ClusterSettings and the

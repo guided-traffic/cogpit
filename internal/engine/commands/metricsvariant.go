@@ -10,8 +10,8 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// ui.setMetricsVariant: what one chart in the detail drawer's Metrics section shows (G12,
-// architecture §9). Like the chart's range it is UI state the engine holds for the open drawer, so
+// ui.setMetricsVariant: what one chart in the detail drawer's Metrics section shows
+// (architecture §9). Like the chart's range it is UI state the engine holds for the open drawer, so
 // the window's variant buttons and an agent set the same thing, and it decides what Cogpit asks
 // Prometheus for: the network and the filesystem only while a chart shows them.
 

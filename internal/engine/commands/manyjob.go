@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Actions on a selection, within the call or as a background job (G4): Delete (object.deleteMany),
+// Actions on a selection, within the call or as a background job: Delete (object.deleteMany),
 // Restart (workload.restartMany), the Flux actions but Reconcile with Source (flux.reconcileMany,
 // suspendMany, resumeMany, resetMany; Reconcile with Source is always a job, fluxsourcejob.go) and
 // Argo CD's Sync and Refresh (argocd.application.syncMany, refreshMany). Each asks for its

@@ -12,7 +12,6 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 	"github.com/guided-traffic/cogpit/internal/engine/commands"
 	"github.com/guided-traffic/cogpit/internal/testkit"
-	"github.com/guided-traffic/cogpit/internal/testkit/scorecard"
 )
 
 // podReads are the server's reads of pods, by "verb pods [in namespace]".
@@ -106,9 +105,6 @@ func TestBudgetAccessibleNamespaces(t *testing.T) {
 		for _, n := range settled {
 			reads += n
 		}
-		how := "the engine against the fake API server, which enforces RBAC and counts reads per namespace"
-		scorecard.Record(t, scorecard.Measurement{Budget: "P15", Metric: "pod reads of a user limited to two named namespaces (one list and one watch each, none cluster-wide)",
-			Value: float64(reads), Unit: "requests", Limit: 4, How: how})
 
 		// The idle window opens once the connection's one-off work is done: the reviews counted
 		// above, the pods' watches open, and the custom kinds settled (on a cluster that serves the
@@ -119,8 +115,6 @@ func TestBudgetAccessibleNamespaces(t *testing.T) {
 		}
 		total := conn.Counter().Snapshot().Total
 		time.Sleep(idle)
-		scorecard.Record(t, scorecard.Measurement{Budget: "P15", Metric: fmt.Sprintf("requests of that user's open Pods view idle for %s", idle),
-			Value: float64(conn.Counter().Snapshot().Total - total), Unit: "requests", How: how})
 		if after := conn.Counter().Snapshot(); after.Total != total || !maps.Equal(podReads(srv), want) {
 			t.Errorf("idle cost %d requests, pod reads %v", after.Total-total, podReads(srv))
 		}

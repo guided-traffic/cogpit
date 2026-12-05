@@ -18,7 +18,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit/enginekit"
 )
 
-// The Flux section (G23): the navigator's Flux CD group, the Dashboard page, a Flux kind's view, row
+// The Flux section: the navigator's Flux CD group, the Dashboard page, a Flux kind's view, row
 // menu and drawer, over the real engine and commands with a cluster of synthetic Flux objects
 // (Cogpit's curated profiles, internal/model/kinds/flux*.go). PNGs: testdata/flux_*.png.
 

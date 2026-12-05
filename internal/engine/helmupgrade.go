@@ -12,7 +12,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The Helm Upgrade dock tab (architecture §8, G11): Lens's "Helm Upgrade: <name>" tab (captured)
+// The Helm Upgrade dock tab (architecture §8): Lens's "Helm Upgrade: <name>" tab (captured)
 // holds a release's user-supplied values in an editor whose text lives in the engine (editor.get,
 // editor.setText, as Edit tabs), with the chart and the version the upgrade installs on the tab
 // (DockTab.Helm). The values come from the cache: the newest revision's release record (a Secret,

@@ -17,7 +17,7 @@ import (
 	"sigs.k8s.io/yaml"
 )
 
-// Installing a chart (G11, architecture §8): helm install with the helm CLI's defaults (hooks run
+// Installing a chart (architecture §8): helm install with the helm CLI's defaults (hooks run
 // and waited for, not the objects' readiness; 5 minutes; server-side apply; no --create-namespace
 // unless asked; no --atomic), in Cogpit's process on the connection's own client configuration. A
 // dry run first renders the chart against the cluster without changing it (helm install

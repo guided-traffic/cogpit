@@ -1,6 +1,6 @@
 package fyneui
 
-// The area under a chart's series (G12, ui-parity › Cluster overview and charts, night run): Lens's
+// The area under a chart's series (night run): Lens's
 // metrics charts fill it (captured with the drawer's charts, "the chart's fill"); Cogpit's drew
 // lines only. Each run of a series' points (a line between gaps, chartgap.go) is filled down to
 // zero in the series' colour at chartFillAlpha, under the grid's reference lines, the event markers

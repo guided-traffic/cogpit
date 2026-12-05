@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Helm release actions (G11): rollback and uninstall through the Helm SDK in Cogpit's process,
+// Helm release actions: rollback and uninstall through the Helm SDK in Cogpit's process,
 // both destructive (privilege-footprint.md), confirmed for every origin, bound to the revision the
 // user saw, and recorded in the Helm journal before the SDK runs (D-11).
 

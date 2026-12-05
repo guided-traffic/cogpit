@@ -280,7 +280,7 @@ func exporterRate(metric, extra, matcher string, win time.Duration) string {
 }
 
 // node-exporter's network and disk metrics, which a node's Network and Filesystem charts read
-// where the cluster's Prometheus has them (G12), as its CPU and memory do (A43):
+// where the cluster's Prometheus has them, as its CPU and memory do (A43):
 // kube-prometheus-stack drops cAdvisor's root cgroup, so those charts stayed empty there. The
 // filesystem's usage reads the disks' gauges (metricFSSize, metricFSAvail in disk.go).
 const (

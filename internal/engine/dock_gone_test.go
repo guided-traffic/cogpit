@@ -18,7 +18,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// The dock's tabs of a context that leaves Cogpit (G5, G13). A removed source's or a vanished
+// The dock's tabs of a context that leaves Cogpit. A removed source's or a vanished
 // file's cluster tabs close (UIState.dropContexts); the dock's tabs of those contexts (logs,
 // terminals, a node shell, editors) close with them and are counted in the same notice; a node
 // shell's pod is deleted as its tab's close deletes it (D-37); an editor's unsaved text is kept as

@@ -4,7 +4,7 @@ import (
 	"fyne.io/fyne/v2"
 )
 
-// Lens's HELM_DRIVER on the Preferences page (G11; engine/helmdriver.go): where a new Helm install
+// Lens's HELM_DRIVER on the Preferences page (engine/helmdriver.go): where a new Helm install
 // keeps its release's records. Lens lists secret (the default), configmap and sql; Cogpit offers
 // the first two (sql keeps releases in a database outside the cluster, which Cogpit does not read
 // or write). The select sits in the Kubernetes section (Cogpit's place, inferred: where Lens shows

@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The cluster Overview (ui-parity › Cluster overview and charts, G12): a page, not a kind. The
+// The cluster Overview: a page, not a kind. The
 // engine builds it from the cache and the metrics hub; ui.openView "cluster/overview" shows it, and
 // agents read it here. Its charts' time range and node group are UI state the engine holds
 // (UIState.Overview), set by the page's controls and by agents alike.

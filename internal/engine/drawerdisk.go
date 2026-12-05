@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// A node's drawer shows the node's disks (G12, D-90): its real filesystems from Prometheus's
+// A node's drawer shows the node's disks (D-90): its real filesystems from Prometheus's
 // node-exporter series, a usage bar each; the Nodes list's Disk column shows the fullest. While a
 // node's drawer is open and the cluster's settings leave the disk visible, the drawer holds a
 // subscription of the disks' scope (metrics.DiskScope):

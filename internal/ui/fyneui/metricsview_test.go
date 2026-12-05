@@ -20,7 +20,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// The tests of the Metrics section and the CPU and Memory columns (G12, architecture §9). The
+// The tests of the Metrics section and the CPU and Memory columns (architecture §9). The
 // numbers are canned: the fake engine answers ObjectMetrics, the table snapshots carry the usage
 // cells the engine would have patched in.
 

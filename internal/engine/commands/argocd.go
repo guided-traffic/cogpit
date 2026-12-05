@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// Argo CD's Sync and Refresh (resource-parity › Paid Lens Desktop views › Argo CD, G23): on one
+// Argo CD's Sync and Refresh: on one
 // Application (the row menu, the drawer, the palette) and on a selection of them (the selection's
 // menu, the dashboard), through the Kubernetes API only (cluster/argocd.go). Lens's documentation:
 // Sync opens a "Sync app(s)" dialog with a "Prune resources not in Git" toggle, Refresh a "Refresh

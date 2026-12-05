@@ -14,7 +14,7 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-// selectField is Cogpit's dropdown, every one in the window (the owner's gate walk, GW5; D-104).
+// selectField is Cogpit's dropdown, every one in the window (the owner's walk, GW5; D-104).
 // Fyne's Select opens its list below the field, the current entry among the others, so the choice
 // stands twice: "verwirrend". This one opens the list over the field as a macOS pop-up button does:
 // the current entry at the field's place, marked with a check, the entries before it above and

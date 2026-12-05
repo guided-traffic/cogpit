@@ -9,7 +9,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// A logs tab's pod and container selectors (ui-parity › Logs, "Pod and container selectors"):
+// A logs tab's pod and container selectors:
 // two buttons above the toolbar naming what the tab shows. Tapped, a selector asks the engine
 // what the tab can show (logs.sources, from the cache) and offers it in a menu; a choice dispatches
 // logs.setSource, and the buttons follow the tab as the engine reports it. Lens's log tab has a

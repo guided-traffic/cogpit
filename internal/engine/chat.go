@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// The built-in agent's chat (D-10, M12, architecture §7). Package agent (L4) implements ChatAgent;
+// The built-in agent's chat (D-10, architecture §7). Package agent (L4) implements ChatAgent;
 // the desktop binary installs it (Session.SetChatAgent); the window's chat column drives it
 // through Session.Chat and re-reads a conversation on EventChat.
 //

@@ -10,7 +10,7 @@ import (
 
 // Access is what the access reviews of the connected user answer: SelfSubjectAccessReview and
 // SelfSubjectRulesReview, cached per context and namespace, refreshed on connect and on demand,
-// never polled (gap G2/G4). The connector sets it on the Backend; nil allows everything, and the
+// never polled. The connector sets it on the Backend; nil allows everything, and the
 // API server decides.
 //
 // The registry asks it in Command.Enabled, for every Verb the command declares, whenever the

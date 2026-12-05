@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// A namespace filter that names a namespace that is gone or going (the owner's gate walk,
+// A namespace filter that names a namespace that is gone or going (the owner's walk,
 // GW9): his Pods view was filtered to cogpit-gate when it was deleted, and showed "0 of 218 items"
 // and "No pods match the filter." under a button that still read "cogpit-gate". The owner's choice,
 // deliberately minimal ("Das wäre recht simpel und führt jetzt nicht zu weiteren Button und

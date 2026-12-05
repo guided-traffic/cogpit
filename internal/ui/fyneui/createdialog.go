@@ -18,7 +18,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The create dialogs (G7). On the views of Namespaces, Service Accounts, Roles, Cluster Roles,
+// The create dialogs. On the views of Namespaces, Service Accounts, Roles, Cluster Roles,
 // Role Bindings, Cluster Role Bindings and Resource Quotas the "+" opens a dialog that asks for the
 // new object's fields, as Lens's does, instead of a Create resource tab. Lens's dialogs are not
 // captured: which fields they ask for and in which order is inferred; the layout and the texts are

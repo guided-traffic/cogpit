@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/terminal"
 )
 
-// The node shell in the window (G7, G8; D-37): its confirmation, which names the privileged pod,
+// The node shell in the window (D-37): its confirmation, which names the privileged pod,
 // the namespace, the node and the image; its dock tab, a terminal on Session.OpenTerminal; and
 // Cluster Settings › Node Shell. The row menus and the drawer's toolbar: TestRowMenuNodes,
 // TestDrawerToolbarFromRegistry, TestRegistryMenusAsLens. PNGs:

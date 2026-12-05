@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The Flux CD group of the navigator (ui-parity › Cluster sidebar; G23): under the heading
+// The Flux CD group of the navigator: under the heading
 // Integrations, before Argo CD (the owner), the Dashboard first, then Helm Releases and
 // Kustomizations, and the sub-groups Image Automation, Notifications and Sources, each kind under
 // its plural title. Its kinds are the Flux toolkit's CRD kinds with Cogpit's curated profiles

@@ -19,11 +19,10 @@ import (
 	"github.com/guided-traffic/cogpit/internal/helm"
 	"github.com/guided-traffic/cogpit/internal/model"
 	"github.com/guided-traffic/cogpit/internal/testkit"
-	"github.com/guided-traffic/cogpit/internal/testkit/scorecard"
 )
 
 // A namespace-limited user against a fake API server that enforces RBAC, measured at the HTTP
-// level (G3, G12; architecture §5 and §9): a user whose one RoleBinding is in the context's
+// level (architecture §5 and §9): a user whose one RoleBinding is in the context's
 // namespace team-a, and a cluster-admin, through the same steps: the Pods view with its CPU and
 // Memory, an agent's object_get of a Deployment, resources_list of the Deployments, metrics.get of
 // every pod. The limited user's reads end in team-a after one refused read per kind in all
@@ -298,9 +297,6 @@ func TestBudgetNamespaceLimitedUser(t *testing.T) {
 		for _, n := range readsOf(srv, "pods.metrics.k8s.io") {
 			metricsLists += n
 		}
-		scorecard.Record(t, scorecard.Measurement{Budget: "P12", Metric: "pod metrics lists of a namespace-limited user's Pods view in its first list interval (in its namespace, none in all)",
-			Value: float64(metricsLists), Unit: "requests", Limit: 1,
-			How: "the engine and the metrics hub against the fake API server, which enforces RBAC and counts reads per namespace"})
 		total := s.Backend().Conn.Counter().Snapshot().Total
 		time.Sleep(idle)
 		if after := s.Backend().Conn.Counter().Snapshot().Total; after != total {

@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/metrics"
 )
 
-// The Prometheus a cluster's metrics come from, as the user sets it (G12; Lens: Cluster settings →
+// The Prometheus a cluster's metrics come from, as the user sets it (Lens: Cluster settings →
 // Metrics, "Prometheus service address" and a path prefix): a service namespace/service:port and
 // a route prefix that replace detection by name, or nothing, and detection finds one. It is kept
 // per context in Cogpit's own preferences, <user config dir>/Cogpit/metrics.json, owner-only:

@@ -1,5 +1,5 @@
 // Package kinds holds Cogpit's built-in kind profiles: one file per kind, each matching the
-// columns and status rules of its row in docs/parity/resource-parity.md.
+// columns and status rules of the kind's view in Lens.
 //
 // Layer L0, like package model: no I/O.
 package kinds

@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// The Helm chart repositories in the GUI (G11, D-29): the Helm menu's "Repositories…" opens a
+// The Helm chart repositories in the GUI (D-29): the Helm menu's "Repositories…" opens a
 // dialog that lists the repositories of Helm's own repositories.yaml, read-only: each with its URL
 // (never a user or password), marks for credentials, plain http, an unchecked certificate and an
 // entry Cogpit does not use, its charts' count and the age of its index or its last error; above

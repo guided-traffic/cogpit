@@ -2,7 +2,7 @@ package engine
 
 import "fmt"
 
-// GUI-only commands (G17, D-2). Some commands only the user's own action in Cogpit's window may
+// GUI-only commands (D-2). Some commands only the user's own action in Cogpit's window may
 // run, whatever their parameters: what they do runs a program on the user's computer, adds a
 // credential, shows a Secret's value or decides what agents may do (kubeconfig.addFile,
 // secret.reveal, secret.create, cluster.settings.setAgentWrites, ...). Such a command declares it

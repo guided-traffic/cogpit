@@ -20,7 +20,7 @@ func nsRowPlain(r *nsRow) bool {
 	return r.state == nsLive && r.label.text == r.name && r.label.color != colorStatusError
 }
 
-// TestDeletedNamespaceMarkedInTheFilter (the owner's gate walk, GW9, his choice): a namespace the
+// TestDeletedNamespaceMarkedInTheFilter (the owner's walk, GW9, his choice): a namespace the
 // filter names that the cluster no longer has stays in the filter's list, red and "· deleted", the
 // button reads red; unticked, it leaves the selection and the list, and the button reads as before.
 func TestDeletedNamespaceMarkedInTheFilter(t *testing.T) {
@@ -58,7 +58,7 @@ func TestDeletedNamespaceMarkedInTheFilter(t *testing.T) {
 	}
 }
 
-// TestNamespaceDeletedWhileFiltered: the owner's case (GW9, and AW11 of the alpha walk): the Pods
+// TestNamespaceDeletedWhileFiltered: the owner's case (GW9, and AW11 of his walk): the Pods
 // view filtered to a namespace without pods, which is then deleted, Terminating first. No row of
 // the view changes; the engine's namespaces event reads the namespaces again from the cache: the
 // button reads red at Terminating and stays red once the namespace is gone, with no click. The

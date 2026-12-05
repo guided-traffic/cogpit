@@ -14,8 +14,8 @@ the detail and the reasons.
 
 ## Clean-room
 
-The target is the current Lens Desktop ([D-12](decisions.md#d-12-parity-sources)), proprietary
-software of Mirantis. We match its behaviour and look by observation and its public documentation.
+Where Cogpit follows Lens Desktop ([D-12](decisions.md#d-12-parity-sources)), proprietary software
+of Mirantis, it matches its behaviour and look by observation and its public documentation.
 
 - **Never use** code, text, icons, logos, illustrations, fonts or other assets of Lens Desktop,
   OpenLens or Freelens, even where they ship as readable files or are open source.
@@ -210,12 +210,10 @@ the owner sees goes into the walk script of the next walk.
 Every change updates the documentation it affects in the same commit as the code, so no page
 describes yesterday's Cogpit. Before committing, search the docs for what the change touches (its
 command ids, the decision, the `H-<n>`, "not built") and correct every sentence that no longer
-holds: the parity row, the gap and the numbers they feed
-([rules](../parity/README.md#rules-for-every-progress-page)), the decision's status, the security
+holds: the open item in [`ROADMAP.md`](../../ROADMAP.md), the decision's status, the security
 page whose mechanism changed, [architecture](architecture.md), [`usage.md`](usage.md) for what a
 user sees, the package table in [`README.md`](README.md) for a new package, the table in
-[`commands.md`](commands.md) for a new or changed command (`go run ./hack/readmecmds`), the current
-focus in [`roadmap.md`](../parity/roadmap.md).
+[`commands.md`](commands.md) for a new or changed command (`go run ./hack/readmecmds`).
 
 What a page says:
 
@@ -229,12 +227,11 @@ What a page says:
   a table; no introductions that announce what follows.
 - **One home per fact**, other pages link to it: what a user sees and does in [`usage.md`](usage.md);
   how it is built in [`architecture.md`](architecture.md); why in [`decisions.md`](decisions.md);
-  security mechanisms and open gaps (`H-<n>`) in [`docs/security/`](../security/README.md); status
-  against Lens, open gaps (`G<n>`), milestones and the current focus in
-  [`docs/parity/`](../parity/README.md); how tests, CI and releases work in [`testing.md`](testing.md)
+  security mechanisms and open gaps (`H-<n>`) in [`docs/security/`](../security/README.md); what is
+  open in [`ROADMAP.md`](../../ROADMAP.md); how tests, CI and releases work in [`testing.md`](testing.md)
   and [`releasing.md`](releasing.md).
 - **Verified.** Every fact is checked against the code; a link resolves; a test name, command id or
-  file named exists. Ids (`D-<n>`, `H-<n>`, `G<n>`) are stable and never reused.
+  file named exists. Ids (`D-<n>`, `H-<n>`) are stable and never reused.
 
 ## Commits and pull requests
 
@@ -242,16 +239,14 @@ Small, focused commits in the [Conventional Commits](https://www.conventionalcom
 (`feat:`, `fix:`, `chore:`, `test:`, `docs:`, with a scope where it helps: `fix(cache): …`):
 semantic-release derives the next version from them and publishes every `feat:` and `fix:` on
 `main` once CI is green ([releasing](releasing.md#release-flow)). No commit carries `!` or a
-`BREAKING CHANGE:` footer (a body line that starts with `BREAKING CHANGE:` counts) until the owner
-wants 1.0.0; releases continue from the anchor tag `v0.0.0`, and until 1.0 `.releaserc.json` turns
-a breaking change into a minor release. Commits and pull requests carry no `Co-Authored-By`
-trailers and no "Generated with" lines. A pull request that moves a parity number updates the
-progress docs in the same change ([rules](../parity/README.md#rules-for-every-progress-page)).
+`BREAKING CHANGE:` footer (a body line that starts with `BREAKING CHANGE:` counts) unless the owner
+decided on the next major version: a breaking change makes a major release. Commits and pull
+requests carry no `Co-Authored-By` trailers and no "Generated with" lines.
 
 **A commit that only changes documentation carries `[skip ci]`** in its message: the runner is one
 shared machine. GitHub recognises `[skip ci]` and `[ci skip]` only, and skips a push by its newest
 commit's message: a docs-only commit is never the newest commit of a push that also carries code.
-Run `go run ./hack/parity` before such a commit, since CI's parity job does not run for it. Renders
+Renders
 and the generated `commands.md` that come with a code change are part of that change.
 
 The root README is the showcase page; the reference lives in [`usage.md`](usage.md) and

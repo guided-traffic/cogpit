@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Which dock tab has the keys (the owner's alpha walk: AW5, "⋮ › Edit opens the Edit tab without
+// Which dock tab has the keys (the owner's walk: AW5, "⋮ › Edit opens the Edit tab without
 // the cursor in the editor"; AW8, "⌘⇧T opens a terminal, but the cursor is not put into it"; and
 // AW6's first cause, ⌘F routed by where the keys are, D-106, to the list's search; D-115). A dock
 // tab the user opens or shows from the window takes the keyboard on its main widget: the editor of

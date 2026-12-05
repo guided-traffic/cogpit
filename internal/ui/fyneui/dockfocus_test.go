@@ -15,7 +15,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/terminal"
 )
 
-// The keyboard focus of the dock's tabs (the owner's alpha walk, AW5, AW6, AW8; dockfocus.go): a
+// The keyboard focus of the dock's tabs (the owner's walk, AW5, AW6, AW8; dockfocus.go): a
 // tab the user opens or shows from the window takes the keys on its main widget, a tab an agent
 // opens leaves them where they are.
 

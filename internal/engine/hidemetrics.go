@@ -12,7 +12,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Hiding metrics (G12, G13; ui-parity › Cluster settings › Hide metrics from the UI): a cluster's
+// Hiding metrics: a cluster's
 // settings can hide metrics from the window, and what is hidden is not asked of the cluster
 // either. The set names where metrics show (the cluster Overview's charts, the nodes', the pods',
 // a pod's containers') and what they measure (CPU, memory, the network, the filesystem). A metric

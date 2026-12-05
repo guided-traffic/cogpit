@@ -5,8 +5,7 @@ run on `main` passed, semantic-release publishes a GitHub release ([release flow
 and [`build.yml`](../../.github/workflows/build.yml) builds the complete product from its tag
 ([D-16](decisions.md#d-16-releases-and-what-they-carry)), attaches it, and publishes the update
 feeds and the APT repository on GitHub Pages. What vouches for each file:
-[updates](../security/updates.md#what-a-release-holds); the platform targets against Lens:
-[platform parity](../parity/platform-parity.md#operating-systems-and-packages).
+[updates](../security/updates.md#what-a-release-holds); the platforms: [what gets built](#what-gets-built).
 
 
 ## CI
@@ -29,7 +28,6 @@ passing a gate, and a missing prerequisite fails its test instead of skipping it
 | Job | Make target | Runs |
 |---|---|---|
 | Code Linting | `make lint`, `make check-nodemo`, `make check-windows-only` | golangci-lint with the team's linters and depguard's layering, for Linux and Windows ([per system](#lint-and-gosec-per-system)); no calendar date in a Go comment ([`hack/commentdates`](../../hack/commentdates/main.go)); the release variant (`-tags nodemo`) has no demo cluster, its lint and its tests; Mesa's download and its 7z decoder are in `cogpit.exe` and no other binary ([D-142](decisions.md#d-142-mesas-opengl-beside-cogpitexe)) |
-| Parity | `make parity` | [`hack/parity`](../../hack/parity/main.go) with `-check` ([parity README](../parity/README.md#make-parity)) |
 | GoSec Security Scan | `make gosec` | gosec over the shipped code, tests left out, for Linux and Windows |
 | Vulnerability Check | `make vuln` | govulncheck over the code paths Cogpit calls |
 | Cyclomatic Complexity | `make cyclo` | gocyclo over `cmd`, `internal`, `hack`, `third_party`; fails above `CYCLO_THRESHOLD` |
@@ -172,7 +170,7 @@ installed (`test-windows-package WINDOWS_SMOKE=on`,
 ### Running a job locally
 
 ```sh
-make lint check-nodemo check-windows-only parity gosec vuln cyclo
+make lint check-nodemo check-windows-only gosec vuln cyclo
 make test-norace-coverage                      # what the race build skips, and the UI's render tests
 make test-race-ui RACE_SHARD=3 RACE_SHARDS=5   # the build, then one shard; make test-ui-race runs every UI test in UI_SHARDS shards
 make test-race-rest
@@ -233,8 +231,9 @@ read as the repository's only; the workflow's environment holds the global setti
 [`.releaserc.json`](../../.releaserc.json) (preset `conventionalcommits`), the tooling pinned in
 [`package.json`](../../package.json) and [`package-lock.json`](../../package-lock.json):
 
-1. Commits follow [Conventional Commits](conventions.md#commits-and-pull-requests): `feat:` makes a
-   minor release, `fix:` and `perf:` a patch release, other types none.
+1. Commits follow [Conventional Commits](conventions.md#commits-and-pull-requests): a breaking
+   change (`!` or a `BREAKING CHANGE:` footer) makes a major release, `feat:` a minor release,
+   `fix:` and `perf:` a patch release, other types none.
 2. Once every job of a push run on `main` passed, the job Semantic Release
    ([`release.yml`](../../.github/workflows/release.yml)) takes a token of the organisation's GitHub
    App (`permission-contents: write`), runs `npm ci` and `npm audit signatures` on Node 26 (after
@@ -248,9 +247,9 @@ read as the repository's only; the workflow's environment holds the global setti
 
 A release that commits the badge moves `main`: `git pull --rebase` before the next push.
 
-**Releases stay below 1.0.0** until the owner decides on 1.0: they continue from the anchor tag
-`v0.0.0`, `releaseRules` (`{"breaking": true, "release": "minor"}`) make a breaking change a minor
-release, and commits carry no `!` and no `BREAKING CHANGE:` footer
+**A major release is the owner's call.** Cogpit follows semantic versioning from 1.0.0;
+`.releaserc.json` keeps the preset's rules, so a breaking change makes a major release, and commits
+carry no `!` and no `BREAKING CHANGE:` footer unless the owner decided on the next major version
 ([conventions](conventions.md#commits-and-pull-requests)).
 
 ### When no release comes
@@ -290,7 +289,7 @@ through.
 | Linux amd64 and arm64: Debian 13, Ubuntu 24.04 and later | `cogpit_<v>_amd64.deb`, `cogpit_<v>_arm64.deb` with both binaries ([Linux](#linux)) | the packages unsigned, as Debian's are; the APT repository's index signed with Cogpit's OpenPGP key ([the APT repository](#the-apt-repository)), and apt checks each package against that index | rpm, Flatpak, AppImage |
 
 Every release also carries `SHA256SUMS` over its files, unsigned. Not built either: an SBOM and
-signed checksums ([G14](../parity/gaps.md#g14-packaging-signing-and-updates-macos)).
+signed checksums.
 
 **Only the complete product** ([D-16](decisions.md#d-16-releases-and-what-they-carry)): `cogpit-cli`
 ships inside the app, the package and the setup, never as a download of its own. It is pure Go and
@@ -323,9 +322,7 @@ the macOS, Linux and Windows builds, and their About says "Fyne thread check on"
 
 ### The minimum macOS
 
-macOS 13 or later: the target of
-[platform parity](../parity/platform-parity.md#operating-systems-and-packages) and Go 1.27's own
-minimum (its linker writes `minos 13.0`). On macOS the [`Makefile`](../../Makefile) sets
+macOS 13 or later: Go 1.27's own minimum (its linker writes `minos 13.0`). On macOS the [`Makefile`](../../Makefile) sets
 `MACOSX_DEPLOYMENT_TARGET` and `-mmacosx-version-min` in `CGO_CFLAGS` and `CGO_LDFLAGS` from
 `MACOS_MIN`, so the cgo objects target 13.0 and not the build machine's macOS; `make app` writes
 `LSMinimumSystemVersion` 13.0 into the bundle's `Info.plist` and fails when either binary says

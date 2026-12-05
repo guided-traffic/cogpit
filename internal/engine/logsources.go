@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The source of a logs tab (ui-parity › Logs, "Pod and container selectors", gap G8): which pods
+// The source of a logs tab (the pod and container selectors): which pods
 // and containers it shows. Lens's log tab has a pod and a container drop-down (its documentation's
 // "View logs"); what they offer is inferred. A controlling resource's tab shows every running
 // container of its pods, or narrows to one pod (LogOptions.Pod) and to the containers of one name

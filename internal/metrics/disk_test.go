@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The nodes' disks (G12, the Nodes list's Disk column): node-exporter's real filesystems through
+// The nodes' disks (the Nodes list's Disk column): node-exporter's real filesystems through
 // Prometheus (D-90), one instant query per list poll, matched to nodes by their node label or
 // instance; never the kubelet's summary API (nodes/proxy).
 

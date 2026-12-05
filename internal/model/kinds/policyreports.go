@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Policy reports (D-79; resource-parity › Custom resources, beyond-lens › Integrations): the
+// Policy reports (D-79): the
 // Kubernetes Policy Working Group's PolicyReport and ClusterPolicyReport (wgpolicyk8s.io/v1alpha2),
 // which Kyverno writes and the Kyverno integration reads (engine/kyverno.go). Since Kyverno 1.10
 // a report is about one object, its scope, and holds the result of every rule that applies to it

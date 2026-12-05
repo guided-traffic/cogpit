@@ -142,9 +142,9 @@ func toolError(ctx context.Context, t *testing.T, cs *sdk.ClientSession, name st
 	return text
 }
 
-// TestKindAgentTriageAndChangeOverMCP is M9's measure end to end (docs/parity/roadmap.md): an
-// external agent, an MCP client over loopback HTTP with the bearer token, completes the alpha
-// gate's triage and change workflows on the shared kind cluster through Cogpit's tools alone, and
+// TestKindAgentTriageAndChangeOverMCP drives an agent end to end: an external agent, an MCP client
+// over loopback HTTP with the bearer token, completes a triage and a change workflow on the shared
+// kind cluster through Cogpit's tools alone, and
 // every mutating step waits for the user's acceptance in the window (the GUI's Confirmer, here one
 // that accepts and records). Triage: the Pods list with a crashing pod's status, the pod shown to
 // the user in its drawer, its containers, conditions and events, the previous container's log

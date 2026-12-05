@@ -19,7 +19,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// A cluster's Settings page (G13, ⌘⇧,; engine/clustersettings.go), as Lens's (captured): General
+// A cluster's Settings page (⌘⇧,; engine/clustersettings.go), as Lens's (captured): General
 // (the cluster's name, the icon with its "…" menu of Upload Icon, Pick Icon Color and Reset Icon,
 // the kubeconfig's path, whole and selectable since the owner's WF28, with a button to its folder),
 // Proxy (the proxy of the cluster's API traffic, clustersettings_proxy.go), Terminal (the working

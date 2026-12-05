@@ -60,8 +60,8 @@ in [decisions](decisions.md); what a user sees is in [usage](usage.md).
 
 ## 1. Goals and principles
 
-**Goals:** a native, open-source reimplementation of the current Lens Desktop for macOS, Linux and
-Windows ([parity](../parity/README.md), [D-12](decisions.md#d-12-parity-sources)), in Go
+**Goals:** a native, open-source Kubernetes IDE for macOS, Linux and Windows with the workflows a
+Lens Desktop user knows, built clean room ([D-12](decisions.md#d-12-parity-sources)), in Go
 ([D-7](decisions.md#d-7-language-and-platforms)) on the kubectl and Helm libraries
 ([D-6](decisions.md#d-6-kubernetes-libraries)); a UI that reads only from a watched cache
 ([§5](#5-cache)); everything controllable over MCP, the UI included
@@ -137,7 +137,7 @@ cogpit/
 │  ├─ ui/nativedialog/ L4 the system's file panels (cgo on macOS)
 │  └─ testkit/        –   fixtures, fake API server, fake LLM; integration/: fake-server, kind tests
 ├─ third_party/fyne-terminal/  Cogpit's patched fyne-io/terminal (a go.mod replace)
-├─ hack/                   parity, commands page, scorecard, shards, kind, packaging scripts
+├─ hack/                   commands page, shards, kind, packaging scripts
 ├─ packaging/              icon and the dmg/, linux/ and windows/ packaging files
 └─ docs/
 ```
@@ -2439,9 +2439,7 @@ setup waits for `cogpit.exe` to end, installs and starts the new release.
 
 ## 13. Testing and quality
 
-Tiers, fixtures and budgets: [`testing.md`](testing.md). `make scorecard`, run by hand and not in
-CI, writes the measured budgets to the [scorecard](../parity/scorecard.md)
-([D-15](decisions.md#d-15-progress-generators)).
+Tiers, fixtures and budgets: [`testing.md`](testing.md).
 
 ## 14. Key dependencies
 

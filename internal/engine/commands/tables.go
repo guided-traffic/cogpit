@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The table commands (ui-parity › Tables): which columns a view shows and the Definitions view's
+// The table commands: which columns a view shows and the Definitions view's
 // group filter. Both are UI state, so agents see them in ui_state and set them as the user does.
 
 type columnsParams struct {

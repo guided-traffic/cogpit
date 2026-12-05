@@ -22,7 +22,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// The create dialogs' commands (G7) against the fake writer, which acts as an API server on the
+// The create dialogs' commands against the fake writer, which acts as an API server on the
 // harness's source (objects_fake_test.go): dry run then create, the confirmation agents need,
 // the access reviews' refusal, and the checks the commands make before anything is sent.
 

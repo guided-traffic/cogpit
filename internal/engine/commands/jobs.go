@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// job.cancel (G4): stops a background job (engine/jobs.go) and keeps its tab with the outcome, as
+// job.cancel: stops a background job (engine/jobs.go) and keeps its tab with the outcome, as
 // the job tab's Cancel button does; dock.close stops it too and closes the tab.
 //
 // Who may cancel (the lead's decision for the owner to confirm): every origin, any job, a UI

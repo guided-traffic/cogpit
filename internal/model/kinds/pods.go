@@ -582,7 +582,7 @@ func podIPs(obj any, single, plural string) []string {
 // podDetail is the pod's drawer as Lens shows it (capture): Properties (after the generic metadata:
 // Status, Node, Pod IP, Pod IPs, Service Account, QoS Class, Conditions, Tolerations, Secrets, Pod
 // Anti Affinities), Pod Volumes, then the init containers and the containers. Lens's per-container
-// metrics need a metrics provider (M7) and are not built.
+// metrics need a metrics provider and are not built.
 func podDetail(obj *unstructured.Unstructured) []model.DetailSection {
 	return podDetailRel(obj, model.NoRelated)
 }

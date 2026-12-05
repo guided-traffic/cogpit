@@ -21,7 +21,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// The navigator's section level (ui-parity › Layout and Clusters, G5, G13): the level above a
+// The navigator's section level: the level above a
 // cluster's tree. Lens's documentation lists the navigator's sections, Kubernetes Clusters (Local
 // Kubeconfigs and the cloud sections), Teamwork and Extensions; its captures show the scope
 // dropdown naming a section such as "Local Kubeconfigs", a cluster's root with a › and a ‹ to go
@@ -36,7 +36,7 @@ import (
 //
 // Cogpit's defaults (inferred, not the owner's decision):
 //   - one section, "Local Kubeconfigs" under "Kubernetes Clusters", as the level's root; the cloud
-//     sections (after the beta, G18), Teamwork (D-9) and Extensions (D-5) are not built, so the
+//     sections, Teamwork (D-9) and Extensions (D-5) are not built, so the
 //     root has no ‹ and nothing above it;
 //   - every context the kubeconfig sources offer, grouped under a heading naming the folder or
 //     file they come from (".kube/", "dev.yaml"), the demo cluster first without one; each row the
@@ -49,7 +49,7 @@ import (
 //     says why), a login program or an unchecked connection waiting for the user's approval, and a
 //     certificate the kubeconfig does not check, with the server the credential goes to; a row
 //     whose last connect failed has Show Connection Updates… in its menu, the log the picker's
-//     warning icon opened (G2);
+//     warning icon opened;
 //   - under the name of a context whose user logs in with a client certificate, its time left or
 //     since when it expired (D-75, the owner's F22; clientcert.go);
 //   - a click on a row or its ›, → or ↵ drills into the cluster (ui.setNavigatorScope): a cluster
@@ -708,7 +708,7 @@ func (n *navSections) keyboardOn(id string) bool { return n.focused && n.keys &&
 // rowMenu is a cluster's menu (right-click on its row): Connect while it is not the active one
 // (Show for a connected one, D-69), Settings…, the hotbar's item, Copy Kubeconfig Path (VW13),
 // Disconnect, Remove from Cogpit, as its menus elsewhere have them, and after a failed connect Show
-// Connection Updates…, its log (G2).
+// Connection Updates…, its log.
 func (n *navSections) rowMenu(id string, pos fyne.Position) {
 	sh := n.s.sh
 	var items []*fyne.MenuItem

@@ -18,7 +18,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The drawer's Metrics section (G12, architecture §9), after Lens's (capture): above the Properties
+// The drawer's Metrics section (architecture §9), after Lens's (capture): above the Properties
 // of a pod or node, a line naming the source ("Displaying metrics from Kubernetes Metrics Server",
 // "Displaying metrics from Prometheus (monitoring/prometheus-server)"), and charts, each with its
 // own time range (1h at first), a button for each variant (CPU, Memory, Network, Filesystem), a
@@ -49,7 +49,7 @@ const (
 )
 
 // metricsRanges are the time ranges a chart offers, labelled as ui.setMetricsRange writes them.
-// Lens's default, 1h, is captured; the others are Cogpit's choice (docs/parity/ui-parity.md). The
+// Lens's default, 1h, is captured; the others are Cogpit's choice. The
 // ranges beyond an hour need a provider with history (Prometheus): the Metrics Server keeps none,
 // and the hub's series of it holds an hour at most.
 var metricsRanges = []time.Duration{

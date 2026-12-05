@@ -5,7 +5,7 @@ import (
 	"unicode/utf8"
 )
 
-// A chart's README (G11, HELM2): the chart drawer shows the README of the version it shows, read
+// A chart's README (HELM2): the chart drawer shows the README of the version it shows, read
 // from that version's archive, which is downloaded the way an install downloads it (FetchChart:
 // bounded, checked against the index's digest, the repository's credentials only for its own
 // host). The README is found as helm show readme finds it: the first file at the archive's root

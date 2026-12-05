@@ -71,7 +71,7 @@ func withDeleteMany(t testing.TB, f *fakeEngine) {
 
 // heldKeys makes the desktop driver's modifier keys, those of the last key event it delivered,
 // report mods until the test ends or the returned function runs: what the driver believes is held,
-// which is stale after a ⌘ that went down outside the window (keyEventModifiers, G16).
+// which is stale after a ⌘ that went down outside the window (keyEventModifiers).
 func heldKeys(t *testing.T, mods fyne.KeyModifier) (release func()) {
 	t.Helper()
 	old := keyEventModifiers

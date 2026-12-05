@@ -9,7 +9,7 @@ import (
 )
 
 // Move Tab Left and Right by their keys (⌘⌥⇧←, ⌘⌥⇧→, View › Move Tab Left and Right; the owner's
-// alpha walk, AW10: the keys "do nothing in the dock") move the active tab of the bar the keyboard
+// walk, AW10: the keys "do nothing in the dock") move the active tab of the bar the keyboard
 // works in: ui.tab.moveLeft and ui.tab.moveRight with dock for the dock's (engine/tabmove.go),
 // without it for the tab bar's, as before. The lead's decisions, open to revision (D-106):
 //   - the dock's while the focused widget lies in the dock: its tab's terminal, editor, log or a

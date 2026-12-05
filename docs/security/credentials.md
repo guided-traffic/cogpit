@@ -621,7 +621,7 @@ What remains of the Helm repositories' credentials Cogpit reads and keeps out of
   effort: the TLS stack keeps its parsed key until the download's transport is dropped;
   [`helm/repo.go`](../../internal/helm/repo.go)). A core dump of the process would hold them.
 - **OCI registries.** The credentials of `helm registry login` (Helm's `registry/config.json`) are
-  not read; an `oci://` entry is listed as not used (G11).
+  not read; an `oci://` entry is listed as not used.
 - **Plain http**: [H-40](#h-40-credentials-over-plain-http).
 
 ### H-40: Credentials over plain http

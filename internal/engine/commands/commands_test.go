@@ -91,16 +91,16 @@ var wantCommands = map[string]engine.Danger{
 	"helm.release.upgradeTab": engine.DangerUI, "helm.release.upgrade": engine.DangerMutating,
 	"helm.release.values": engine.DangerRead, "helm.release.history": engine.DangerRead,
 	"helm.release.revision": engine.DangerRead, "helm.release.diff": engine.DangerRead, "ui.helm.revisions": engine.DangerUI, "ui.helm.revisions.set": engine.DangerUI,
-	// Helm chart repositories (G11, D-29): read from Helm's repositories.yaml, added and removed
+	// Helm chart repositories (D-29): read from Helm's repositories.yaml, added and removed
 	// with the helm CLI only, so there is no add or remove (TestNoCommandWritesHelmsFile).
 	"helm.repo.list": engine.DangerRead, "helm.repo.update": engine.DangerUI,
 	"helm.repo.allowHTTPCredentials": engine.DangerUI, // GUI-only: credentials over plain http (H-40, TestAllowHTTPCredentialsIsTheUsers)
-	// Installing a chart (G11): the tab is UI, the preview a read, the install mutating (D-2).
+	// Installing a chart: the tab is UI, the preview a read, the install mutating (D-2).
 	"helm.chart.installTab": engine.DangerUI, "helm.chart.preview": engine.DangerRead, "helm.chart.install": engine.DangerMutating,
 	// The chart drawer's version (HELM2): UI state of the open drawer (TestHelmChartDrawerVersion).
 	"ui.setChartVersion": engine.DangerUI,
 
-	// Workload actions and logs (G7, G8).
+	// Workload actions and logs.
 	"daemonset.restart":   engine.DangerDestructive,
 	"statefulset.restart": engine.DangerDestructive,
 	"replicaset.scale":    engine.DangerMutating, // destructive when scaling to zero (Escalate)
@@ -114,7 +114,7 @@ var wantCommands = map[string]engine.Danger{
 	"logs.jumpTo":         engine.DangerRead,
 	"object.copyName":     engine.DangerUI,
 
-	// Tables and pages (G5).
+	// Tables and pages.
 	"ui.setColumns":       engine.DangerUI,
 	"ui.setColumnOrder":   engine.DangerUI, // dragging a header (TestSetColumnOrder)
 	"ui.setGroups":        engine.DangerUI,
@@ -125,19 +125,19 @@ var wantCommands = map[string]engine.Danger{
 	// The drawer's sortable tables, a node's Pods (TestSortDrawerTable).
 	"ui.sortDrawerTable": engine.DangerUI,
 
-	// Kubeconfig sources (G2); the UI ones are GUI-only (TestKubeconfigCommandsAreGUIOnly).
+	// Kubeconfig sources; the UI ones are GUI-only (TestKubeconfigCommandsAreGUIOnly).
 	"kubeconfig.sources": engine.DangerRead, "kubeconfig.addFile": engine.DangerUI, "kubeconfig.addFolder": engine.DangerUI,
 	"kubeconfig.remove": engine.DangerUI, "kubeconfig.execPlugin": engine.DangerRead,
 	"kubeconfig.approveExec": engine.DangerUI, "kubeconfig.pendingApprovals": engine.DangerRead,
 
-	// The hotbar (G13): Cogpit's own preferences, never a cluster (TestHotbarCommands).
+	// The hotbar: Cogpit's own preferences, never a cluster (TestHotbarCommands).
 	"hotbar.list": engine.DangerRead, "hotbar.addCluster": engine.DangerUI, "hotbar.removeCluster": engine.DangerUI,
 	"hotbar.moveCluster": engine.DangerUI, "hotbar.openCluster": engine.DangerUI,
 
-	// The command palette (G13): its open state (TestPaletteOpenState).
+	// The command palette: its open state (TestPaletteOpenState).
 	"ui.palette.open": engine.DangerUI, "ui.palette.close": engine.DangerUI,
 
-	// Preferences and cluster settings (G13): Cogpit's own files, never a cluster or a kubeconfig;
+	// Preferences and cluster settings: Cogpit's own files, never a cluster or a kubeconfig;
 	// the shell and the icon upload GUI-only (TestPreferencesCommands,
 	// TestClusterSettingsCommandsNeverTouchTheKubeconfig).
 	"preferences.get": engine.DangerRead, "preferences.set": engine.DangerUI, "preferences.open": engine.DangerUI,
@@ -150,7 +150,7 @@ var wantCommands = map[string]engine.Danger{
 	// Its pre-choice, ticks and Ask again (D-82): what Cogpit looks for (TestIntegrationsConsentCommands).
 	"cluster.integrations.step": engine.DangerUI, "cluster.integrations.lookFor": engine.DangerUI,
 	"cluster.integrations.ask": engine.DangerUI,
-	// The tab bar (G5): which views the window shows (TestTabCommands).
+	// The tab bar: which views the window shows (TestTabCommands).
 	"ui.tab.open": engine.DangerUI, "ui.tab.pin": engine.DangerUI, "ui.tab.close": engine.DangerUI,
 	"ui.tab.select": engine.DangerUI, "ui.tab.next": engine.DangerUI, "ui.tab.previous": engine.DangerUI,
 	"ui.tab.back": engine.DangerUI, "ui.tab.forward": engine.DangerUI,
@@ -159,13 +159,13 @@ var wantCommands = map[string]engine.Danger{
 	// Closing several tabs at once (D-144, TestTabCloseCommands).
 	"ui.tab.closeOthers": engine.DangerUI, "ui.tab.closeAll": engine.DangerUI,
 	"dock.closeOthers": engine.DangerUI, "dock.closeAll": engine.DangerUI,
-	// The welcome page and a cluster's menu (G5, G13): the window and Cogpit's own links, never a
+	// The welcome page and a cluster's menu: the window and Cogpit's own links, never a
 	// cluster or a kubeconfig file; cluster.remove GUI-only (TestClusterRemove).
 	"ui.welcome.open": engine.DangerUI, "cluster.disconnect": engine.DangerUI, "cluster.links": engine.DangerRead,
 	"cluster.remove": engine.DangerUI,
-	// The notification log (G5): Cogpit's own state, never a cluster (TestNotificationCommands).
+	// The notification log: Cogpit's own state, never a cluster (TestNotificationCommands).
 	"notifications.list": engine.DangerRead, "notifications.markRead": engine.DangerUI, "notifications.clear": engine.DangerUI,
-	// The navigator's scope (G5, G13): what the navigator and the tab bar show
+	// The navigator's scope: what the navigator and the tab bar show
 	// (TestNavigatorScopeCommand).
 	"ui.setNavigatorScope": engine.DangerUI,
 	// The navigator's search, keyboard row and collapsed source groups, and the palette's text
@@ -180,11 +180,11 @@ var wantCommands = map[string]engine.Danger{
 	// Help › Check for Updates… (D-4): Sparkle's window, never a cluster (TestCheckForUpdatesCommand).
 	"app.checkForUpdates": engine.DangerUI,
 	"app.installUpdate":   engine.DangerUI,
-	// The editor's drafts and Revert to original (G9): Cogpit's own files and the editor's text,
+	// The editor's drafts and Revert to original: Cogpit's own files and the editor's text,
 	// never a cluster (TestDraftRestoredAfterARestart, TestRevertToOriginal).
 	"editor.drafts": engine.DangerRead, "editor.restoreDraft": engine.DangerUI, "editor.discardDraft": engine.DangerUI,
 	"editor.revert": engine.DangerUI, "editor.undoRevert": engine.DangerUI,
-	// MCP control (G17): the rows the user sees (TestViewRowsMatchTheTable).
+	// MCP control: the rows the user sees (TestViewRowsMatchTheTable).
 	"view.rows": engine.DangerRead,
 	// The allowance of agent writes (D-2): GUI-only, Cogpit's own settings (TestAgentWritesAllowance).
 	"cluster.settings.setAgentWrites": engine.DangerUI,
@@ -196,7 +196,7 @@ var wantCommands = map[string]engine.Danger{
 	"audit.list": engine.DangerRead, "audit.open": engine.DangerUI,
 	// The Diagnostics view (D-13): Cogpit's own counters, no request (TestDiagnosticsReport).
 	"diagnostics.get": engine.DangerRead, "diagnostics.open": engine.DangerUI, "diagnostics.report": engine.DangerRead,
-	// Flux CD (G23, D-33): patches of Flux objects, mutating, so D-2 applies to agents
+	// Flux CD (D-33): patches of Flux objects, mutating, so D-2 applies to agents
 	// (TestFluxActionsAgentsNeedAcceptance, TestFluxReconcileWithSourceAgents).
 	"flux.reconcile": engine.DangerMutating, "flux.suspend": engine.DangerMutating, "flux.resume": engine.DangerMutating,
 	"flux.reconcileMany": engine.DangerMutating, "flux.suspendMany": engine.DangerMutating, "flux.resumeMany": engine.DangerMutating,
@@ -214,7 +214,7 @@ var wantCommands = map[string]engine.Danger{
 	"alerts.silences": engine.DangerRead, "alerts.openSilences": engine.DangerUI, "alerts.silenceDraft": engine.DangerRead,
 	"alerts.silenceMatches": engine.DangerRead, "alerts.silence": engine.DangerMutating,
 	"alerts.expireSilence": engine.DangerDestructive,
-	// Argo CD (G23, D-36): Sync is destructive with prune (Escalate) (TestArgoSyncWritesTheOperation).
+	// Argo CD (D-36): Sync is destructive with prune (Escalate) (TestArgoSyncWritesTheOperation).
 	"argocd.application.sync": engine.DangerMutating, "argocd.application.syncMany": engine.DangerMutating,
 	"argocd.application.refresh": engine.DangerMutating, "argocd.application.refreshMany": engine.DangerMutating,
 	"argocd.dashboard": engine.DangerRead,     // the Dashboard for agents (TestArgoDashboard)
@@ -228,11 +228,11 @@ var wantCommands = map[string]engine.Danger{
 	"trivy.setTrendRange": engine.DangerUI,
 	// The Velero page (D-179), read from the cache (TestVeleroDashboardCommand).
 	"velero.dashboard": engine.DangerRead,
-	// What the dock's tabs show, for agents (G17, D-44); a terminal's switch is GUI-only.
+	// What the dock's tabs show, for agents (D-44); a terminal's switch is GUI-only.
 	"dock.read": engine.DangerRead, "dock.allowAgentRead": engine.DangerUI,
 	// The status filter of every view (D-34, owner) (TestStatusFilterCommand).
 	"ui.setStatusFilter": engine.DangerUI,
-	// The built-in agent's chat column (D-10, M12): UI state only (TestChatToggle).
+	// The built-in agent's chat column (D-10): UI state only (TestChatToggle).
 	"chat.toggle": engine.DangerUI,
 	// The window's layout toggles (F7): UI state only (TestLayoutToggles).
 	"ui.toggleNavigator": engine.DangerUI, "ui.toggleDock": engine.DangerUI,
@@ -246,7 +246,7 @@ var wantCommands = map[string]engine.Danger{
 	// A connection (D-58, D-81): Reconnect, Log in again (GUI only), a shell tab's
 	// Reconnect, which opens a new shell (TestConnectionCommands).
 	"cluster.reconnect": engine.DangerUI, "cluster.login": engine.DangerUI, "dock.reconnect": engine.DangerMutating,
-	// A background job stopped, its tab kept (G4): UI state, as dock.close stops one (TestDeleteManyAsAJob).
+	// A background job stopped, its tab kept: UI state, as dock.close stops one (TestDeleteManyAsAJob).
 	"job.cancel": engine.DangerUI,
 	// The Kyverno integration's violations, from the cache (D-79) (TestKyvernoViolationsCommand).
 	"kyverno.violations": engine.DangerRead,

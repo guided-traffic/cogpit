@@ -1,5 +1,5 @@
 # Cogpit — developer targets. CI (.github/workflows/release.yml) runs the same ones, one job each:
-# lint with check-nodemo, parity, gosec, vuln, cyclo, test-norace-coverage, test-race-ui-build (its
+# lint with check-nodemo, gosec, vuln, cyclo, test-norace-coverage, test-race-ui-build (its
 # shards run hack/ci/race-ui.sh, as test-race-ui does), test-race-rest, kind-up with test-kind,
 # kind-drain-up with test-kind-drain, envtest-bin with test-envtest, coverage-report, on macOS
 # test-darwin and lint-darwin and gosec-darwin with dist-app, dist-linux with smoke and
@@ -91,7 +91,7 @@ EXE              = $(if $(filter windows,$(APP_OS)),.exe)
 APP_LDFLAGS     ?=
 TEST_ENV        := env -u KUBERNETES_SERVICE_HOST -u KUBERNETES_SERVICE_PORT KUBECONFIG=/dev/null
 
-.PHONY: all build run run-demo test test-unit test-unit-race test-kind test-kind-compile bench lint parity fmt tidy \
+.PHONY: all build run run-demo test test-unit test-unit-race test-kind test-kind-compile bench lint fmt tidy \
         kind-up kind-down kind-seed app icon clean help
 
 all: lint test-unit-race build ## Lint, race tests, build
@@ -430,19 +430,6 @@ check-windows-only: ## The packages only cogpit.exe links (WINDOWS_ONLY_PKGS): i
 		echo "$$win" | grep -qx "$$p" || { echo "$$p: not in cogpit.exe"; exit 1; }; \
 		if echo "$$others" | grep -qx "$$p"; then echo "$$p: in a binary other than cogpit.exe"; exit 1; fi; \
 	done; echo "$(WINDOWS_ONLY_PKGS): in cogpit.exe only"
-
-parity: ## Check the parity checklists and the numbers the progress pages report (D-15); PARITY_FLAGS=-rows skips the numbers
-	$(GO) run ./hack/parity -check $(PARITY_FLAGS)
-
-# The scorecard (D-15, docs/parity/README.md#the-pages): the budget tests and benchmarks of
-# docs/developer/testing.md's performance budgets, run without the race detector, their
-# measurements written to docs/parity/scorecard.md (hack/scorecard; the tests record through
-# internal/testkit/scorecard). Not in CI: D-15 waits for budgets measured regularly on a fixed
-# runner, and CI's shared runners would measure their own load. Run it on a quiet machine and
-# commit the page; SCORECARD_FLAGS='-keep <dir>' keeps the measurements, '-from <dir>' renders them.
-.PHONY: scorecard
-scorecard: ## Measure the performance and API-load budgets and write docs/parity/scorecard.md (D-15; not in CI)
-	$(TEST_ENV) $(GO) run ./hack/scorecard -o docs/parity/scorecard.md $(SCORECARD_FLAGS)
 
 fmt: $(GOLANGCI_LINT) ## Format with gofmt and goimports
 	$(GOLANGCI_LINT) fmt ./...

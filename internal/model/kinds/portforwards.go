@@ -66,7 +66,7 @@ var portForwards = &model.KindProfile{
 	Title:      "Port Forwarding",
 	Namespaced: true,
 	Local:      true,
-	// The columns as captured (resource-parity › Network › Port Forwarding).
+	// The columns of Lens's Port Forwarding view, as captured.
 	Columns: []model.Column{
 		nameColumn,
 		namespaceColumn,

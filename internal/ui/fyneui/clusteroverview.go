@@ -19,7 +19,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The cluster Overview's upper part (ui-parity › Cluster overview and charts, G12): the node group
+// The cluster Overview's upper part: the node group
 // (Master or Worker, Lens's "master and worker nodes"), the time range, and three charts, CPU,
 // Memory and Pods, each with the usage over the range and the lines Lens's documentation lists
 // (requests, limits, allocatable capacity, capacity; the Pods chart allocatable capacity and

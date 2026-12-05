@@ -18,7 +18,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// The node shell (G7, G8; D-37) against the fake writer: every origin confirms it, the confirmation
+// The node shell (D-37) against the fake writer: every origin confirms it, the confirmation
 // names the namespace, the node, the image and that the pod is privileged; the pod is exactly the
 // one privilege-footprint.md's rules ask for; it is deleted when its tab closes and when Cogpit
 // quits; its image and pull secret are the user's to set.

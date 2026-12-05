@@ -6,17 +6,17 @@ the registry.
 
 ## What Cogpit is and its status
 
-Cogpit is a native Kubernetes IDE for the desktop, written in Go: an open-source, clean-room
-reimplementation of [Lens Desktop](https://lenshq.io/) for macOS on Apple silicon, Debian and
+Cogpit is a native Kubernetes IDE for the desktop, written in Go: open source, with the workflows a
+[Lens Desktop](https://lenshq.io/) user knows, built clean room, for macOS on Apple silicon, Debian and
 Ubuntu (amd64, arm64) and Windows (x64). It reads your kubeconfig files, connects with your own
 credentials, shows every view from a cache that watches keep current, and lets agents drive all of
 it over MCP, the UI included. It is a desktop client only, never deployed into a cluster.
-**Status: alpha**; where it stands: [ROADMAP.md](../../ROADMAP.md); how it is built:
+**Status: stable**, released as 1.x; what is open: [ROADMAP.md](../../ROADMAP.md); how it is built:
 [architecture](architecture.md).
 
 ## Features in detail
 
-How far each feature matches Lens: [docs/parity](../parity/README.md). Shortcuts are macOS's; ⌘ is
+Shortcuts are macOS's; ⌘ is
 Ctrl on Windows and Linux.
 
 **Clusters and connections**
@@ -1952,7 +1952,7 @@ Environment variables:
   `COGPIT_ZDOTDIR`, `COGPIT_ZDOTDIR_SET`, removed by its shell's start-up.
 - **Tests** ([testing](testing.md#tiers)): `COGPIT_KIND_KUBECONFIG`, `COGPIT_KIND_CONTEXT`,
   `COGPIT_KIND_DRAIN_KUBECONFIG`, `COGPIT_KIND_DRAIN_CONTEXT`, `COGPIT_KIND_FALLBACK`,
-  `COGPIT_ENVTEST_ASSETS`, `COGPIT_PNG_DIR`, `COGPIT_SCORECARD`, `COGPIT_SIGSTORE_LIVE`,
+  `COGPIT_ENVTEST_ASSETS`, `COGPIT_PNG_DIR`, `COGPIT_SIGSTORE_LIVE`,
   `COGPIT_SPARKLE_FRAMEWORK`; `COGPIT_LLM_TEST_URL`, `_MODEL`, `_KIND`, `_KEY` for
   `TestLiveEndpoint` (skipped without them); `COGPIT_REAL_*` for a lent real cluster, never in CI:
   `COGPIT_REAL_KUBECONFIG` (passed to Cogpit alone), `COGPIT_REAL_CONTEXT` (default: the file's
@@ -2002,8 +2002,6 @@ In `<user config dir>/Cogpit`, owner-only, unless named otherwise.
 
 | Identifier | Meaning | Where |
 |---|---|---|
-| `G<n>` | A gap against Lens or a beyond-Lens target | [docs/parity/gaps.md](../parity/gaps.md) |
-| `M<n>` | A milestone | [docs/parity/roadmap.md](../parity/roadmap.md) |
 | `D-<n>` | A decision | [docs/developer/decisions.md](decisions.md) |
 | `H-<n>` | An open security gap | [docs/security/](../security/README.md) |
 | `P<n>` | A performance or API-load budget | [docs/developer/testing.md](testing.md#performance-budgets) |
@@ -2035,7 +2033,7 @@ Working on Cogpit: [docs/developer/](README.md); what to check before a pull req
 | `make check-nodemo` | the release variant (CI's lint job): `internal/demo` in both binaries without `-tags nodemo` and in neither with it, the `nodemo` files linted with the tag, `TestNoDemoInARelease` |
 | `make coverage-report` | merges the profiles in `.cache/coverage` into `combined.out`, `summary.md` and the badge `.github/badges/coverage.json` |
 | `make vuln`, `make gosec`, `make gosec-darwin`, `make cyclo`, `make cyclo-report` | govulncheck over the code paths Cogpit calls, gosec over the shipped code (this system's build and Windows'; `gosec-darwin`: the packages with darwin-only files, macOS only), no function above `CYCLO_THRESHOLD` (56 # default), the 20 most complex functions |
-| `make parity`, `make scorecard`, `make bench` | the parity checks ([rules](../parity/README.md#make-parity)); the performance budgets measured into `docs/parity/scorecard.md` (not in CI); the benchmarks, the spike's S1 and S2 included |
+| `make bench` | the benchmarks, the spike's S1 and S2 included |
 | `make kind-up`, `make kind-seed`, `make kind-down`, `make kind-drain-up`, `make kind-drain-down` | the local kind cluster (with the Metrics Server) and its seed; the three-node drain cluster `cogpit-drain` (`.cache/kind-drain/kubeconfig`) |
 | `make kind-prometheus`, `kind-kps`, `kind-vm`, `kind-alertmanager`, `kind-kyverno`, `kind-trivy` (each with `-down`) | optional stacks in the kind cluster: Prometheus, kube-prometheus-stack, VictoriaMetrics, Alertmanager, Kyverno with test policies, Trivy Operator |
 | `make sigstore-root`, `make k8s-eol` | refresh the sigstore trusted root `internal/kubectl` embeds and the Kubernetes release table `internal/model/k8seol` embeds (`K8SEOL_FLAGS=-fallback` keeps the committed one on a failure) |

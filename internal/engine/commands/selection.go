@@ -12,10 +12,10 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The selection (ui-parity › Tables, G5, G7, G9): ui.select's modes (ui.go, selectObjects) and the
+// The selection: ui.select's modes (ui.go, selectObjects) and the
 // actions on a selection, which take its objects in "refs" (engine/selection.go): Delete here,
 // Restart (restartmany.go), the Flux actions (flux.go) and Argo CD's Sync and Refresh (argocd.go);
-// more than engine.DirectSelection objects run as a background job (manyjob.go, G4). The other
+// more than engine.DirectSelection objects run as a background job (manyjob.go). The other
 // actions stay on one object (Cogpit's default, inferred: each has its own dialog or confirmation
 // per object, and none is as common on many objects at once).
 

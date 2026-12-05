@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The command palette (G13, engine/palette.go): its open state and its typed text are UI state
+// The command palette (engine/palette.go): its open state and its typed text are UI state
 // (D-51, A54: engine/palettetext.go), so that agents see in ui_state when the user is picking a
 // command and what is typed, and can open the palette and type into it for them; what the palette
 // lists follows from the registry (Registry.Palette), and what it runs is dispatched like a menu

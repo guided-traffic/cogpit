@@ -17,10 +17,10 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The create dialogs (G7). Lens Desktop creates Namespaces, Service Accounts, Roles, Cluster
+// The create dialogs. Lens Desktop creates Namespaces, Service Accounts, Roles, Cluster
 // Roles, Role Bindings, Cluster Role Bindings and Resource Quotas from small dialogs behind its
-// views' "+" instead of a YAML tab; none of them is captured, so what they ask for is inferred
-// (resource-parity.md, Create dialogs). Each is a command here: it builds one object from its
+// views' "+" instead of a YAML tab; none of them is captured, so what they ask for is inferred.
+// Each is a command here: it builds one object from its
 // parameters, checks them as the API server would (names, required fields), and creates it the
 // way a Create resource tab creates its text (engine.CreateManifest): a server-side dry run, then
 // the create, after the confirmation's context and object are checked. The GUI's dialogs

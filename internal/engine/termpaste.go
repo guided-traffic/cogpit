@@ -2,8 +2,8 @@ package engine
 
 import "errors"
 
-// Copy and paste with the right mouse button in the dock's terminals (ui-parity › Terminal and
-// shells, G8): the Preferences' TerminalRightClickCopyPaste, off by default (Cogpit's default,
+// Copy and paste with the right mouse button in the dock's terminals:
+// the Preferences' TerminalRightClickCopyPaste, off by default (Cogpit's default,
 // inferred: Lens's default is not documented). With it on, a right click in a terminal copies the
 // selection to the clipboard, or pastes the clipboard when nothing is selected; with it off, a
 // right click neither copies nor pastes.

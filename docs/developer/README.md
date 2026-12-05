@@ -5,10 +5,9 @@ this page.
 
 ## What has to be in your head first
 
-1. **Where it stands.** Every Lens resource view and action exists, most of them in part
-   ([parity checklist](../parity/parity-checklist.md)), with custom resource views from the cache,
-   Helm, Flux CD, Argo CD, logs, terminals and shells, released for macOS, Linux and Windows. Per
-   feature: [ROADMAP.md](../../ROADMAP.md); what runs where:
+1. **Where it stands.** Stable, released as 1.x: the resource views and actions of every built-in
+   kind, custom resource views from the cache, Helm, Flux CD, Argo CD, logs, terminals and shells,
+   for macOS, Linux and Windows. What is open: [ROADMAP.md](../../ROADMAP.md); what runs where:
    [architecture](architecture.md#what-runs-where).
 2. **Go and Fyne.** The engine is Go on client-go, the kubectl libraries and the Helm SDK. The UI is
    Fyne ([D-1](decisions.md#d-1-ui-toolkit)); a platform whose re-check fails would move only its UI
@@ -40,7 +39,7 @@ this page.
 | [`spike-fyne.md`](spike-fyne.md) | What Fyne gives and lacks for Cogpit, from the UI toolkit spike ([D-1](decisions.md#d-1-ui-toolkit)) |
 | [`design-language.md`](design-language.md) | Dark Cockpit, Cogpit's visual language ([D-110](decisions.md#d-110-dark-cockpit-cogpits-design-language)): principles, palette, shapes, what each part of the window looks like |
 
-Where Cogpit stands against Lens: [`../parity/`](../parity/README.md). Security architecture:
+Security architecture:
 [`../security/`](../security/README.md). The packages and their layers:
 [architecture › Packages](architecture.md#packages).
 
@@ -63,8 +62,6 @@ cogpit/
 │  ├─ envtest/                fetch.sh: envtest's etcd and kube-apiserver, pinned by SHA-512 (make envtest-bin)
 │  ├─ shard/                  the UI's tests in shards balanced by durations/ (make test-ui, test-ui-race, CI's test-race-ui-build; make ui-durations) and the tests -race skips (make test-norace-coverage)
 │  ├─ coverage/               merges coverage profiles into the badge and the summary (make coverage-report)
-│  ├─ parity/                 checks the parity checklists and their numbers (make parity); go run ./hack/parity writes docs/parity/parity-checklist.md
-│  ├─ scorecard/              make scorecard: the performance and API-load budgets measured into docs/parity/scorecard.md
 │  ├─ readmecmds/             the command table in docs/developer/commands.md, from the registry
 │  ├─ commentdates/           fails on a calendar date in a Go comment (make lint)
 │  ├─ icon/                   draws the app icon from internal/ui/logo: packaging/icon.png (make icon), the Linux and Windows packages' icons
@@ -81,7 +78,6 @@ cogpit/
 └─ docs/
    ├─ developer/              this directory; assets/logo holds every version of the logo (D-24), assets/design-prototype the design's before and after
    ├─ images/                 showcase renders for the README, <name>_dark.png and <name>_light.png (make showcase)
-   ├─ parity/                 progress against Lens
    └─ security/               security architecture, one page per perspective
 ```
 

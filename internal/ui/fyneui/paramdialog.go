@@ -23,7 +23,7 @@ import (
 
 // The parameter dialog: what a command needs beyond its object (Scale's replicas, Drain's
 // options), in a form generated from the command's JSON schema (engine.Command.DialogFields) and
-// what the command says of its dialog (Command.DialogField, D-104). The owner's gate walk: "Deine
+// what the command says of its dialog (Command.DialogField, D-104). The owner's walk: "Deine
 // Texte sind echt hilfreich, aber sie überladen unsere Masken teilweise enorm" (GW6), so a field's
 // hint is the tooltip of a small "?" after its name, never a line under it; fields are as wide as
 // what they hold; Scale's replicas have a slider from 1 to 30 with the count typed beside it for

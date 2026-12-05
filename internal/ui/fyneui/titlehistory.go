@@ -9,8 +9,7 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-// The title bar's history arrows and context menu (ui-parity › Layout, "Title bar with history
-// back and forward, notifications and a context menu with Preferences"; captured: back and forward
+// The title bar's history arrows and context menu (captured from Lens: back and forward
 // arrows at the bar's left). The history is the active tab's (UIState.Tabs, Back and Forward;
 // engine/tabs.go): an arrow is enabled while the tab has somewhere to go, and a click dispatches
 // ui.tab.back or ui.tab.forward, as ⌃- and ⌃⇧- do. Cogpit's logo stays beside the window buttons

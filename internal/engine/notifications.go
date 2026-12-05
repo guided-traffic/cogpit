@@ -10,7 +10,7 @@ import (
 	"sigs.k8s.io/yaml"
 )
 
-// The notification log (G5, ui-parity › Appearance: "Notifications in the title bar"): every toast
+// The notification log: every toast
 // the user was shown, newest last, so that the title bar's bell can list what the user may have
 // missed and agents can read what the user was told (notifications.list). It is the session's, in
 // memory: a restart starts empty (Cogpit's default, not the owner's decision).

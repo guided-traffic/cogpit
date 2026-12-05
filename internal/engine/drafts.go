@@ -19,7 +19,7 @@ import (
 )
 
 // Drafts keep the unsaved text of Edit and Create resource tabs on disk, so that a crash or a quit
-// does not lose it (D-11, G9). A tab's draft is written a moment after its text stops changing
+// does not lose it (D-11). A tab's draft is written a moment after its text stops changing
 // (DraftDelay, and at least every draftMaxWait while it keeps changing) into
 // <user config dir>/Cogpit/drafts/<id>.json, owner-only and atomically (writePrivateFile), and is
 // removed when the text is saved again (an Edit tab's text is the object it is based on, a Create

@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Drafts of unsaved editor text (G9), kept for a crash or a quit (D-11, engine/drafts.go): listed,
+// Drafts of unsaved editor text, kept for a crash or a quit (D-11, engine/drafts.go): listed,
 // restored and discarded. None of them writes to a cluster.
 
 type draftsParams struct {

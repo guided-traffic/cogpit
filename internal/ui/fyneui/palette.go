@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The command palette (G13; engine/palette.go): ⌘⇧P (Ctrl+Shift+P elsewhere) opens it over the
+// The command palette (engine/palette.go): ⌘⇧P (Ctrl+Shift+P elsewhere) opens it over the
 // window, on a shade a click outside closes: a filter field and the commands the window's menus
 // offer in the current state (Registry.Palette), searchable by label and category. ↑↓ move, ↵
 // runs, Escape or a click outside closes it. Running an entry dispatches its command as the menu

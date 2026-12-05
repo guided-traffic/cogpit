@@ -7,7 +7,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
 
-// Memory per kind (G3, the Diagnostics view): an estimate of the heap the cache's stored objects
+// Memory per kind (the Diagnostics view): an estimate of the heap the cache's stored objects
 // take, cheap enough to compute whenever the Diagnostics tab or an agent reads it (once a second at
 // most) without holding up the informers. Each object is walked as client-go decoded it into an
 // unstructured map, adding up the allocations Go makes for it (sizeOf: maps as Go 1.24+ lays them

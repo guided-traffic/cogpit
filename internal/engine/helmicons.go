@@ -18,7 +18,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/helm"
 )
 
-// Chart icons (D-46, a night decision for the owner to confirm; HELM2, G11): the Charts view and a
+// Chart icons (D-46, a night decision for the owner to confirm; HELM2): the Charts view and a
 // chart's drawer show the icon a repository's index names for the chart (inferred: Lens shows
 // icons). Fetching one tells the host that serves it, which may be anyone's, that this computer
 // looked at the chart; so the window asks for an icon only for what it shows, the Preferences'

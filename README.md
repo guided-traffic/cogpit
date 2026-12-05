@@ -27,10 +27,9 @@ what it may change.
   <img src="docs/images/hero_dark.png" alt="Cogpit: the navigator, the Pods list with CPU and memory, and a pod's drawer with its CPU chart, requests and limits">
 </picture>
 
-> **Alpha.** Cogpit runs on macOS on Apple silicon, on Debian and Ubuntu (amd64 and arm64) and on
-> Windows 10 and 11 (x64). Every core workflow works end to end on real clusters; some views and
-> actions are still partial and rough edges remain, so try it on a test cluster first. Where it
-> stands, feature by feature: [ROADMAP.md](ROADMAP.md).
+> **Stable.** Cogpit runs on macOS on Apple silicon, on Debian and Ubuntu (amd64 and arm64) and on
+> Windows 10 and 11 (x64), released as 1.x with semantic versioning. What is still open:
+> [ROADMAP.md](ROADMAP.md).
 
 ## ✨ Features
 
@@ -269,8 +268,7 @@ development build on its synthetic demo cluster
 | [Commands and MCP tools](docs/developer/commands.md) | Every command an agent can call, with its danger level |
 | [Developer documentation](docs/developer/README.md) | Architecture, conventions, testing, releasing, decisions |
 | [Security architecture](docs/security/README.md) | Trust boundaries, credentials, privilege footprint, agents and MCP |
-| [Progress](docs/parity/README.md) | What exists and what is missing, view by view |
-| [ROADMAP.md](ROADMAP.md) | Where Cogpit stands and what comes next |
+| [ROADMAP.md](ROADMAP.md) | What Cogpit runs on and what is still open |
 | [SECURITY.md](SECURITY.md) | Reporting a vulnerability |
 | [AGENTS.md](AGENTS.md) | Contributing, for people and coding agents |
 

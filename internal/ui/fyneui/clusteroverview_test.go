@@ -18,7 +18,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The cluster Overview's page in the window (G12): the navigator's first item, the node group and
+// The cluster Overview's page in the window: the navigator's first item, the node group and
 // range controls, the three charts with their lines, the source and status lines, and the Issues
 // as the page's table. The model is canned as the engine reports it with Prometheus's history and
 // the Metrics Server's live values; the issues are the fixture's, by the engine's rule.

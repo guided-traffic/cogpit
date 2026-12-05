@@ -9,7 +9,7 @@ import (
 	"unicode/utf8"
 )
 
-// What the dock's logs and terminal tabs show, for agents (G17, dock.read; D-44). The lines live in
+// What the dock's logs and terminal tabs show, for agents (dock.read, D-44). The lines live in
 // the window, which streams them (a logs tab's view, a terminal's screen); the engine reads them
 // through the DockOutputReader the window installs, page by page, and decides who may: a logs tab's
 // lines are cluster data agents read like every other read (D-2), a terminal tab's (a local

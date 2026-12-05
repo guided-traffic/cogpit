@@ -13,7 +13,7 @@ import (
 	"unicode/utf8"
 )
 
-// The hotbar (G13, docs/parity/ui-parity.md › Hotbar): the clusters the user pinned to the bar at
+// The hotbar: the clusters the user pinned to the bar at
 // the window's left edge, top to bottom. Captured from Lens: one tile per cluster with a short
 // label, F1–F12 open a cluster. Lens keeps them in banks of twelve with a switcher ("‹ 1 ›") at the
 // bottom; Cogpit has one hotbar (the owner's decision, D-83): it holds as many tiles as the user

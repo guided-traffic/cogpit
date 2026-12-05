@@ -22,7 +22,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// A Helm chart's drawer (G11, HELM2; resource-parity › Helm). Lens's chart details show the
+// A Helm chart's drawer (HELM2). Lens's chart details show the
 // chart's README and let the user pick a version (inferred from Lens's documentation of the Charts
 // view, not captured). Cogpit's drawer shows one version of the chart: the one it is listed with,
 // or the one ui.setChartVersion picked (UIState.DrawerChartVersion, which ends with the drawer),

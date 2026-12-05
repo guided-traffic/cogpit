@@ -19,7 +19,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// Upgrading a release to a chart version from the user's repositories (G11): the Helm Upgrade
+// Upgrading a release to a chart version from the user's repositories: the Helm Upgrade
 // tab offers a repository's versions of the release's chart, the upgrade downloads the chosen
 // one (checked against the index's digest) and installs it, crash-safe through the journal.
 

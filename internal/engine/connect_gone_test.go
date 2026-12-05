@@ -12,7 +12,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// A connect still running when its context leaves Cogpit (G5, G13). The watcher closes the tabs of
+// A connect still running when its context leaves Cogpit. The watcher closes the tabs of
 // a context whose kubeconfig file is gone, and a removed source's, but leaves UIState.Context alone
 // while a connect holds it (Connecting); the connect's end forgets the context, and a connection
 // that succeeded is closed, with the reason.

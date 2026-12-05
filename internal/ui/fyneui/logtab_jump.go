@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Jumping to a time in a logs tab (ui-parity › Logs, "Jump to a time and date"): a text field
+// Jumping to a time in a logs tab: a text field
 // beside the selectors (Fyne has no date picker; the field and its forms are Cogpit's, inferred)
 // takes a time in the user's zone and format, as the tab's timestamps show (D-31: "13.10.2026
 // 01:20"), or "10m ago"; Enter dispatches logs.jumpTo, which reads it in the engine, and the tab

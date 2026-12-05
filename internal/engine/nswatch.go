@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// A namespace the filter names that is deleted (the owner's alpha walk, AW11): his Pods view was
+// A namespace the filter names that is deleted (the owner's walk, AW11): his Pods view was
 // filtered to walk-gw9, a namespace without pods that a ConfigMap's finalizer held Terminating, and
 // the filter's button turned red only "sehr viel später": the window read the namespaces again only
 // when the view's rows changed, and no row of it did (D-106's gap). The namespaces' own changes now

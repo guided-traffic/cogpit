@@ -8,7 +8,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The nodes' disks (G12; resource-parity › Nodes, captured: "CPU, Memory, Disk (usage bars)"): the
+// The nodes' disks (Lens's Nodes list, captured: "CPU, Memory, Disk (usage bars)"): the
 // real filesystems of every node as node-exporter reports them (the root filesystem alone until
 // D-90; which count as real: diskfs.go), read through Prometheus. The Metrics
 // Server measures no disk, and the kubelet's summary API (/api/v1/nodes/<node>/proxy/stats/summary)

@@ -20,8 +20,7 @@ import (
 // keys "<plural>.<group>"). A page that shows a table has a table profile: the kind of its rows,
 // with the page's own columns. The first page is the Workloads Overview.
 
-// WorkloadsOverview is the page key of the Workloads Overview (Workloads › Overview in the sidebar,
-// resource-parity › Workloads › Overview).
+// WorkloadsOverview is the page key of the Workloads Overview (Workloads › Overview in the sidebar).
 const WorkloadsOverview = "workloads/overview"
 
 // IsPage reports whether a view key names a page rather than a kind.

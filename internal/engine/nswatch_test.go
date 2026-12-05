@@ -68,7 +68,7 @@ func nsHandles(b *Backend) int {
 	return -1
 }
 
-// TestNamespaceEventsWhileFiltered (the owner's alpha walk, AW11): the Pods view filtered to
+// TestNamespaceEventsWhileFiltered (the owner's walk, AW11): the Pods view filtered to
 // walk-gw9, a namespace without pods, which is deleted and held Terminating by a finalizer, then
 // gone. The window learned of it only when the view's rows changed, which they never did. Now the
 // namespaces' own changes from the cache emit EventNamespaces while the filter names namespaces:

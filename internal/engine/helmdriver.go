@@ -12,7 +12,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Helm's storage drivers (G11, architecture §5 and §8; helm/configmaps.go). Helm keeps a release's
+// Helm's storage drivers (architecture §5 and §8; helm/configmaps.go). Helm keeps a release's
 // records in Secrets by default and in ConfigMaps with HELM_DRIVER=configmap, both labelled
 // owner=helm. The Releases view reads both: Backend.Acquire joins the release Secrets' scope (the
 // profile's own, served by the Secrets view's full watch while that runs) with the release

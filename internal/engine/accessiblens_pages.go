@@ -8,7 +8,7 @@ import (
 )
 
 // The pages that read custom kinds (the Flux and Argo CD dashboards, D-34, D-36) for a
-// namespace-limited user (G3, architecture §5), each with workers of its own. The open page waits for its kinds' plans as a
+// namespace-limited user (architecture §5), each with workers of its own. The open page waits for its kinds' plans as a
 // view does (acquireForPage: nothing while the access reviews are out), its key tells a pending
 // plan apart (pageReadKey), and an agent's read waits for the plans and follows a refusal
 // (openFollowing), as the Overviews' do.

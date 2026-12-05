@@ -16,7 +16,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The hotbar (G13; engine/hotbar.go): a narrow bar at the window's left edge, left of the
+// The hotbar (engine/hotbar.go): a narrow bar at the window's left edge, left of the
 // navigator, with one tile per pinned cluster, top to bottom, as captured from Lens. A tile, a
 // 50-point square in a 76-point bar (the owner's LS19; 38 in 64 before), is the cluster's identity
 // (clusteridentity.go: its initials in its icon colour, the accent by default, or its uploaded

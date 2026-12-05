@@ -10,7 +10,7 @@ kubeconfig context a command acts on, so it can do no more than `kubectl` and `h
 context; agents use the same verbs under the rules of [agents and MCP](agents-and-mcp.md). Verbs and
 subresources are Kubernetes RBAC's ([RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/),
 [request verbs](https://kubernetes.io/docs/reference/access-authn-authz/authorization/#determine-the-request-verb));
-the actions are Lens's ([resource parity](../parity/resource-parity.md)).
+the actions are Lens Desktop's ([commands](../developer/commands.md)).
 
 ## On connect and while browsing
 

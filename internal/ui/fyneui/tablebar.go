@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// A usage bar in a table cell (G12; resource-parity › Nodes: "CPU, Memory, Disk (usage bars)"): a
+// A usage bar in a table cell (Lens's Nodes list: "CPU, Memory, Disk (usage bars)"): a
 // cell whose model.Cell has a Bar shows its share ("7.5%") right-aligned in a slot as wide as
 // "100%", then a track to the cell's right edge filled to the share, in the accent colour below the
 // warning share and in the status colours from it (model.UsageBarStatus; the thresholds are

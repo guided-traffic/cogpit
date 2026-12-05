@@ -66,7 +66,7 @@ func TestTabMoveCommands(t *testing.T) {
 		t.Error("a dock place past the dock accepted")
 	}
 
-	// Move Tab Left and Right with dock (the owner's alpha walk, AW10: the keys did nothing in the
+	// Move Tab Left and Right with dock (the owner's walk, AW10: the keys did nothing in the
 	// dock): the dock's active tab, the terminal, steps among the dock's tabs; the tab bar stays.
 	dock := map[string]any{"dock": true}
 	if active := h.s.UIState().ActiveDock; active != before[1] {

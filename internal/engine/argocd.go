@@ -17,7 +17,7 @@ type ArgoCDActions interface {
 	SyncArgoApplication(ctx context.Context, version, namespace, name, uid, resourceVersion string, operation map[string]any) error
 }
 
-// Argo CD (G23): the curated profiles of its three kinds come through the custom kinds watch like
+// Argo CD: the curated profiles of its three kinds come through the custom kinds watch like
 // any curated profile (kinds.ProfileFor). Its settings, Repositories and Clusters, are virtual
 // kinds over the Secrets Argo CD labels (kinds/argocd_settings.go); no definition announces them,
 // so they come with Argo CD's Application definition: offered while the cluster serves

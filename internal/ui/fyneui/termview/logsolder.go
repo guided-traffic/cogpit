@@ -9,7 +9,7 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-// Older lines (ui-parity › Logs, gap G8): the view says what it holds of each source (Held),
+// Older lines: the view says what it holds of each source (Held),
 // puts lines older than its oldest before them without repeating one (Prepend), and shows a row
 // above its lines (SetHead) that a logs tab makes its "Load older lines" trigger. All of it runs
 // on the main goroutine.

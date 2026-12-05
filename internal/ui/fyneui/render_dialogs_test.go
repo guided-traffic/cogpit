@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The renders of the owner's gate walk (GW2, GW5, GW6; D-104): the real Drain's dialog, the Scale
+// The renders of the owner's walk (GW2, GW5, GW6; D-104): the real Drain's dialog, the Scale
 // dialog with its hint's tooltip, the Rollback dialog with its dropdown closed and open. PNGs:
 // testdata/drain_dialog_*.png, scale_dialog_hint_*.png, rollback_dialog_*.png,
 // rollback_dropdown_*.png; the Scale dialog's own: scale_dialog_*.png (render_drawer_test.go).

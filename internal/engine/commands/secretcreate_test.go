@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Create Secret (G9, D-19) against the fake writer: the GUI's Secret is checked, dry-run and created
+// Create Secret (D-19) against the fake writer: the GUI's Secret is checked, dry-run and created
 // with its values base64-encoded in data; agents and the CLI are refused before anyone is asked;
 // no value reaches the audit log, an error or a toast.
 

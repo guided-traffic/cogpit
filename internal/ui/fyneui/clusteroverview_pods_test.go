@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/metrics"
 )
 
-// The cluster Overview's Pods chart with its history from Prometheus (G12): kube-state-metrics'
+// The cluster Overview's Pods chart with its history from Prometheus: kube-state-metrics'
 // counts over the range before the page opened, then the cache's; the note says where they come
 // from.
 

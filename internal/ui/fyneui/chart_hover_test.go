@@ -13,7 +13,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The chart's hover (G12, "Interactive charts"): crosshair on the nearest point, a dot per series, a
+// The chart's hover ("Interactive charts"): crosshair on the nearest point, a dot per series, a
 // panel with the exact time and values, and the event near a marker.
 
 var hoverNow = time.Date(2026, 10, 12, 14, 30, 0, 0, time.UTC)

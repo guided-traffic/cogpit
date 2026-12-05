@@ -18,7 +18,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// A Helm chart's drawer (G11, HELM2; engine/helmchartdrawer.go): under the title a version picker,
+// A Helm chart's drawer (HELM2; engine/helmchartdrawer.go): under the title a version picker,
 // whose choice is engine state (ui.setChartVersion), and the chart's README as Markdown in the
 // drawer's README section. Lens's chart details show the README and a version picker (inferred
 // from Lens's documentation; the drawer is not captured). The README is remote text the chart's

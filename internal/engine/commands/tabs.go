@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// The tab bar's commands (engine/tabs.go, ui-parity › Layout and Keyboard shortcuts). Each is a UI
+// The tab bar's commands (engine/tabs.go). Each is a UI
 // command: it changes what the window shows, never a cluster, so agents run it freely (D-2);
 // selecting a tab of another cluster connects to it as cluster.connect does.
 

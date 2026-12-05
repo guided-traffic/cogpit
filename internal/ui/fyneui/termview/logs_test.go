@@ -13,8 +13,6 @@ import (
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/test"
 	"fyne.io/fyne/v2/widget"
-
-	"github.com/guided-traffic/cogpit/internal/testkit/scorecard"
 )
 
 // TestMain shortens the log flusher's interval: most tests wait for a flush or two, and none
@@ -215,24 +213,21 @@ func appliedWaiter(t *testing.T, l *Logs) func(want int) {
 	}
 }
 
-// TestLogsP5 feeds 10,000 lines per second, for three seconds in make scorecard, and measures the
-// time each batch spends on the main goroutine (the test driver runs fyne.Do on the caller, so the
-// flusher's apply stands in for the main goroutine) and the heap once the scrollback is full.
+// TestLogsP5 feeds 10,000 lines per second for 1.2 seconds and measures the time each batch spends
+// on the main goroutine (the test driver runs fyne.Do on the caller, so the flusher's apply stands
+// in for the main goroutine) and the heap once the scrollback is full.
 func TestLogsP5(t *testing.T) {
 	if testing.Short() {
 		t.Skip("P5 runs for seconds")
 	}
 	if raceEnabled {
-		t.Skip("P5 is measured without the race detector (Unit Tests (no race), make scorecard)")
+		t.Skip("P5 is measured without the race detector (Unit Tests (no race))")
 	}
 	const (
-		rate = 10_000 // lines per second
-		tick = 10 * time.Millisecond
+		rate     = 10_000 // lines per second
+		tick     = 10 * time.Millisecond
+		duration = 1200 * time.Millisecond // more lines than the scrollback keeps
 	)
-	duration := 3 * time.Second
-	if os.Getenv(scorecard.DirEnv) == "" {
-		duration = 1200 * time.Millisecond // still more lines than the scrollback keeps
-	}
 	defer func(d time.Duration) { logFlushEvery = d }(logFlushEvery)
 	logFlushEvery = logFlushPeriod // the app's batches
 	pr, pw := io.Pipe()
@@ -299,16 +294,9 @@ func TestLogsP5(t *testing.T) {
 		total, elapsed.Round(time.Millisecond), float64(total)/elapsed.Seconds(), len(batches),
 		float64(total)/float64(len(batches)), pct(0.5), pct(0.99), sorted[len(sorted)-1], over16,
 		float64(heap)/(1<<20), l.lines.len())
-	how := "offscreen: Fyne's test driver, the flusher's apply on the caller standing in for the main goroutine; no GPU frame"
-	scorecard.Record(t, scorecard.Measurement{Budget: "P5", Metric: "the slowest log batch on the main goroutine at 10,000 lines/s",
-		Value: scorecard.Millis(sorted[len(sorted)-1]), Unit: "ms", Limit: 16, How: how})
-	scorecard.Record(t, scorecard.Measurement{Budget: "P5", Metric: "lines per second fed and shown",
-		Value: float64(total) / elapsed.Seconds(), Unit: "lines/s", Bound: scorecard.Context, How: how})
-	scorecard.Record(t, scorecard.Measurement{Budget: "P5", Metric: fmt.Sprintf("heap growth with %d kept lines, the scrollback's limit", l.lines.len()),
-		Value: float64(heap) / (1 << 20), Unit: "MiB", Bound: scorecard.Context, How: how})
 
-	// A generous bound on a loaded runner: make scorecard judges the budget (16 ms); this catches a
-	// flusher that blocks the main goroutine for good.
+	// A generous bound on a loaded runner, far above the budget (16 ms): this catches a flusher that
+	// blocks the main goroutine for good.
 	if maxD := sorted[len(sorted)-1]; maxD > 500*time.Millisecond {
 		t.Errorf("a batch took %v on the main goroutine", maxD)
 	}

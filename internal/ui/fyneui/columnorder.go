@@ -11,7 +11,7 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-// Reordering columns by dragging a header (ui-parity › Tables, G5). The order is engine state per
+// Reordering columns by dragging a header. The order is engine state per
 // view (UIState.ColumnOrder, set with ui.setColumnOrder), kept for the session like the hidden
 // columns, so agents see and set it; the view's snapshot carries it (TableSnapshot.Order) and the
 // table shows its columns in that order (tableView.cols), as do the ⋮'s column list and the CSV.

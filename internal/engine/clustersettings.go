@@ -17,7 +17,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model/kinds"
 )
 
-// Cluster settings (G13, docs/parity/ui-parity.md › Cluster settings): what the user sets for one
+// Cluster settings: what the user sets for one
 // context in Cogpit, as Lens's cluster settings page holds it: the cluster's display name and
 // identity (an icon colour from the theme's accent palette, or an uploaded image, and since D-80 an
 // accent colour that marks it, shown by the light strip under a view's header (D-122), both the user's

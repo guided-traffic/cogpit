@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The related objects of object.get (G17, related: true): the objects the drawer shows for an
+// The related objects of object.get (related: true): the objects the drawer shows for an
 // object, as references, from the cache. They are what the drawer's model links to (its owner in
 // Controlled By, a pod's node and volumes' claims, a node's pods and devices, a claim's pods, a
 // Service's endpoint slices, a workload's Pods table and their nodes (D-40): whatever the

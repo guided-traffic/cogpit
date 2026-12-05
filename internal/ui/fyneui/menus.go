@@ -6,7 +6,7 @@ import (
 	"fyne.io/fyne/v2"
 )
 
-// The window's Help and Window menus (ui-parity › Application menu; G13). Lens's own items are
+// The window's Help and Window menus. Lens's own items are
 // documented in part: Help › Welcome (with "Open Onboarding Wizard...", not a target: the welcome
 // page offers its steps) and a Window menu with Minimize, on macOS Zoom, Bring All to Front and the
 // list of windows, on Windows and Linux Close Window. Cogpit's, read in Fyne 2.8.1's and GLFW 3.4's

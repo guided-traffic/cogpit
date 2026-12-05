@@ -13,7 +13,7 @@ import (
 	"k8s.io/apimachinery/pkg/util/version"
 )
 
-// Upgrading a release (G11, architecture §8): helm upgrade with the helm CLI's defaults, in
+// Upgrading a release (architecture §8): helm upgrade with the helm CLI's defaults, in
 // Cogpit's process, either to the release's own chart (the one its newest revision holds: new
 // values, the same chart version) or to a chart version downloaded from a repository the user
 // added (Fetcher.FetchChart: bounded, checked against the index's digest when it lists one).

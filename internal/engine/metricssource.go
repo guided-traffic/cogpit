@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/metrics"
 )
 
-// The cluster's Metrics source (G12, G13; ui-parity › Cluster settings › Metrics provider: Lens's
+// The cluster's Metrics source (Lens's
 // "Metrics source" dropdown, Automatic, Prometheus, Kubernetes Metrics Server, No metrics, and a
 // line naming the source in use, captured). Automatic is both providers, each for its part (the
 // owner's requirement); the others turn a provider or both off for the cluster

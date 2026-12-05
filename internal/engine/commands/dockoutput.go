@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// dock.read (G17, D-44; engine/dockoutput.go): what a logs or terminal dock tab shows, for agents,
+// dock.read (D-44; engine/dockoutput.go): what a logs or terminal dock tab shows, for agents,
 // read from the window page by page. A terminal tab only once the user allowed it with the tab's
 // switch, dock.allowAgentRead, which only the window runs.
 

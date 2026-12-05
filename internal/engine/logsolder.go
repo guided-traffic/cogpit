@@ -16,8 +16,8 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Older lines of a logs tab (ui-parity › Logs, "Load older lines when scrolling up" and "Jump to
-// a time and date", gap G8). A tab starts with the last 1,000 lines (shared by a controlling
+// Older lines of a logs tab, loaded when scrolling up or
+// jumping to a time and date. A tab starts with the last 1,000 lines (shared by a controlling
 // resource's containers) and holds at most what its view keeps (10,000 lines). The API has no
 // "before" cursor: older lines come from asking again for more of the tail than the tab holds
 // (tailLines), or from a time on (sinceTime with tailLines as the bound, for a jump), and keeping

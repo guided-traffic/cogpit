@@ -574,7 +574,7 @@ func nodeUsages(cpu, mem []promSeries) []model.NodeUsage {
 		}
 		nu := nodes[n]
 		if nu == nil {
-			// Missing until a series gives the part (G12: a Nodes list showed CPU 0% beside a
+			// Missing until a series gives the part (a Nodes list showed CPU 0% beside a
 			// memory value when the CPU rate had no series for the node yet).
 			nu = &model.NodeUsage{Name: n, Usage: model.Usage{Missing: model.UsageCPU | model.UsageMemory}}
 			nodes[n] = nu

@@ -15,7 +15,7 @@ import (
 
 // The view header's namespace filter (on Definitions the API group filter, the same list): the
 // button opens a list below it with a search field on top, "All namespaces" and a row per namespace,
-// each a check box and the name (the owner's F21; ui-parity › Tables).
+// each a check box and the name (the owner's F21).
 //
 //   - The search field has the keyboard as soon as the list opens. Typing narrows the rows to the
 //     names that contain the text, ignoring case; "All namespaces" is listed only while the field is

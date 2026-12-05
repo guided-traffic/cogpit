@@ -20,7 +20,7 @@ import (
 // instead; Cogpit's went with the context picker, so that one list chooses a cluster (D-57).
 
 // navAllClusters is the header's name of the section level; its root row keeps Lens's "Local
-// Kubeconfigs" (navSectionTitle), the name the cloud sections will need beside it (G18).
+// Kubeconfigs" (navSectionTitle).
 const navAllClusters = "All Clusters"
 
 // navHeader is the navigator's header.

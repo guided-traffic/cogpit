@@ -7,7 +7,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/helm"
 )
 
-// Helm releases (G11, architecture §8). The Releases view and drawer read the cache through the
+// Helm releases (architecture §8). The Releases view and drawer read the cache through the
 // virtual kind helm.NewReleaseProfile makes from the records labelled owner=helm, Secrets and
 // ConfigMaps (helmdriver.go); the connector offers it on every cluster that serves Secrets.
 // Rollback, uninstall and upgrade run the Helm SDK in Cogpit's process with the storage driver the

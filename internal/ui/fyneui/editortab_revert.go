@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// "Revert to original" in an Edit tab (G9): a button in the editor's footer and in the review a
+// "Revert to original" in an Edit tab: a button in the editor's footer and in the review a
 // Save shows, which puts the object as the cluster holds it now into the editor (editor.revert)
 // and bases the edit on that version. When the revert replaced unsaved text, Undo Revert beside it
 // brings the text back (editor.undoRevert) until the user types or saves: the revert asks nothing

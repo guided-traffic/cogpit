@@ -9,7 +9,7 @@ import (
 )
 
 // A node's Network and Filesystem charts read node-exporter where it runs, as its CPU and memory
-// do (G12): on kube-prometheus-stack, which drops cAdvisor's root cgroup, they stayed empty before.
+// do: on kube-prometheus-stack, which drops cAdvisor's root cgroup, they stayed empty before.
 // The exporter is found by the node's address, its pods' and overlays' interfaces are left out of
 // the traffic, and its block devices are counted once each.
 func TestNodeNetworkAndFilesystemFromNodeExporter(t *testing.T) {

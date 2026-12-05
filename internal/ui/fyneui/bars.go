@@ -150,7 +150,7 @@ func logoTile(px int) *image.NRGBA {
 // scale times the framebuffer's density. On macOS the canvas scale stays 1 on a Retina display,
 // whose factor 2 is the framebuffer's (Fyne's texScale), so a picture drawn at the canvas scale had
 // half the display's pixels and was stretched, soft (the owner's question, a colleague's sharp
-// display; G16). PixelCoordinateForPosition multiplies both, as Fyne's painter does for text and
+// display). PixelCoordinateForPosition multiplies both, as Fyne's painter does for text and
 // icons. A widget not on a canvas yet gets one pixel a point.
 func pixelsFor(c fyne.Canvas, side float32) int {
 	if c == nil {

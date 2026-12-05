@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Argo CD (resource-parity › Paid Lens Desktop views › Argo CD, G23, D-9): curated profiles of the
+// Argo CD (D-9): curated profiles of the
 // three kinds of Argo CD's custom resource definitions (argoproj.io/v1alpha1 Application,
 // ApplicationSet, AppProject). Lens's documentation (read, "Using Argo CD"; not captured) gives
 // each list's columns: Applications Name, Namespace, Sync, Health, Project, Destination, Revision,

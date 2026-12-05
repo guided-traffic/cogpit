@@ -11,7 +11,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// The connection log (G2, D-66): what happened each time Cogpit connected to a context, logged in
+// The connection log (D-66): what happened each time Cogpit connected to a context, logged in
 // again, reconnected or disconnected, step by step with times and durations, successful attempts
 // too (the owner's decision). Lens shows INFO and ERROR lines behind a warning icon beside a
 // context whose connect failed ("Connection Updates", captured); Cogpit's dialog of that name opens

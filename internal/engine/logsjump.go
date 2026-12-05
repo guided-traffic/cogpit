@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// Jumping to a time in a logs tab (ui-parity › Logs, "Jump to a time and date", gap G8). Lens's
+// Jumping to a time in a logs tab. Lens's
 // log options offer to display the required time and date in the log (its documentation's "Log
 // options"); how its control reads a time is not documented. Cogpit's tab has a text field (Fyne
 // has no date picker) whose text the engine reads (ParseLogTime) and keeps on the tab

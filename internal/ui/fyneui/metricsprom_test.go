@@ -19,7 +19,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/model"
 )
 
-// The drawer's charts with Prometheus as the source (G12, architecture §9): the Network and
+// The drawer's charts with Prometheus as the source (architecture §9): the Network and
 // Filesystem variants, the ranges beyond an hour as engine state (ui.setMetricsRange), the hover
 // over the new series. The numbers are canned, as the engine reports them from range queries.
 

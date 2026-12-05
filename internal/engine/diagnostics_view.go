@@ -10,7 +10,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/cluster"
 )
 
-// The Diagnostics view (D-13 cache transparency; beyond-lens › Cache transparency): what the
+// The Diagnostics view (D-13 cache transparency): what the
 // status bar sums up, in full, for the connected cluster: its API requests by verb and by verb and
 // resource since connecting, each watch (informer) with its state and objects, the objects and the
 // memory they take per kind and for the cluster, and where discovery came from (D-65). It reads the

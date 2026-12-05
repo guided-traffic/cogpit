@@ -14,7 +14,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// Create Secret (G9, D-19) against the fake engine: the Secrets view's "+" opens the dialog, a value
+// Create Secret (D-19) against the fake engine: the Secrets view's "+" opens the dialog, a value
 // is masked until the eye shows it and may span lines, a type fills in its keys without touching
 // what was typed, and the parameters the dialog sends are the ones the real registry takes. PNGs:
 // testdata/create_secret_dialog_{dark,light}.png.

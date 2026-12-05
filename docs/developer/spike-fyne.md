@@ -31,7 +31,7 @@ The numbers are the budgets' in [testing](testing.md#performance-budgets).
 
 | # | Result | Evidence |
 |---|---|---|
-| S1 | pass with a reservation: each window's GL set-up and a 10,000-row table's first fill stall the main thread once ([G15](../parity/gaps.md#g15-performance-and-api-load-at-scale)); after it, scrolling and view switches pass | P3, P4 |
+| S1 | pass with a reservation: each window's GL set-up and a 10,000-row table's first fill stall the main thread once ([P1, P2](testing.md#performance-budgets)); after it, scrolling and view switches pass | P3, P4 |
 | S2 | pass | `BenchmarkSortChange10k`, `BenchmarkSortCommand10k`, `BenchmarkTableRefresh10k` |
 | S3 | pass: Fyne's table resizes a column dragged at the gap between two header cells, which is only the theme's padding (4 points) wide; Fyne reports no resize, so the shell reads the width back from the header | `TestColumnResizeByDraggingHeaderSeparator` |
 | S4 | pass: `widget.TextGrid` keeps a cell per character and walks every row for its minimum size, so the editor keeps its own lines and draws the viewport's lines as `canvas.Text` runs ([`yamlview`](../../internal/ui/fyneui/yamlview/yamlview.go)): 0.63 bytes per document byte on top of the text, a `TextGrid` 25.8 | P8, `TestMemoryProportionalToDocument` |

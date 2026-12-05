@@ -14,9 +14,9 @@ import (
 	"github.com/guided-traffic/cogpit/internal/kubeconfig"
 )
 
-// A cluster's Disconnect and Remove from Cogpit (ui-parity › Clusters, "Cluster menu: connect,
-// disconnect, settings, add to hotbar, remove"; G13): in the window's Cluster menu, the navigator's
-// section rows and root, a hotbar tile's menu and the welcome page's rows.
+// A cluster's Disconnect and Remove from Cogpit (Lens's cluster menu: connect, disconnect,
+// settings, add to hotbar, remove): in the window's Cluster menu, the navigator's section rows and
+// root, a hotbar tile's menu and the welcome page's rows.
 // Disconnect (cluster.disconnect) closes Cogpit's connection; Remove from Cogpit (cluster.remove)
 // removes Cogpit's link to the kubeconfig file the user added for the cluster, after a confirmation
 // that names the path and every context that goes with it, and never edits or deletes the file. A

@@ -26,7 +26,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/testkit"
 )
 
-// The tests of the table's header and keyboard features (ui-parity › Tables).
+// The tests of the table's header and keyboard features.
 
 // TestNamespaceFilterHiddenOnClusterScopedViews: Lens shows no namespace filter on a
 // cluster-scoped view; a namespaced view shows it again.

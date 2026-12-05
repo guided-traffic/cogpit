@@ -6,7 +6,7 @@ import (
 	"github.com/guided-traffic/cogpit/internal/engine"
 )
 
-// metrics.get: the current CPU and memory of pods and nodes, for agents (G12, architecture §9).
+// metrics.get: the current CPU and memory of pods and nodes, for agents (architecture §9).
 // The drawer's Metrics section and the lists' CPU and Memory columns are not commands: they follow
 // the open view and drawer.
 
