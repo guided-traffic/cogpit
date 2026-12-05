@@ -42,6 +42,7 @@ func RegisterAll(r *engine.Registry) error {
 	registerSecrets(g)
 	registerSecretData(g) // a Secret's values edited in the drawer, the window's only (D-59)
 	registerHelm(g)
+	registerHelmUninstallMany(g) // Delete of a selection of releases
 	registerHelmUpgrade(g)
 	registerHelmRevisions(g) // a release's revisions, their values and manifests (D-131)
 	registerHelmRepos(g)

@@ -326,7 +326,8 @@ A command with a required `refs` array and an `Order` acts on a selection
 ([`selection.go`](../../internal/engine/selection.go), `Registry.SelectionActions`; the commands in
 [`commands/selection.go`](../../internal/engine/commands/selection.go) and
 [`restartmany.go`](../../internal/engine/commands/restartmany.go)): `object.deleteMany`,
-`workload.restartMany`, the five `flux.*Many`, `argocd.application.syncMany` and `refreshMany`, at
+`workload.restartMany`, the five `flux.*Many`, `argocd.application.syncMany` and `refreshMany`,
+`helm.release.uninstallMany` ([`helmuninstallmany.go`](../../internal/engine/commands/helmuninstallmany.go)), at
 most `MaxSelection` (500) objects each. One confirmation names every object and records each UID;
 `runMany` ([`manyjob.go`](../../internal/engine/commands/manyjob.go)) then acts on them one by one,
 up to `DirectSelection` (10) within the call, more as a background job

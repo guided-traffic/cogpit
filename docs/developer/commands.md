@@ -15,7 +15,7 @@ and the table, and that output replaces the block's content, from its `<summary>
 blank line before `</details>`. How to run Cogpit and its flags are in [`usage.md`](usage.md).
 
 <details>
-<summary>All 250 commands</summary>
+<summary>All 251 commands</summary>
 
 | Command | MCP tool | Danger | Parameters | What it does |
 |---|---|---|---|---|
@@ -124,6 +124,7 @@ blank line before `</details>`. How to run Cogpit and its flags are in [`usage.m
 | `helm.release.revision` | `helm_release_revision` | read | `all`?, `ref`, `revision`? | Returns one revision of a release from Cogpit's cache (as helm get values\|manifest --revision): its chart, status and description, its values (the user-supplied ones, or all of them with the chart's defaults), and its rendered manifest as Helm stored it and split into objects (kind, name, namespace, the template that rendered it, its YAML), in the order Helm installs them, at most 500 |
 | `helm.release.rollback` | `helm_release_rollback` | destructive | `ref`, `revision` | Rolls a Helm release back to an earlier revision of its history, as helm rollback does with its defaults (hooks waited for, ten revisions kept): a new revision with that revision's chart, values and manifest, and the release's objects changed to it |
 | `helm.release.uninstall` | `helm_release_uninstall` | destructive | `ref` | Uninstalls a Helm release as helm uninstall does with its defaults: runs its hooks, deletes every object of the release and its history |
+| `helm.release.uninstallMany` | `helm_release_uninstallMany` | destructive | `refs` | Uninstalls several Helm releases at once, as Delete on the Helm Releases view's selection does: one confirmation names every release, their namespaces and the context, for every origin; then each is uninstalled as helm_release_uninstall does (its hooks run, every object of the release and its history deleted), bound to the revision the user confirmed, one after the other |
 | `helm.release.upgrade` | `helm_release_upgrade` | mutating (agents always ask for some calls) | `ref`, `repository`?, `revision`?, `tab`?, `textRevision`?, `values`?, `version`? | Upgrades a Helm release as helm upgrade does with its defaults (hooks waited for, ten revisions kept), with new user-supplied values, which replace the old ones whole: the values of a Helm Upgrade tab (tab), or values given here with the revision they are based on |
 | `helm.release.upgradeTab` | `helm_release_upgradeTab` | ui | `ref`, `repository`?, `version`? | Opens a release's Helm Upgrade dock tab, or activates the one already open on it: the release's chart, the version the upgrade installs and the versions to choose from, and its user-supplied values in an editor, read from Cogpit's cache |
 | `helm.release.values` | `helm_release_values` | read | `all`?, `ref` | Returns a release's values from Cogpit's cache, the newest revision's: the user-supplied ones, or all of them with the chart's defaults (all), with the revision and chart they are of |

@@ -84,11 +84,12 @@ var wantCommands = map[string]engine.Danger{
 	// A Secret's values edited in the drawer (D-59): GUI only (TestSecretDrawerDataIsGUIOnly).
 	engine.SecretReviewDataCommand: engine.DangerRead, engine.SecretSaveDataCommand: engine.DangerMutating,
 
-	"helm.release.rollback":   engine.DangerDestructive,
-	"helm.release.uninstall":  engine.DangerDestructive,
-	"helm.pendingOperations":  engine.DangerRead,
-	"helm.dismissOperation":   engine.DangerUI,
-	"helm.release.upgradeTab": engine.DangerUI, "helm.release.upgrade": engine.DangerMutating,
+	"helm.release.rollback":      engine.DangerDestructive,
+	"helm.release.uninstall":     engine.DangerDestructive,
+	"helm.release.uninstallMany": engine.DangerDestructive,
+	"helm.pendingOperations":     engine.DangerRead,
+	"helm.dismissOperation":      engine.DangerUI,
+	"helm.release.upgradeTab":    engine.DangerUI, "helm.release.upgrade": engine.DangerMutating,
 	"helm.release.values": engine.DangerRead, "helm.release.history": engine.DangerRead,
 	"helm.release.revision": engine.DangerRead, "helm.release.diff": engine.DangerRead, "ui.helm.revisions": engine.DangerUI, "ui.helm.revisions.set": engine.DangerUI,
 	// Helm chart repositories (D-29): read from Helm's repositories.yaml, added and removed

@@ -399,9 +399,10 @@ const deleteManyID = "object.deleteMany"
 const deleteSelectedTip = "Delete the selected objects…"
 
 // selectionDelete is the command the bar's Delete runs on the selection: its kinds' own delete of
-// a selection (a port forward's, portforward.removeMany), else object.deleteMany for objects of the
-// cluster's API; "" for Cogpit's own or derived objects without one (the owner's QW12: the bar ran
-// the cluster's delete on port forwards, which refused them), and the bar then offers no Delete.
+// a selection (a port forward's, portforward.removeMany; a Helm release's,
+// helm.release.uninstallMany), else object.deleteMany for objects of the cluster's API; "" for
+// Cogpit's own or derived objects without one (the owner's QW12: the bar ran the cluster's delete
+// on port forwards, which refused them), and the bar then offers no Delete.
 func (tv *tableView) selectionDelete() string {
 	kinds := engine.SelectionKinds(tv.selected)
 	for _, c := range tv.sh.eng.Registry().SelectionActions(kinds) {

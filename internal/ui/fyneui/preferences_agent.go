@@ -82,10 +82,10 @@ const (
 	// keyKept says where the agent keeps an API key (agent.KeysFile, owner-only; no keychain).
 	keyKept = "Cogpit's settings folder, readable only by you"
 	// allToolsText and allToolsHelp are the setting to send every command as a tool (the owner's
-	// decision). The numbers are agent.TestToolsetSize's: 215 tools, about 77,000 tokens; the core
+	// decision). The numbers are agent.TestToolsetSize's: 221 tools, about 80,000 tokens; the core
 	// set 23 tools, about 9,700.
 	allToolsText = "Send all tools: every Cogpit command as a tool of its own"
-	allToolsHelp = "For large cloud models: each request then carries some 215 tools, about 77,000 tokens, more than " +
+	allToolsHelp = "For large cloud models: each request then carries some 220 tools, about 80,000 tokens, more than " +
 		"many local models' context holds. Off: 20 core tools and a search that finds the rest, about 9,700 tokens. " +
 		"The same rules either way: reads as the private mark says, writes ask."
 	// chooseText and chooseHelp are the setting to have the model choose from a large result

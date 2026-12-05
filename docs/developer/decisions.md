@@ -191,6 +191,7 @@ use or feedback changes them ([D-74](#d-74-how-the-leads-decisions-are-reviewed)
 | [D-180](#d-180-calm-colours-on-the-integrations-pages) | Calm colours on the integrations' pages | built: grey ground, red to act now, amber to check, good states without colour; Image Security and Velero |
 | [D-181](#d-181-the-search-fields-clear-button-and-no-scroll-bar) | The search field's clear button and no scroll bar | built: × before Aa and .* while the view's search holds text; no search field draws a scroll bar |
 | [D-182](#d-182-stable-at-100-without-a-parity-target) | Stable at 1.0.0, without a parity target | built: 1.x with semantic versioning; open items in ROADMAP.md |
+| [D-183](#d-183-delete-on-a-selection-of-helm-releases) | Delete on a selection of Helm releases | built: the selection bar's Delete uninstalls the checked releases (`helm.release.uninstallMany`), one confirmation, one release after the other |
 
 ## D-1: UI toolkit
 
@@ -471,7 +472,7 @@ MCP tool. A conversation keeps the context it began on.
   `net/http`; the kind (LM Studio, LiteLLM, Open WebUI, another compatible server) sets the paths.
   Several connections, one the default; no redirects are followed, so a key reaches only its host.
 - **Tools:** 20 core commands plus `search_commands`, `run_command` and `result_read` (23 tools,
-  under 40 KiB), or, set per connection, every command and `result_read` (about 215 tools, 77,000
+  under 40 KiB), or, set per connection, every command and `result_read` (about 220 tools, 80,000
   tokens); never
   GUI-only commands or `chat.toggle`. Each message starts with a compact `ui_state`; a tool result
   goes back framed as data; one above 32 KiB, a size set per connection, as its first elements
@@ -2309,7 +2310,8 @@ in the Events list only; none of this is compared with a running Lens.
 An action on a selection that sends one request per object runs as a background job when it acts on
 more than ten objects (`engine.DirectSelection`), within its call otherwise: `object.deleteMany`,
 `workload.restartMany`, `flux.reconcileMany`, `flux.suspendMany`, `flux.resumeMany`,
-`flux.resetMany`, `argocd.application.syncMany`, `argocd.application.refreshMany`. Reconcile with
+`flux.resetMany`, `argocd.application.syncMany`, `argocd.application.refreshMany`,
+`helm.release.uninstallMany` ([D-183](#d-183-delete-on-a-selection-of-helm-releases)). Reconcile with
 Source ([D-33](#d-33-the-flux-actions)) and `node.drain` always run as jobs. The confirmation is
 asked in `Dispatch` as for any command; the command then returns at once with the job's dock tab.
 The selection bound stays 500 (`MaxSelection`): the confirmation lists every object.
@@ -7927,3 +7929,33 @@ step; renaming the stages only — the readiness numbers would still contradict 
 
 **Code:** [`.releaserc.json`](../../.releaserc.json),
 [`ROADMAP.md`](../../ROADMAP.md)
+
+## D-183: Delete on a selection of Helm releases
+
+**Status:** built · **By:** lead, on the owner's report (open to revision)
+
+- **The bar's Delete:** on the Helm Releases view the selection bar's Delete, the selection menu's
+  Delete and the delete keys on checked rows run `helm.release.uninstallMany`, the releases' own
+  delete of a selection, as Port Forwarding's runs `portforward.removeMany`. `object.deleteMany`
+  does not apply to releases: they are no objects of the cluster's API.
+- **One confirmation, then one release after the other:** the confirmation names every release,
+  their namespaces and the context, and says what an uninstall deletes; then each release is
+  uninstalled as `helm.release.uninstall` does, bound to the revision the user confirmed and
+  journalled before the SDK runs ([D-11](#d-11-crash-stance)). A failure stays that release's;
+  nothing is retried; uninstalled releases leave the selection.
+- **Within the call or as a job:** as every action on a selection
+  ([D-63](#d-63-long-commands-as-background-jobs)): up to ten releases within the call, each with
+  its own "Uninstalling release …" toast; more as a background job with a step per release.
+
+**Why:** the bar offered no Delete on releases only because no delete of a selection existed for
+them; the owner read the missing button as a bug.
+
+**Rejected:** uninstalling the releases in parallel: the Helm SDK's hooks and deletes of several
+releases at once would compete for the connection's request budget, and a failure would be harder
+to read; always a job, even for one release: a single checked release would then behave unlike
+its own Delete.
+
+**Code:** [`commands/helmuninstallmany.go`](../../internal/engine/commands/helmuninstallmany.go),
+[`commands/helm.go`](../../internal/engine/commands/helm.go) `uninstallRelease`,
+[`fyneui/tablecheck.go`](../../internal/ui/fyneui/tablecheck.go) `selectionDelete` · **Tests:**
+`TestHelmUninstallMany`, `TestReleasesSelectionBarUninstalls`, `TestRenderReleasesSelectionDark`
