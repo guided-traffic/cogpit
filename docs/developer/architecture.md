@@ -714,8 +714,9 @@ exactly "About".
   [`preferences_power.go`](../../internal/ui/fyneui/preferences_power.go); Reduce motion through
   [`reducemotion_darwin.go`](../../internal/ui/fyneui/reducemotion_darwin.go)).
 - **Toasts** last 6, 9 or 14 s (info, warning, error), held while hovered or selected; their text is
-  a `selParagraph` ([`selparagraph.go`](../../internal/ui/fyneui/selparagraph.go)) and their copy
-  icon copies the whole message ([`toastcopy.go`](../../internal/ui/fyneui/toastcopy.go),
+  a `selParagraph` ([`selparagraph.go`](../../internal/ui/fyneui/selparagraph.go)) in a scroller
+  capped at two thirds of the window's height ([`toastscroll.go`](../../internal/ui/fyneui/toastscroll.go)),
+  and their copy icon copies the whole message ([`toastcopy.go`](../../internal/ui/fyneui/toastcopy.go),
   [D-99](decisions.md#d-99-selecting-and-copying-a-log-tabs-text-and-a-toasts)).
 
 #### Notifications and alerts

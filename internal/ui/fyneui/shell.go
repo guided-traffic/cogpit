@@ -1007,7 +1007,8 @@ func (sh *shell) showToast(level, msg string, id uint64) {
 	// toastcopy.go).
 	copyIcon := sh.newToastCopy(card, msg)
 	text := sh.newToastText(card, msg,
-		th.Size(sizeToastWidth)-2*th.Size(theme.SizeNameInlineIcon)-8*pad-toastBar-copyIcon.MinSize().Width-pad)
+		th.Size(sizeToastWidth)-2*th.Size(theme.SizeNameInlineIcon)-8*pad-toastBar-copyIcon.MinSize().Width-pad-
+			th.Size(theme.SizeNameScrollBar)) // a long text's scroll bar keeps off its lines (toastscroll.go)
 	head := newTextLine(title, colorToastText, theme.SizeNameText, fyne.TextStyle{Bold: true})
 	bg := newSurface(colorToast)
 	bg.stroke = c
@@ -1026,7 +1027,7 @@ func (sh *shell) showToast(level, msg string, id uint64) {
 				container.NewBorder(nil, nil,
 					container.NewVBox(container.NewPadded(widget.NewIcon(themedIcon(icon, c)))),
 					container.NewVBox(container.NewHBox(container.NewCenter(copyIcon), closeBtn)),
-					container.NewVBox(head, text)))),
+					container.NewBorder(head, nil, nil, nil, card.newToastScroll(text))))),
 	)
 	sh.toasts.Objects = append(sh.toasts.Objects, card)
 	sh.toasts.Refresh()
@@ -1056,6 +1057,10 @@ type toastCard struct {
 	hovered   bool
 	selecting bool
 	text      *selParagraph
+	// the text's scroller and the layout that caps its height (toastscroll.go)
+	scroll     *container.Scroll
+	textBox    *fyne.Container
+	textLayout *toastTextLayout
 }
 
 var _ desktop.Hoverable = (*toastCard)(nil)
@@ -1102,7 +1107,8 @@ func (c *toastCard) MouseOut() {
 // CreateRenderer implements fyne.Widget.
 func (c *toastCard) CreateRenderer() fyne.WidgetRenderer { return widget.NewSimpleRenderer(c.content) }
 
-// toastLayout stacks toasts upwards from the bottom-right corner, above the status bar.
+// toastLayout stacks toasts upwards from the bottom-right corner, above the status bar, each at
+// most toastShare of the window's height there (toastscroll.go).
 type toastLayout struct{}
 
 func (toastLayout) MinSize([]fyne.CanvasObject) fyne.Size { return fyne.Size{} }
@@ -1112,8 +1118,12 @@ func (toastLayout) Layout(objs []fyne.CanvasObject, size fyne.Size) {
 	pad := th.Size(theme.SizeNamePadding) * 3
 	w := th.Size(sizeToastWidth)
 	y := size.Height - th.Size(sizeStatusHeight) - pad
+	limit := (y - pad) * toastShare
 	for i := len(objs) - 1; i >= 0; i-- {
 		o := objs[i]
+		if c, ok := o.(*toastCard); ok && c.fit(limit) {
+			c.textBox.Refresh()
+		}
 		h := o.MinSize().Height
 		y -= h
 		o.Move(fyne.NewPos(size.Width-w-pad, y))
