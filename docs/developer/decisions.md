@@ -3814,7 +3814,9 @@ copies through `shell.copyText`, which cancel a pending clearing of a copied Sec
 - **Toasts and notifications:** the text is a `selParagraph`, selected toast text in its own token
   `cogpit.toastSelection`. A copy icon left of a toast's × (on a notification row while hovered)
   copies the message as it came and shows a checkmark for 1.5 s. A toast stays while the pointer
-  is on it or its icons, or while its text is selected.
+  is on it or its icons, or while its text is selected. A toast is at most two thirds of the
+  window's height above the status bar (at least three lines of text): a longer text scrolls with
+  the wheel inside it and selects there as a short one does.
 - **Agent's column:** block by block (a paragraph, heading, quote, list item, table cell, code
   block, note, a tool row's arguments, result or error); a click on a link opens it.
 - **Follow by scrolling:** a user's scroll up (wheel, trackpad, scroll bar; not the view's own,
@@ -3827,14 +3829,17 @@ it. Snapping back after a small scroll up would fight the user (a macOS wheel no
 row); Follow ticked always means a moving view.
 
 **Not covered:** ⌘A in a toast's or the drawer's text (Fyne's desktop driver hands a disabled
-selectable text only Copy); a selection ends when the tab's stream opens again.
+selectable text only Copy); a drag in a toast's text does not scroll it past what is in sight (the
+wheel does, the copy icon takes the whole message); a selection ends when the tab's stream opens
+again.
 
 **Code:** [`logselect.go`](../../internal/ui/fyneui/termview/logselect.go),
 [`logsfollow.go`](../../internal/ui/fyneui/termview/logsfollow.go),
 [`toastcopy.go`](../../internal/ui/fyneui/toastcopy.go),
+[`toastscroll.go`](../../internal/ui/fyneui/toastscroll.go),
 [`chat_select.go`](../../internal/ui/fyneui/chat_select.go) · 
 `TestLogSelectionKeepsItsLines`, `TestLogSelectionKeysGoOn`, `TestToastTextSelectable`,
-`TestNotificationRowCopy`, `TestChatTextSelectsBlockByBlock`, `TestLogsFollowOffByScrollingUp`
+`TestToastLongMessageScrolls`, `TestNotificationRowCopy`, `TestChatTextSelectsBlockByBlock`, `TestLogsFollowOffByScrollingUp`
 
 ## D-100: Objects and effects in one form, and a drawer's edited state beside Save
 
