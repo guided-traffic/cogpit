@@ -225,6 +225,11 @@ read as the repository's only; the workflow's environment holds the global setti
   is no dependency Renovate sees: `make sigstore-root` refreshes it through sigstore's TUF
   repository; run it before a release and commit a diff as `build(deps):`
   ([H-35](../security/trust-boundaries.md#h-35-kubectls-signature-check-rests-on-an-embedded-trusted-root-and-rekor-v1s-search)).
+- Renovate writes `package-lock.json` with npm 11 (`constraints.npm`), the major the Semantic
+  Release job's Node 26 bundles. npm 12 up to 12.2.3 refuses the registry tarball of a package with
+  `bundleDependencies` (npm itself, which semantic-release 26 pulls in) with `EALLOWREMOTE` while it
+  writes a lockfile ([npm/cli#9800](https://github.com/npm/cli/issues/9800)), and the pull request
+  then arrives with `package.json` alone. The constraint moves with the Node that bundles npm 12.
 
 ## Release flow
 
@@ -246,6 +251,12 @@ read as the repository's only; the workflow's environment holds the global setti
    the App's token made the release: one made with `GITHUB_TOKEN` starts no workflow.
 
 A release that commits the badge moves `main`: `git pull --rebase` before the next push.
+
+`package.json` pins no `@semantic-release/commit-analyzer` and no
+`@semantic-release/release-notes-generator`: semantic-release loads plugins from the project root,
+so a pin there would shadow the versions semantic-release ships, and an older notes generator brings
+a `conventional-changelog-writer` the `conventionalcommits` preset cannot render with ("Missing
+helper" in generateNotes). `npm ls conventional-changelog-writer --all` shows one version.
 
 **A major release is the owner's call.** Cogpit follows semantic versioning from 1.0.0;
 `.releaserc.json` keeps the preset's rules, so a breaking change makes a major release, and commits
