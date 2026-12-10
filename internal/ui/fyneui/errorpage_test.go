@@ -277,3 +277,22 @@ func TestRenderConnectionUpdatesStagesDark(t *testing.T) {
 	q.until(t, "the dialog", func() bool { return sh.kc.connectLog != nil })
 	savePNG(t, w, "connection_updates_stages_dark.png")
 }
+
+// The error page and the welcome page take every click and hover on their empty stage: the view's
+// header under them (its namespace filter above the logo) stays out of reach.
+func TestTheErrorPageKeepsClicksFromTheViewUnderIt(t *testing.T) {
+	sh, w, q, f, _ := marksScene(t, ThemeDark, false)
+	failRestored(f, cFailed)
+	p := sh.tabs.errPage
+	q.until(t, "the error page", func() bool { return p.shown && len(p.rows) == 5 })
+	at := middleOf(sh.view.nsButton)
+	if _, end := absRect(p.root); at.X >= end.X || at.Y >= end.Y || sh.view.nsButton.Size().IsZero() {
+		t.Fatalf("the namespace button at %v is not under the page (%v, size %v)", at, end, sh.view.nsButton.Size())
+	}
+	test.MoveMouse(w.Canvas(), at)
+	test.TapCanvas(w.Canvas(), at)
+	q.drain()
+	if sh.view.ns.visible() {
+		t.Fatal("a click on the error page's stage opened the namespace filter under it")
+	}
+}

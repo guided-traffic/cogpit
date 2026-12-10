@@ -7,6 +7,7 @@ import (
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/driver/desktop"
 	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
 )
@@ -112,10 +113,14 @@ func clippedHorizon(floor float32) fyne.CanvasObject {
 // time, and under it in the free band below the content. The scrim follows the scroll offset and
 // the page's height (relayout, which the page calls after it renders).
 //
+// The stage lies over the workspace (tabBar.workspace): a stop under the page takes every click and
+// hover the page itself does not, so that none reaches the view behind it.
+//
 // The owner, on the first build (a scrim the window's width, worked out from a stale height until
 // the first scroll): the grid seen at a fresh start "sehr gut gemacht", but gone after the
 // slightest scroll until a restart. The column's scrim keeps that look and the rule.
 type welcomeStage struct {
+	stop    *eventStop
 	horizon fyne.CanvasObject
 	scrim   *canvas.Raster
 	scroll  *container.Scroll
@@ -134,13 +139,33 @@ const (
 )
 
 func newWelcomeStage(page fyne.CanvasObject) *fyne.Container {
-	s := &welcomeStage{horizon: clippedHorizon(0), page: page, scroll: newVScroll(page)}
+	s := &welcomeStage{stop: newEventStop(), horizon: clippedHorizon(0), page: page, scroll: newVScroll(page)}
 	s.scrim = canvas.NewRaster(s.drawScrim)
 	s.scrim.ScaleMode = canvas.ImageScaleSmooth
-	s.box = container.New(s, s.horizon, s.scrim, s.scroll)
+	s.box = container.New(s, s.stop, s.horizon, s.scrim, s.scroll)
 	s.scroll.OnScrolled = func(fyne.Position) { s.relayout() }
 	return s.box
 }
+
+// eventStop is an invisible widget that takes clicks and hovers and does nothing with them: Fyne
+// gives an event to the topmost object at the point that takes it, through whatever lies above.
+type eventStop struct{ widget.BaseWidget }
+
+func newEventStop() *eventStop {
+	e := &eventStop{}
+	e.ExtendBaseWidget(e)
+	return e
+}
+
+func (e *eventStop) CreateRenderer() fyne.WidgetRenderer {
+	return widget.NewSimpleRenderer(canvas.NewRectangle(color.Transparent))
+}
+
+func (e *eventStop) Tapped(*fyne.PointEvent)        {}
+func (e *eventStop) MouseIn(*desktop.MouseEvent)    {}
+func (e *eventStop) MouseMoved(*desktop.MouseEvent) {}
+func (e *eventStop) MouseOut()                      {}
+func (e *eventStop) Cursor() desktop.Cursor         { return desktop.DefaultCursor }
 
 // relayout places the scrim again: after a scroll, and after the page changed its height.
 func (s *welcomeStage) relayout() {
@@ -158,6 +183,8 @@ func welcomeStageOf(root *fyne.Container) *welcomeStage {
 func (s *welcomeStage) MinSize(objs []fyne.CanvasObject) fyne.Size { return s.scroll.MinSize() }
 
 func (s *welcomeStage) Layout(objs []fyne.CanvasObject, size fyne.Size) {
+	s.stop.Move(fyne.Position{})
+	s.stop.Resize(size)
 	s.horizon.Move(fyne.Position{})
 	s.horizon.Resize(size)
 	s.scroll.Move(fyne.Position{})

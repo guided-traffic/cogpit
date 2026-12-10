@@ -513,7 +513,6 @@ func TestSelectionBarDeleteNamesTheReason(t *testing.T) {
 		reason string
 	}{
 		{engine.LoginExpired, false, "login expired: log in again first"},
-		{engine.Disconnected, false, "no cluster connected"},
 		{engine.Connected, true, "login lapsed: show the cluster to renew it"},
 	} {
 		setDeleteReason(f, c.reason)

@@ -313,7 +313,11 @@ func (f *fakeEngine) update(fn func(*engine.UIState)) {
 	// The welcome page or a failed connect's page, as the engine's UpdateUI derives them, where the
 	// connection changed: the fake keeps no tabs as the engine does (a connected fake shows a view
 	// without one), so that elsewhere a test's own Welcome stands.
-	if f.ui.Connection != old.Connection || f.ui.Context != old.Context {
+	// Between the live states of one cluster the engine's Welcome follows only the active tab, which
+	// such a change leaves alone: a view the fake shows without a tab stays.
+	if f.ui.Context == old.Context && f.ui.ActiveTab == old.ActiveTab && liveState(old.Connection.State) && liveState(f.ui.Connection.State) {
+		f.ui.Welcome = old.Welcome
+	} else if f.ui.Connection != old.Connection || f.ui.Context != old.Context {
 		f.ui.SyncWelcome()
 	}
 	f.ui.SyncDock(old) // a new or activated tab opens the dock, as the engine's UpdateUI does
@@ -1075,4 +1079,9 @@ func skipTerminalUnderRace(t *testing.T) {
 	if raceEnabled {
 		t.Skip("terminal rendering races Fyne's test driver under -race (fake_test.go skipTerminalUnderRace)")
 	}
+}
+
+// liveState reports whether a connection state is one of a connected cluster's.
+func liveState(s engine.ConnectionState) bool {
+	return s == engine.Connected || s == engine.Interrupted || s == engine.LoginExpired
 }
