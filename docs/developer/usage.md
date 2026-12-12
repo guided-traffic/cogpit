@@ -1241,7 +1241,7 @@ is selectable (drag, double click, ⌘C). Agents read `ui_state`'s `connection.e
 | Kubeconfig valid and complete | context, file, server and login method; or what is missing or wrong |
 | Login by the credential plugin | for a context with a login program: how long it took, or why it failed |
 | DNS: the API server's name resolved | the name and its addresses; skipped for an address; behind a proxy the proxy's |
-| TCP: the address and port reached | the address and port dialled, or refused or unanswered |
+| TCP: the address and port reached | the address and port reached and the other addresses that did not answer; or refused or unanswered |
 | TLS handshake | the TLS version and what the certificate is checked against; or why it failed |
 | API server: the login and the first request | `GET /version`'s answer and version; or the 401, 403 or timeout |
 

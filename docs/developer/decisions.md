@@ -192,6 +192,7 @@ use or feedback changes them ([D-74](#d-74-how-the-leads-decisions-are-reviewed)
 | [D-181](#d-181-the-search-fields-clear-button-and-no-scroll-bar) | The search field's clear button and no scroll bar | built: × before Aa and .* while the view's search holds text; no search field draws a scroll bar |
 | [D-182](#d-182-stable-at-100-without-a-parity-target) | Stable at 1.0.0, without a parity target | built: 1.x with semantic versioning; open items in ROADMAP.md |
 | [D-183](#d-183-delete-on-a-selection-of-helm-releases) | Delete on a selection of Helm releases | built: the selection bar's Delete uninstalls the checked releases (`helm.release.uninstallMany`), one confirmation, one release after the other |
+| [D-184](#d-184-an-api-servers-addresses-dialled-in-a-race) | An API server's addresses dialled in a race | built: next address after 250 ms or at once after a failure; the tcp stage names the addresses that did not answer |
 
 ## D-1: UI toolkit
 
@@ -4576,8 +4577,9 @@ a 2× screen.
   is not reached. The connection log keeps them per attempt, and Connection Updates shows them under
   each connect's header ([architecture](architecture.md)).
 - **Measured on client-go's own first request** (`checkReachable` gives `GET /version` an
-  `httptrace.ClientTrace`): the stages are what client-go did (its resolver, the address it chose,
-  its timeouts), and behind a proxy they name the proxy.
+  `httptrace.ClientTrace`): the stages are what that request did (the lookup and every address
+  [D-184](#d-184-an-api-servers-addresses-dialled-in-a-race)'s race dialled), and behind a proxy they
+  name the proxy.
 - **The login stage is second:** client-go runs the plugin before it dials, so a failed plugin leaves
   DNS and TCP not reached. After the first answer the connect waits up to 1 s (`runEndSettle`) for
   the plugin run's end to be noted, so a login that answered never reads as still running.
@@ -7964,3 +7966,37 @@ its own Delete.
 [`commands/helm.go`](../../internal/engine/commands/helm.go) `uninstallRelease`,
 [`fyneui/tablecheck.go`](../../internal/ui/fyneui/tablecheck.go) `selectionDelete` · **Tests:**
 `TestHelmUninstallMany`, `TestReleasesSelectionBarUninstalls`, `TestRenderReleasesSelectionDark`
+
+## D-184: An API server's addresses dialled in a race
+
+**Status:** built · **By:** lead, on the owner's report (open to revision)
+
+- **The race:** the connection's HTTP client (lists, watches, requests, logs, Helm) and both probes
+  dial through Cogpit's `raceDialer`, behind a proxy to the proxy: it looks the name up, dials the
+  first address, the next one 250 ms later or at once when one failed, and keeps the first
+  connection made; the others are cancelled, one that connected late is closed. 30 s bound the
+  whole race, as client-go's own dialer did. An address needs no lookup; a single address is dialled
+  as before.
+- **Not raced:** exec, attach and port forwards upgrade through client-go's WebSocket and SPDY
+  dialers, which dial with Go's own dialer and take none from the configuration; their dial can
+  still wait on a dead address.
+- **The tcp stage names what did not answer** ([D-114](#d-114-a-failed-connects-error-page-and-its-stages)):
+  "10.18.15.12:6443 reached; 10.18.15.11:6443 had not answered", a refusal with its cause; its
+  time runs from the first dial, so it holds the wait.
+
+**Why:** an API server behind DNS round robin over its control plane nodes kept a node's address
+after the node was gone. Go's dialer tries the addresses one after the other and gives each a share
+of 30 s, so every new connection, a reconnect included, waited about 10 s on the dead address, and
+the tcp stage named only the address reached, which hid the wait.
+
+**Rejected:** remembering an address that failed and dialling it last — a second state per
+connection to keep and expire, and the first dial still waits; shorter dial timeouts — a slow link
+(a VPN, a proxy) would fail where it works now; dialling every address at once — a connection to
+each control plane node on every dial.
+
+**Code:** [`dialrace.go`](../../internal/cluster/dialrace.go),
+[`health.go`](../../internal/cluster/health.go) `installHealth`, `anonymousProbe`,
+[`connectstages.go`](../../internal/cluster/connectstages.go) `unanswered` · **Tests:**
+`TestRaceDialerPassesAnAddressThatDropsTheDial`, `TestRaceDialerMovesOnAtOnceAfterARefusal`,
+`TestRaceDialerKeepsALookupsError`, `TestTCPStageNamesTheAddressesThatDidNotAnswer`,
+`TestConnectStagesThroughTheRaceDialer`

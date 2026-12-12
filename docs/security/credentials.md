@@ -313,8 +313,10 @@ information, query and fragment; proxy passwords are `•••`; errors pass `k
 resolved addresses, the address and port dialled, the TLS version and certificate check, a plugin's
 program; never a token, key, password or plugin output (`TestConnectStagesOfAFailure`,
 `TestConnectStagesBehindAProxy`). They are measured on client-go's own first request
-(`net/http/httptrace`), with no lookup or connection of Cogpit's own, and behind a proxy none past
-it. A plugin's standard error (its newest 64 KiB, held in memory until the request ends) appears
+(`net/http/httptrace`), with no lookup or connection beside that request's (its dialer races the
+name's addresses,
+[D-184](../developer/decisions.md#d-184-an-api-servers-addresses-dialled-in-a-race)), and behind a
+proxy none past it. A plugin's standard error (its newest 64 KiB, held in memory until the request ends) appears
 only after a failed login, scrubbed (the user entry's token and password, the plugin's environment
 values and `=` argument values, the proxy password; JWTs, PEM blocks, `Bearer` and `Basic` values,
 values after a key naming a secret, runs of 32 or more token characters mixing letters and digits;

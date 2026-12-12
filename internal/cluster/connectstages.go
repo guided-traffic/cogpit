@@ -551,9 +551,9 @@ func (s *connectStages) tcpStage(err error) Stage {
 		target = "the proxy " + s.proxy + " at "
 	}
 	var last stageDial
-	for _, d := range s.dials {
+	for i, d := range s.dials {
 		if !d.end.IsZero() && d.err == nil {
-			st.Result, st.Text, st.Took = StageOK, target+d.addr+" reached", d.end.Sub(d.start)
+			st.Result, st.Text, st.Took = StageOK, target+d.addr+" reached"+s.unanswered(i), d.end.Sub(s.dials[0].start)
 			if s.proxy != "" && err != nil && !s.plain && s.tlsStart.IsZero() && s.wrote.IsZero() {
 				st.Result = StageFailed // reached, and it did not open the tunnel (a 407, a 403)
 				st.Text = target + d.addr + " reached; it did not open the tunnel to " + net.JoinHostPort(s.host, s.port) + ": " + innermost(err)
@@ -573,6 +573,22 @@ func (s *connectStages) tcpStage(err error) Stage {
 		st.Text += fmt.Sprintf(" (%d addresses tried)", n)
 	}
 	return st
+}
+
+// unanswered names the other addresses dialled beside dials[won]: a dial the race ended (D-184) as
+// not answered by then, the stage's time saying how long; a failed one with its cause; "" for none.
+func (s *connectStages) unanswered(won int) string {
+	var b strings.Builder
+	for i, d := range s.dials {
+		switch {
+		case i == won || (!d.end.IsZero() && d.err == nil):
+		case d.end.IsZero() || errors.Is(d.err, context.Canceled):
+			b.WriteString("; " + d.addr + " had not answered")
+		default:
+			b.WriteString("; " + d.addr + " " + dialFailure(d.err, s.limit))
+		}
+	}
+	return b.String()
 }
 
 // dialFailure says why a dial failed: "refused the connection: …", "did not answer within 15s".

@@ -1376,6 +1376,10 @@ editor and agents never see a trimmed object; a trim never touches metadata (`Te
   ([D-69](decisions.md#d-69-several-clusters-connected-at-once)); `ResetConnections`, which closes
   in-use connections too. Probes: `Heartbeat` with credentials, `Reachable` without (never runs a
   plugin). Tests freeze the fake API server with `testkit.FreezableProxy`.
+- **Dialer** ([`dialrace.go`](../../internal/cluster/dialrace.go),
+  [D-184](decisions.md#d-184-an-api-servers-addresses-dialled-in-a-race)): the HTTP client's and the
+  probes' dials race the name's addresses, 250 ms apart; client-go's WebSocket and SPDY dialers
+  (exec, attach, port forwards) use Go's own.
 - **A login that waits** ([`loginrun.go`](../../internal/cluster/loginrun.go),
   [D-73](decisions.md#d-73-a-login-that-waits-cancel-connecting-and-a-bound)): client-go runs a
   plugin without a context, under a lock every request of that plugin waits for. Cogpit notes each

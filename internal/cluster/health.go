@@ -353,7 +353,7 @@ func mayHaveBeenSent(err error, timedOut bool) bool {
 		return false
 	}
 	var op *net.OpError
-	if errors.As(err, &op) && op.Op == "dial" {
+	if errors.As(err, &op) && op.Op == opDial {
 		return false
 	}
 	if strings.Contains(err.Error(), "TLS handshake") { // net/http's handshake timeout has no type of its own
@@ -416,7 +416,7 @@ func installHealth(cfg *rest.Config, prefix string, timeout time.Duration) *heal
 	h := &health{gate: newGate(prefix), guard: newLoginGuard()}
 	base := cfg.Dial
 	if base == nil {
-		base = (&net.Dialer{Timeout: 30 * time.Second, KeepAlive: 30 * time.Second}).DialContext
+		base = newRaceDialer().DialContext // the addresses raced (dialrace.go, D-184)
 	}
 	h.dialer = connrotation.NewDialer(base)
 	cfg.Dial = h.dialer.DialContext
@@ -432,7 +432,7 @@ func installHealth(cfg *rest.Config, prefix string, timeout time.Duration) *heal
 // no credentials, connections of its own.
 func (h *health) anonymousProbe(cfg *rest.Config, counter *RequestCounter) error {
 	anon := rest.AnonymousClientConfig(cfg)
-	anon.Dial = nil
+	anon.Dial = newRaceDialer().DialContext // its own connections, not the dialer ResetConnections closes
 	anon.Wrap(counter.Wrap)
 	hc, err := rest.HTTPClientFor(anon)
 	if err != nil {
