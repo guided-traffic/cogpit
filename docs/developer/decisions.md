@@ -2106,9 +2106,10 @@ bounded at 256 MiB; past that the oldest lines go, and a row above the scrollbac
 Upstream: the fixes for draft #147 are offered as andydotxyz/terminal#2 (open). Cogpit keeps its
 own copy of the widget meanwhile ([D-14](#d-14-terminal-widget)).
 
-**Why:** upstream keeps no scrollback. Draft #147 keeps every row in Fyne's TextGrid with
-scrolling off, so each refresh redoes a row object per row held (56 times the cost at 1,000 rows,
-measured). A scrollback line takes under 400 bytes per 80 cells (`TestScrollback_Size`).
+**Why:** upstream's scroll support
+([fyne-io/terminal#147](https://github.com/fyne-io/terminal/pull/147)) keeps every row in Fyne's
+TextGrid, about 9 KB per row of 80 cells, measured; a scrollback line here takes under 400 bytes
+(`TestScrollback_Size`).
 Terminal.app has no line limit by default; the bound stops container output that never ends.
 
 **Limits:** no search in the scrollback; wide characters take one cell; on macOS, output pauses
