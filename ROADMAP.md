@@ -45,16 +45,17 @@ change that closes it.
   key as a GitHub secret, with the owner's OK); a real Open WebUI to test against.
 - **Several windows** ([D-52](docs/developer/decisions.md#d-52-several-windows)): postponed, the
   design questions open.
-- **Upstream** ([D-14](docs/developer/decisions.md#d-14-terminal-widget)): the terminal's
-  scrollback offered to upstream's scroll support
-  ([fyne-io/terminal#147](https://github.com/fyne-io/terminal/pull/147), through
-  [andydotxyz/terminal#2](https://github.com/andydotxyz/terminal/pull/2)); then Cogpit's copy moves
-  to upstream's master, and the patches not offered yet follow
-  ([PATCHES.md](third_party/fyne-terminal/PATCHES.md)). Fyne's font cache fix
-  ([fyne#6620](https://github.com/fyne-io/fyne/pull/6620)) and stop hook fix
-  ([fyne#6635](https://github.com/fyne-io/fyne/pull/6635)) wait for review; the drag fix
-  ([fyne#6629](https://github.com/fyne-io/fyne/pull/6629)) and the preferences' save at quit
-  ([fyne#6633](https://github.com/fyne-io/fyne/pull/6633)) are in Fyne's `develop`, in no release.
+- **Upstream** ([D-14](docs/developer/decisions.md#d-14-terminal-widget)): the terminal's scroll
+  support ([fyne-io/terminal#147](https://github.com/fyne-io/terminal/pull/147)) is merged without
+  the fixes offered in [andydotxyz/terminal#2](https://github.com/andydotxyz/terminal/pull/2), which
+  need a pull request against upstream's master; then Cogpit's copy moves to that master, and the
+  patches not offered yet follow ([PATCHES.md](third_party/fyne-terminal/PATCHES.md)).
+- **Fyne 2.8.5:** Cogpit builds with 2.8.2. 2.8.5 has the fixes for the drag
+  ([fyne#6629](https://github.com/fyne-io/fyne/pull/6629)), the preferences' save at quit
+  ([fyne#6633](https://github.com/fyne-io/fyne/pull/6633)) and the font cache
+  ([fyne#6620](https://github.com/fyne-io/fyne/pull/6620)); the stop hook's
+  ([fyne#6635](https://github.com/fyne-io/fyne/pull/6635)) is in Fyne's `develop`, in no release, so
+  the quit bound stays ([D-136](docs/developer/decisions.md#d-136-the-quit-bound)).
 
 ## Not planned
 

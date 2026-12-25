@@ -4390,8 +4390,8 @@ CI and local test runs are kept short at the same coverage.
 - **`GOGC`** stays at Go's default.
 - **Fyne as released**, no `replace`: since Fyne 2.8.0 each `ClearFontCache` (every test app, every
   `SetTheme`) leaves the fonts parsed before it alive, so a process's heap grows with every test;
-  reported as [fyne#6619](https://github.com/fyne-io/fyne/issues/6619), with the fix in
-  [fyne#6620](https://github.com/fyne-io/fyne/pull/6620) (both open).
+  reported as [fyne#6619](https://github.com/fyne-io/fyne/issues/6619), fixed in Fyne 2.8.5
+  ([fyne#6620](https://github.com/fyne-io/fyne/pull/6620)); Cogpit builds with 2.8.2.
 - **Linux runners:** the organisation's self-hosted ones, `large` for the two kind jobs (their
   clusters run in the pod's Docker, within the pod's memory); the repository variable `LINUX_RUNNER`
   names others (GitHub's hosted runners take load off the shared machines but do not shorten a run).
@@ -5063,8 +5063,8 @@ The first event decides because a tile, a tab or an edge moves under its own dra
 
 **Not covered:** Fyne's own draggables (a list's scroll bar, an Entry's text selection, a slider);
 the fix for them is Fyne's driver looking up the draggable at the press point
-([fyne#6629](https://github.com/fyne-io/fyne/pull/6629), merged into Fyne's `develop`, in no
-release yet).
+([fyne#6629](https://github.com/fyne-io/fyne/pull/6629), in Fyne 2.8.3 and later; Cogpit builds
+with 2.8.2).
 
 **Code:** [`dragguard.go`](../../internal/ui/fyneui/dragguard.go),
 [`panelwidths.go`](../../internal/ui/fyneui/panelwidths.go) `dockLayout` · 

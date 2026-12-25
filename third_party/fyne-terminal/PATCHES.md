@@ -101,9 +101,9 @@ into a compact store; a second grid, the view, draws copies of the rows in view.
 from the first the scrollback held, the scrollback's then the screen's; a row keeps its number when
 it scrolls into the scrollback, so a selection by row numbers stays on its text. Main goroutine
 only, like the rest of the widget's state. Not offered as a pull request: the model is described in
-a comment on upstream's open [#147](https://github.com/fyne-io/terminal/pull/147), which keeps every
-row in the grid, and fixes to #147's own scrolling are open as
-[andydotxyz/terminal#2](https://github.com/andydotxyz/terminal/pull/2).
+a comment on [#147](https://github.com/fyne-io/terminal/pull/147), upstream's own scroll support,
+which keeps every row in the grid; fixes to it are open as
+[andydotxyz/terminal#2](https://github.com/andydotxyz/terminal/pull/2), not in upstream's master.
 
 | File | Patch |
 |---|---|
