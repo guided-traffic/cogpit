@@ -84,6 +84,10 @@ Ctrl on Windows and Linux.
   field shows a scroll bar, a long text scrolls with the cursor; a filtered namespace being deleted
   shows red.
   A click below the rows closes the drawer.
+- An object deleted while its drawer is open keeps its last details, events and YAML there, under
+  "Deleted from the cluster · last seen" and the time; its actions are greyed and a Secret's shown
+  values masked. An object of the same name that comes back takes the drawer over
+  ([D-185](decisions.md#d-185-the-drawer-of-a-deleted-object)).
 - The navigator lists the Kubernetes kinds the cluster serves, then, under the heading
   Integrations, Flux CD, Argo CD and the [Velero page](#the-velero-page) while the cluster runs them
   and Image Security while the Trivy integration is on

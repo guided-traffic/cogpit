@@ -865,6 +865,10 @@ drawer is its profile's sections alone.
   its value and its actions (a forwarded port's local address,
   [D-140](decisions.md#d-140-a-forwarded-port-in-the-drawer)). The GUI may
   also draw a whole section itself (`drawerSections`, by kind and section title).
+- `Missing` says the cache no longer holds the object. The window then keeps the last model it had
+  ([`drawergone.go`](../../internal/ui/fyneui/drawergone.go),
+  [D-185](decisions.md#d-185-the-drawer-of-a-deleted-object)): `drawer.gone` greys the actions, makes the values
+  read-only and stops the metrics' updates; a section renderer that loads or saves asks it first.
 - Config Map values ([D-55](decisions.md#d-55-a-config-maps-values-edited-in-the-drawer),
   [`configmapdata.go`](../../internal/engine/configmapdata.go); the editors in
   [`fyneui/configmapdata.go`](../../internal/ui/fyneui/configmapdata.go), each key on a line of its

@@ -763,7 +763,7 @@ func (d *drawer) metricsPanel(m *engine.DetailModel) *metricsPanel {
 		p = newMetricsPanel(d, m.Ref, m.VolumeMetrics)
 		d.kept[metricsKey] = p
 		p.refresh()
-	} else if p.volume {
+	} else if p.volume && !d.gone() {
 		p.showSizeNote(p.sizeNote.text) // wrapped to the drawer's width, which may have changed
 		p.refresh()                     // the pods that mount the claim changed, or its binding: the engine says which
 	}
@@ -773,7 +773,7 @@ func (d *drawer) metricsPanel(m *engine.DetailModel) *metricsPanel {
 
 // metricsChanged runs when the engine reports new metrics for the open drawer.
 func (d *drawer) metricsChanged() {
-	if p, ok := d.kept[metricsKey].(*metricsPanel); ok {
+	if p, ok := d.kept[metricsKey].(*metricsPanel); ok && !d.gone() { // a deleted object keeps its last charts
 		p.refresh()
 	}
 }

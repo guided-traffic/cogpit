@@ -147,6 +147,13 @@ func configMapDataSection(d *drawer, ref model.ObjectRef, sec model.DetailSectio
 		cd = newCMData(d, ref)
 		d.kept[cmDataKept] = cd
 	}
+	if d.gone() { // the values as last read, read-only; the typed text stays to be copied
+		cd.loads++ // a read under way answers for an object that is gone
+		cd.reason = cd.saveReason()
+		cd.fromModel(sec)
+		cd.refreshFooter()
+		return cd.root
+	}
 	cd.fromModel(sec)
 	cd.load()
 	return cd.root
@@ -535,6 +542,9 @@ func (cd *cmData) edited(r *cmRow) {
 // saveReason says why no value can be saved: the Config Map's own reason, else the command's
 // (the demo cluster, no update permission, the Config Map gone); "" when Save is possible.
 func (cd *cmData) saveReason() string {
+	if cd.d.gone() {
+		return goneReason
+	}
 	if cd.readOnly != "" {
 		return cd.readOnly
 	}

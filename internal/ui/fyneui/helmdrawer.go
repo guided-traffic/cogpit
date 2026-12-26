@@ -91,6 +91,7 @@ type releaseValues struct {
 	busy     bool
 	loads    int // the current read; an older one's answer is dropped
 	closed   bool
+	gone     bool // the release no longer exists: the values as last read, read-only
 }
 
 // releaseValuesSection renders the Values section of a release's drawer: the editor kept for the
@@ -101,7 +102,8 @@ func releaseValuesSection(d *drawer, ref model.ObjectRef, _ model.DetailSection)
 		rv = newReleaseValues(d.sh, ref)
 		d.kept[releaseValuesKey] = rv
 	}
-	if !rv.dirty() && !rv.busy {
+	rv.setGone(d.gone())
+	if !rv.gone && !rv.dirty() && !rv.busy {
 		rv.load()
 	}
 	return rv.root
@@ -127,6 +129,33 @@ func newReleaseValues(sh *shell, ref model.ObjectRef) *releaseValues {
 	editor := box(linesHeight{lines: valuesEditorLines}, container.NewStack(newSurface(theme.ColorNameInputBackground), rv.view))
 	rv.root = container.NewVBox(rv.userOnly, rv.find.root, editor, rv.save, rv.status)
 	return rv
+}
+
+// setGone makes the editor read-only once the release no longer exists, and editable again when a
+// release of its name is there.
+func (rv *releaseValues) setGone(gone bool) {
+	if gone == rv.gone {
+		return
+	}
+	rv.gone = gone
+	rv.loads++ // a read under way answers for the other state
+	rv.view.SetReadOnly(gone)
+	if gone {
+		rv.save.Disable()
+		rv.userOnly.Disable()
+		rv.setStatus(fmt.Sprintf("Read-only: %s. Revision %d as last read.", goneReason, rv.revision), colorMuted)
+		return
+	}
+	rv.userOnly.Enable()
+	rv.enableSave()
+	rv.changed()
+}
+
+// enableSave lets the user save, unless the release no longer exists.
+func (rv *releaseValues) enableSave() {
+	if !rv.gone {
+		rv.save.Enable()
+	}
 }
 
 // dirty reports whether the user changed the text since it was read.
@@ -164,7 +193,7 @@ func (rv *releaseValues) load() {
 		rv.loaded, rv.revision = v.YAML, v.Revision
 		rv.view.SetText(v.YAML)
 		rv.find.textChanged()
-		rv.save.Enable()
+		rv.enableSave()
 		rv.showLoaded()
 	})
 }
@@ -196,7 +225,7 @@ func (rv *releaseValues) upgrade() {
 			return
 		}
 		rv.busy = false
-		rv.save.Enable()
+		rv.enableSave()
 		if errors.Is(err, engine.ErrTargetsChanged) {
 			rv.rebase()
 			return

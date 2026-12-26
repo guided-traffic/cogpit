@@ -193,6 +193,7 @@ use or feedback changes them ([D-74](#d-74-how-the-leads-decisions-are-reviewed)
 | [D-182](#d-182-stable-at-100-without-a-parity-target) | Stable at 1.0.0, without a parity target | built: 1.x with semantic versioning; open items in ROADMAP.md |
 | [D-183](#d-183-delete-on-a-selection-of-helm-releases) | Delete on a selection of Helm releases | built: the selection bar's Delete uninstalls the checked releases (`helm.release.uninstallMany`), one confirmation, one release after the other |
 | [D-184](#d-184-an-api-servers-addresses-dialled-in-a-race) | An API server's addresses dialled in a race | built: next address after 250 ms or at once after a failure; the tcp stage names the addresses that did not answer |
+| [D-185](#d-185-the-drawer-of-a-deleted-object) | The drawer of a deleted object | built: the last details stay under "Deleted from the cluster · last seen …", what needs the object greyed, Secret values masked again; an object of the same name takes the drawer over |
 
 ## D-1: UI toolkit
 
@@ -7995,3 +7996,38 @@ each control plane node on every dial.
 `TestRaceDialerPassesAnAddressThatDropsTheDial`, `TestRaceDialerMovesOnAtOnceAfterARefusal`,
 `TestRaceDialerKeepsALookupsError`, `TestTCPStageNamesTheAddressesThatDidNotAnswer`,
 `TestConnectStagesThroughTheRaceDialer`
+
+## D-185: The drawer of a deleted object
+
+**Status:** built · **By:** owner
+
+- **The last details stay:** an object deleted while its drawer is open keeps its details, events and
+  YAML, the tab and the scroll position; its texts select and copy. A line under the title says
+  "Deleted from the cluster · last seen <time>" in the warning colour ("No longer there" for what
+  only Cogpit lists, a port forward or a chart). The time is when the drawer found the object gone.
+- **Actions are greyed**, not removed: the title bar's, a port's Forward…, a Secret key's Show and
+  copies, with "the object no longer exists" in the tooltip. A link that runs an action is plain text;
+  Copy after the name stays.
+- **Values:** a Secret's shown values are masked again and leave the window's memory; a value the
+  user typed stays, masked, and can be shown and copied. A Config Map's and a release's values stay,
+  read-only.
+- **The same name comes back** (a Stateful Set's pod): the drawer shows the new object and the line
+  goes.
+- **It closes** only by the user or when another object opens. An object the drawer never had details
+  of (a link to one long gone) shows "This object is no longer in the cluster." alone.
+- **Window only:** the engine answers `missing`; agents never read the last details as the object's
+  state.
+
+**Why:** the moment a pod goes is when its last status, exit code and events are wanted, and an empty
+drawer with actions that look usable tells nothing.
+
+**Rejected:** closing the drawer — it takes away what the user is reading, and a pod replaced under
+its name would close it at every restart; keeping the last details in the engine — an agent could
+take them for the present state.
+
+**Code:** [`drawergone.go`](../../internal/ui/fyneui/drawergone.go),
+[`drawer.go`](../../internal/ui/fyneui/drawer.go) `show`,
+[`secretdata.go`](../../internal/ui/fyneui/secretdata.go) `maskAll` · **Tests:**
+`TestDrawerKeepsADeletedObject`, `TestDrawerOfAnObjectNeverSeen`,
+`TestDeletedConfigMapKeepsTheTypedText`, `TestDeletedSecretMasksItsValues`,
+`TestUninstalledReleaseKeepsItsValues`, `TestRenderDrawerDeletedDark`, `TestRenderSecretDeletedDark`
