@@ -173,6 +173,36 @@ func TestParseVulnerabilityReport(t *testing.T) {
 	}
 }
 
+// TestReportTagOfDigestPinnedImage: a report whose tag holds the image reference, as Trivy Operator
+// writes it for a Docker Hub image named by tag and digest, is of that image and no other tag's.
+func TestReportTagOfDigestPinnedImage(t *testing.T) {
+	for _, c := range []struct {
+		repository, tag, want string // the report's repository and tag, the tag read
+		image, other          string // the container's image, one of another tag ("" for none)
+	}{
+		{"org/app", "docker.io/org/app:1.2", "1.2", "docker.io/org/app:1.2@sha256:d20a", "docker.io/org/app:1.3@sha256:d20a"},
+		{"org/app", "org/app:1.2", "1.2", "org/app:1.2@sha256:d20a", "org/app:1.3"},
+		{"library/nginx", "nginx:1.16.1", "1.16.1", "nginx:1.16.1@sha256:d20a", "nginx:1.17"},
+		{"org/app", "docker.io/org/app", "", "docker.io/org/app@sha256:d20a", ""},
+		{"org/app", "registry.example:5000/org/app", "", "registry.example:5000/org/app@sha256:d20a", ""},
+		{"org/app", "1.2", "1.2", "ghcr.io/org/app:1.2@sha256:d20a", "ghcr.io/org/app:1.3"},
+	} {
+		obj := trivyReport("ReplicaSet", "web-5d9c", "app", nil)
+		_ = unstructured.SetNestedField(obj.Object, c.repository, "report", "artifact", "repository")
+		_ = unstructured.SetNestedField(obj.Object, c.tag, "report", "artifact", "tag")
+		r, ok := ParseVulnerabilityReport(obj)
+		if !ok || r.Tag != c.want {
+			t.Errorf("%s: tag %q, %v, want %q", c.tag, r.Tag, ok, c.want)
+		}
+		if !r.Matches(c.image) {
+			t.Errorf("%s: not of %s", c.tag, c.image)
+		}
+		if c.other != "" && r.Matches(c.other) {
+			t.Errorf("%s: taken for %s", c.tag, c.other)
+		}
+	}
+}
+
 func TestImageMatches(t *testing.T) {
 	for _, c := range []struct {
 		image, repo, tag string

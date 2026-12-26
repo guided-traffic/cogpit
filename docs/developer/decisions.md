@@ -2952,7 +2952,9 @@ shows these reports only in its paid Security Center.
   StatefulSet, DaemonSet, ReplicationController, Job; for a Job's pod also the CronJob its name
   gives, `<cronjob>-<digits>`); a bare pod's, or one another controller made, its own.
 - A report of another image (no new scan yet) is left out: the repository (without registry and
-  `library/`) and the tag must match where both name one; the digest is not compared.
+  `library/`) and the tag must match where both name one; the digest is not compared. Of a Docker
+  Hub image named by tag and digest Trivy Operator writes the whole reference as the report's tag
+  (`docker.io/org/app:1.2`); Cogpit reads the tag out of it.
 - Init containers count, marked "(init)"; ephemeral containers do not. A pod some of whose images
   have no report takes the worst of the others.
 - One cache handle per shown cluster, by the reports' namespace plan, in a trimmed scope
@@ -2976,9 +2978,10 @@ name too long for a label (read from the annotation) is tested on a synthetic re
 
 **Code:** [`engine/trivy.go`](../../internal/engine/trivy.go) `followTrivy`, `trivyWorkloadsOf`;
 [`model/imagerating.go`](../../internal/model/imagerating.go) `ParseVulnerabilityReport`,
-`VulnerabilityReport.Matches` · **Tests:** `TestParseVulnerabilityReport`, `TestImageMatches`,
-`TestTrivyImageGrades`, `TestTrivyWorkloadsOf`, `TestTrivyNamespaceLimited`,
-`TestTrivyReadsTrimmedReports`, `TestKindTrivy`, `TestBudgetTrivyRefusedReports`
+`VulnerabilityReport.Matches` · **Tests:** `TestParseVulnerabilityReport`,
+`TestReportTagOfDigestPinnedImage`, `TestImageMatches`, `TestTrivyImageGrades`,
+`TestTrivyWorkloadsOf`, `TestTrivyNamespaceLimited`, `TestTrivyReadsTrimmedReports`,
+`TestKindTrivy`, `TestBudgetTrivyRefusedReports`
 
 ## D-79: Kyverno's policy violations on the objects
 
