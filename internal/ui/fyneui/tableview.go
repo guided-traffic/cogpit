@@ -105,6 +105,7 @@ type tableView struct {
 	kbRow      int  // the cell the keyboard is on
 	kbCol      int
 	hoverCell  *tableCell    // the cell under the pointer or the keyboard highlight
+	hoverStale bool          // the cells moved under a pointer that did not: the next move looks for hoverCell again
 	pointer    fyne.Position // the pointer over the table, in window coordinates (tooltips)
 	pointerIn  bool
 	icons      map[cellIconKey]fyne.Resource   // the cells' icons, one per icon and colour
@@ -1374,6 +1375,7 @@ func (t *resourceTable) syncOffset() {
 // moved takes the table's new offset: other cells are under the pointer.
 func (t *resourceTable) moved(p fyne.Position) {
 	t.offset = p
+	t.tv.hoverStale = true
 	t.tv.sh.tip.hide()
 	t.tv.copyIcon.moving()
 }
@@ -1425,6 +1427,10 @@ func (t *resourceTable) MouseMoved(ev *desktop.MouseEvent) {
 	t.hover = ev.Position
 	t.tv.pointer, t.tv.pointerIn = ev.AbsolutePosition, true
 	t.Table.MouseMoved(ev)
+	if t.tv.hoverStale { // Fyne does not report the row and column it reported before the scroll
+		t.tv.hoverStale = false
+		t.tv.hoverCell = t.tv.cellUnderPointer(t.tv.hoverRow, t.tv.hoverCol)
+	}
 	t.tv.pointWeb()
 	t.tv.pointSignal()
 	t.tv.requestTip()

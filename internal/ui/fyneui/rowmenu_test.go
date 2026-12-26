@@ -455,10 +455,9 @@ func TestTooltips(t *testing.T) {
 		t.Fatalf("signals cell %+v", warn.content)
 	}
 	status := cellAt(t, sh, rowOf(t, f, "pods", crash.name), columnOf(t, sh, "status"))
+	const reason = "CrashLoopBackOff; Containers not ready: app; 412 restarts"
 	test.MoveMouse(w.Canvas(), at(status))
-	q.until(t, "the warning tooltip", func() bool {
-		return sh.tip.visibleText() == "CrashLoopBackOff; Containers not ready: app; 412 restarts"
-	})
+	q.until(t, "the warning tooltip", func() bool { return sh.tip.visibleText() == reason })
 
 	// Scrolling moves the cells under the pointer: the tooltip closes. A synthetic wheel event would
 	// also arm Fyne's scroll-bar timer, whose fyne.Do the test driver runs on the timer's goroutine,
@@ -471,15 +470,18 @@ func TestTooltips(t *testing.T) {
 	}
 
 	// So do Fyne's arrow keys, once they scroll; the column separators follow the table's offset.
+	// The table gave the status cell to another row while it scrolled.
+	status = cellAt(t, sh, rowOf(t, f, "pods", crash.name), columnOf(t, sh, "status"))
 	test.MoveMouse(w.Canvas(), at(status).AddXY(1, 0))
-	q.until(t, "the tooltip again", func() bool { return sh.tip.visibleText() != "" })
+	q.until(t, "the tooltip again", func() bool { return sh.tip.visibleText() == reason })
 	table := sh.view.table
-	for i := 0; i < 100 && table.body.Offset.Y == 0; i++ {
+	start := table.body.Offset.Y
+	for i := 0; i < 100 && table.body.Offset.Y == start; i++ {
 		table.Table.TypedKey(&fyne.KeyEvent{Name: fyne.KeyDown})
 		table.syncOffset()
 	}
 	q.drain()
-	if table.body.Offset.Y == 0 || table.offset != table.body.Offset {
+	if table.body.Offset.Y == start || table.offset != table.body.Offset {
 		t.Errorf("after the arrow keys the table is at %v, its scroller at %v", table.offset, table.body.Offset)
 	}
 	if sh.tip.visibleText() != "" {
