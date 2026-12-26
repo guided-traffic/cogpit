@@ -103,7 +103,7 @@ it scrolls into the scrollback, so a selection by row numbers stays on its text.
 only, like the rest of the widget's state. Not offered as a pull request: the model is described in
 a comment on [#147](https://github.com/fyne-io/terminal/pull/147), upstream's own scroll support,
 which keeps every row in the grid; fixes to it are open as
-[andydotxyz/terminal#2](https://github.com/andydotxyz/terminal/pull/2), not in upstream's master.
+[#160](https://github.com/fyne-io/terminal/pull/160).
 
 | File | Patch |
 |---|---|

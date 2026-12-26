@@ -46,10 +46,11 @@ change that closes it.
 - **Several windows** ([D-52](docs/developer/decisions.md#d-52-several-windows)): postponed, the
   design questions open.
 - **Upstream** ([D-14](docs/developer/decisions.md#d-14-terminal-widget)): the terminal's scroll
-  support ([fyne-io/terminal#147](https://github.com/fyne-io/terminal/pull/147)) is merged without
-  the fixes offered in [andydotxyz/terminal#2](https://github.com/andydotxyz/terminal/pull/2), which
-  need a pull request against upstream's master; then Cogpit's copy moves to that master, and the
-  patches not offered yet follow ([PATCHES.md](third_party/fyne-terminal/PATCHES.md)).
+  support ([fyne-io/terminal#147](https://github.com/fyne-io/terminal/pull/147)) is merged, the
+  fixes to it wait for review
+  ([fyne-io/terminal#160](https://github.com/fyne-io/terminal/pull/160)); then Cogpit's copy moves
+  to upstream's master, and the patches not offered yet follow
+  ([PATCHES.md](third_party/fyne-terminal/PATCHES.md)).
 - **Fyne 2.8.5:** Cogpit builds with 2.8.2. 2.8.5 has the fixes for the drag
   ([fyne#6629](https://github.com/fyne-io/fyne/pull/6629)), the preferences' save at quit
   ([fyne#6633](https://github.com/fyne-io/fyne/pull/6633)) and the font cache
