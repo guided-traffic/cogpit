@@ -457,6 +457,9 @@ In the window only (D-59; [`secretdata.go`](../../internal/ui/fyneui/secretdata.
   (`TestSecretDrawerEditAndSave`, `TestSecretDrawerKeepsUnsavedInMemory`). An editor's undo history
   ([D-84](../developer/decisions.md#d-84-undo-and-redo-in-the-yaml-editor)), deleted text included,
   lives in the widget's memory only and goes when the drawer moves or closes (`secData.close`).
+- **A Secret deleted while its drawer is open** ([D-185](../developer/decisions.md#d-185-the-drawer-of-a-deleted-object)):
+  its shown values leave the window's memory, a reveal under way is dropped, a typed value stays,
+  masked (`secData.maskAll`, `TestDeletedSecretMasksItsValues`).
 - **Keys added and removed:** an added value takes the same ways (the commands' `add`, base64 in
   `data`, memory while unsaved, never a draft; the diff names key and size). A removal sends no
   value; its `from` is the value only when it was shown, else it never rebases. An agent's refused

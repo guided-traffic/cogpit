@@ -369,6 +369,11 @@ func (sd *secData) buttonsLine(key string, toggle *textButton, copyIcon, b64 fyn
 func (sd *secData) revealLines(it model.DetailItem) []fyne.CanvasObject {
 	d := sd.d
 	a, _ := revealAction(it)
+	if d.gone() {
+		l := newTextLine(it.Value, theme.ColorNameForeground, theme.SizeNameText, fyne.TextStyle{})
+		l.truncate = true
+		return []fyne.CanvasObject{sd.goneKeyLine(it.Name, true), newSelLine(l, nil, func(sel string) { d.sh.copyText(sel, false) })}
+	}
 	shown, revealed := d.revealedItem(it)
 	sd.entries = append(sd.entries, revealEntry{action: a, shown: revealed})
 	toggle := sd.toggleOf(it.Name, nil, d.actionLabel(a), func() { d.sh.runItemAction(sd.ref, a) })
@@ -446,6 +451,9 @@ func (sd *secData) nameLine(it model.DetailItem) fyne.CanvasObject {
 	}
 	right := container.NewHBox()
 	if a, ok := base64Action(it); ok {
+		if sd.d.gone() {
+			return sd.goneKeyLine(key, false)
+		}
 		right.Add(sd.readB64(key, a))
 	}
 	if sd.editable() {
@@ -601,7 +609,7 @@ func (sd *secData) reveal(a model.ItemAction, b *revealBatch) {
 // built again: not when the drawer moved on or the Secret changed meanwhile.
 func (sd *secData) keepWhole(p engine.RevealParams, res any) bool {
 	var v engine.SecretValue
-	if decode(res, &v) != nil || sd.closed || sd.d.shown == nil || *sd.d.shown != sd.ref || p.ResourceVersion != sd.latest {
+	if decode(res, &v) != nil || sd.closed || sd.d.gone() || sd.d.shown == nil || *sd.d.shown != sd.ref || p.ResourceVersion != sd.latest {
 		return false // the drawer moved on, or the Secret changed meanwhile: keep nothing
 	}
 	if _, ok := sd.rows[p.Key]; !ok && !v.Cut {
@@ -627,6 +635,17 @@ func (sd *secData) mask(r *secRow) {
 		r.masked = true
 	} else if sd.rows[r.key] == r {
 		delete(sd.rows, r.key)
+	}
+}
+
+// maskAll masks every value: an unedited one leaves the window's memory, an edited or added one
+// stays, masked.
+func (sd *secData) maskAll() {
+	for _, r := range sd.rows {
+		sd.mask(r)
+	}
+	for _, r := range sd.addedRows {
+		sd.mask(r)
 	}
 }
 
@@ -692,6 +711,9 @@ func (sd *secData) removes() []string { return slices.Sorted(maps.Keys(sd.remove
 // saveReason says why no value can be saved: the command's reason (the demo cluster, no update
 // permission, an immutable Secret, a Helm release record); "" when Save is possible.
 func (sd *secData) saveReason() string {
+	if sd.d.gone() {
+		return goneReason
+	}
 	err := sd.d.sh.commandEnabled(engine.SecretSaveDataCommand, secretDataParams{Ref: sd.ref, ResourceVersion: "0", Data: map[string]string{}})
 	sd.hidden = errors.Is(err, errUnavailable)
 	if err != nil {

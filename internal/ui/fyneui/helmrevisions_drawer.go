@@ -38,6 +38,9 @@ func releaseHistorySection(d *drawer, ref model.ObjectRef, sec model.DetailSecti
 	if t == nil || len(t.Cells) == 0 || len(t.Columns) < 3 {
 		return d.table(ref, sec.Title, &model.DetailTable{})
 	}
+	if d.gone() { // no Revisions tab to link into
+		return d.table(ref, sec.Title, t)
+	}
 	colType := func(i int) model.ColumnType {
 		if i < len(t.Types) {
 			return t.Types[i]

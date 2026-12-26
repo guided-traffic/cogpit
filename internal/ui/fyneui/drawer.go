@@ -36,6 +36,7 @@ type drawer struct {
 
 	shown       *model.ObjectRef
 	last        *engine.DetailModel
+	goneAt      time.Time // when the shown object was found gone, last its last detail (drawergone.go); zero: it exists
 	acts        []actionState
 	busy, dirty bool
 	expanded    map[string]bool   // folded lists the user opened, by foldKey
@@ -54,30 +55,31 @@ type drawer struct {
 	// The Secret whose values revealAll asked to show once its data is built (secretshowall.go).
 	revealAllWant *model.ObjectRef
 
-	kind     *bracketLabel // the eyebrow: "pod · inventory" (stage_header.go)
-	title    *textLine
-	status   *statusBadge
-	wash     *stateWash // the header's backdrop, tinted by the object's status
-	missing  *textLine
-	lead     *fyne.Container // a kind's own part left of the title (drawerHeaderParts); hidden without
-	extra    *fyne.Container // a kind's own part under the title (drawerHeaderParts); hidden without
-	actions  *fyne.Container // the action icons in the title bar
-	nameCopy *tipButton      // Copy, right after the title (drawertitlecopy.go)
-	titleBox *fyne.Container // the title and nameCopy
-	head     *fyne.Container // the header and the line under it (layoutHeader)
-	frame    *fyne.Container // head above body
-	tabs     *container.AppTabs
-	body     *fyne.Container // the tabs, or for a plain drawer (Lens's release drawer) the details alone
-	pane     *fyne.Container // the details' place in the first tab
-	scroll   *container.Scroll
-	plain    bool
-	details  *fyne.Container
-	host     *fyne.Container // details with the copy icon above them (copy.go)
-	yaml     *yamlview.View
-	find     *findBar // over the YAML for good: it is read-only (newViewerFindBar)
-	yamlTab  *container.TabItem
-	yamlText string
-	root     fyne.CanvasObject
+	kind       *bracketLabel // the eyebrow: "pod · inventory" (stage_header.go)
+	title      *textLine
+	status     *statusBadge
+	wash       *stateWash // the header's backdrop, tinted by the object's status
+	missing    *textLine  // the line that says the object is gone; missingSel draws it, selectable
+	missingSel *selLine
+	lead       *fyne.Container // a kind's own part left of the title (drawerHeaderParts); hidden without
+	extra      *fyne.Container // a kind's own part under the title (drawerHeaderParts); hidden without
+	actions    *fyne.Container // the action icons in the title bar
+	nameCopy   *tipButton      // Copy, right after the title (drawertitlecopy.go)
+	titleBox   *fyne.Container // the title and nameCopy
+	head       *fyne.Container // the header and the line under it (layoutHeader)
+	frame      *fyne.Container // head above body
+	tabs       *container.AppTabs
+	body       *fyne.Container // the tabs, or for a plain drawer (Lens's release drawer) the details alone
+	pane       *fyne.Container // the details' place in the first tab
+	scroll     *container.Scroll
+	plain      bool
+	details    *fyne.Container
+	host       *fyne.Container // details with the copy icon above them (copy.go)
+	yaml       *yamlview.View
+	find       *findBar // over the YAML for good: it is read-only (newViewerFindBar)
+	yamlTab    *container.TabItem
+	yamlText   string
+	root       fyne.CanvasObject
 
 	hostLayout *overlayLayout
 	copyBtn    *copyButton
@@ -96,8 +98,9 @@ func newDrawer(sh *shell) *drawer {
 	d.title.truncate = true
 	d.status = newStatusBadge()
 	d.status.Hide()
-	d.missing = newTextLine("This object is no longer in the cluster.", colorStatusWarning, theme.SizeNameCaptionText, fyne.TextStyle{})
-	d.missing.Hide()
+	d.missing = newTextLine(missingText, colorStatusWarning, theme.SizeNameCaptionText, fyne.TextStyle{})
+	d.missingSel = newSelLine(d.missing, nil, func(sel string) { sh.copyText(sel, false) })
+	d.missingSel.Hide()
 	d.actions = container.NewHBox()
 	d.nameCopy = newTipButton(sh, commandIcon(copyNameID), "Copy", nil)
 	d.nameCopy.Hide()
@@ -131,7 +134,7 @@ func newDrawer(sh *shell) *drawer {
 		d.titleBox)
 	header := container.NewStack(d.wash,
 		inset(theme.SizeNameInnerPadding, theme.SizeNameInnerPadding,
-			container.NewVBox(d.kind, titleRow, container.NewHBox(d.status), d.extra, d.missing)))
+			container.NewVBox(d.kind, titleRow, container.NewHBox(d.status), d.extra, d.missingSel)))
 	d.head = container.NewVBox(header, newDivider(false))
 	d.frame = container.NewBorder(d.head, nil, nil, nil, d.body)
 	// The root's minimum width is a constant: the drawer's width is the user's (panelwidths.go).
@@ -224,7 +227,7 @@ func (d *drawer) showLoading(ref model.ObjectRef) {
 	r := ref
 	d.shown = &r
 	d.dropRevealWant(&r)
-	d.last = nil
+	d.last, d.goneAt = nil, time.Time{}
 	d.acts = nil
 	d.expanded = map[string]bool{}
 	d.revealed = map[string]string{}
@@ -237,7 +240,7 @@ func (d *drawer) showLoading(ref model.ObjectRef) {
 	d.wash.Set("", 0)
 	d.setTitle(ref.Name)
 	d.status.Hide()
-	d.missing.Hide()
+	d.missingSel.Hide()
 	d.actions.Objects = nil
 	d.actions.Refresh()
 	d.nameCopy.Hide()
@@ -301,6 +304,12 @@ func (d *drawer) show(ref model.ObjectRef, m *engine.DetailModel, err error, act
 		d.details.Refresh()
 		return
 	}
+	if (m.Missing || d.gone() && m.Loading) && d.known(ref) { // deleted while open: its last detail stays
+		d.showGone(ref)
+		return
+	}
+	back := d.gone() // an object of the same name came back
+	d.goneAt = time.Time{}
 	d.setPlain(m.Plain)
 	kind, name := splitTitle(m.Title)
 	if kind == "" {
@@ -323,9 +332,10 @@ func (d *drawer) show(ref model.ObjectRef, m *engine.DetailModel, err error, act
 		d.wash.setStatus(m.Status)
 	}
 	if m.Missing {
-		d.missing.Show()
+		d.missing.SetText(missingText)
+		d.missingSel.Show()
 	} else {
-		d.missing.Hide()
+		d.missingSel.Hide()
 	}
 	d.showHeader(ref, m)
 	d.showActions(ref, acts)
@@ -333,7 +343,7 @@ func (d *drawer) show(ref model.ObjectRef, m *engine.DetailModel, err error, act
 
 	prev := d.last
 	d.last = m
-	if prev == nil || !reflect.DeepEqual(prev.Sections, m.Sections) || !reflect.DeepEqual(prev.Events, m.Events) ||
+	if prev == nil || back || !reflect.DeepEqual(prev.Sections, m.Sections) || !reflect.DeepEqual(prev.Events, m.Events) ||
 		prev.Metrics != m.Metrics { // the cluster's settings hid or showed the Metrics section
 		d.rebuild()
 	}
@@ -362,6 +372,7 @@ func (d *drawer) rebuild() {
 // clear forgets the shown object when the drawer closes.
 func (d *drawer) clear() {
 	d.shown, d.last, d.acts, d.dirty = nil, nil, nil, false
+	d.goneAt = time.Time{}
 	d.dropRevealWant(nil)
 	d.revealed = map[string]string{}
 	d.revealedLen = map[string]int{}
@@ -475,7 +486,7 @@ func (d *drawer) buildDetails(m *engine.DetailModel) []fyne.CanvasObject {
 		group = sec.Group
 		title := d.sectionTitle(sec)
 		d.noteTitle(sec.Title, title)
-		if part, ok := drawerTitleParts[m.Ref.Kind+"\x00"+sec.Title]; ok && sec.Group == "" {
+		if part, ok := drawerTitleParts[m.Ref.Kind+"\x00"+sec.Title]; ok && sec.Group == "" && !d.gone() {
 			// At the title's right end, over the rule the title draws across the drawer.
 			title = container.NewStack(title, container.NewVBox(container.NewHBox(layout.NewSpacer(), part(d, m.Ref))))
 		}
@@ -632,6 +643,12 @@ func (d *drawer) itemValue(ref model.ObjectRef, sec model.DetailSection, it mode
 	hooks := len(d.copyHooks) // the value's own copy hooks follow
 	objs := []fyne.CanvasObject{nil}
 	for _, a := range it.Actions {
+		if d.gone() {
+			if b := d.goneAction(a); b != nil {
+				objs = append(objs, b)
+			}
+			continue
+		}
 		act := a
 		run := func() { d.sh.runItemAction(ref, act) }
 		switch {
