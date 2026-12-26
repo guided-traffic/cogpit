@@ -2103,7 +2103,8 @@ bounded at 256 MiB; past that the oldest lines go, and a row above the scrollbac
   ([D-44](#d-44-what-agents-read-of-the-docks-logs-and-terminal-tabs)), by stable line numbers
   (`dock.read`'s `before`, `after` and `limit`).
 
-Upstream: the fixes for draft #147 are offered as andydotxyz/terminal#2 (open). Cogpit keeps its
+Upstream: the fixes for #147 are offered as
+[fyne-io/terminal#160](https://github.com/fyne-io/terminal/pull/160) (open). Cogpit keeps its
 own copy of the widget meanwhile ([D-14](#d-14-terminal-widget)).
 
 **Why:** upstream's scroll support
