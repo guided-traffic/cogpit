@@ -299,7 +299,7 @@ func ParseVulnerabilityReport(obj *unstructured.Unstructured) (VulnerabilityRepo
 	report := NestedMap(obj.Object, "report")
 	r.Registry = NestedString(report, "registry", "server")
 	r.Repository = NestedString(report, "artifact", "repository")
-	r.Tag = NestedString(report, "artifact", "tag")
+	r.Tag = reportTag(NestedString(report, "artifact", "tag"))
 	r.Digest = NestedString(report, "artifact", "digest")
 	r.OSFamily = NestedString(report, "os", "family")
 	r.OSName = NestedString(report, "os", "name")
@@ -314,6 +314,20 @@ func ParseVulnerabilityReport(obj *unstructured.Unstructured) (VulnerabilityRepo
 		r.Scanned = obj.GetCreationTimestamp().Time
 	}
 	return r, true
+}
+
+// reportTag is a report's artifact.tag as a tag. Of a Docker Hub image named by tag and digest Trivy
+// Operator writes the whole reference without the digest there ("docker.io/org/app:1.2", "nginx:1.16";
+// its ParseImageRef cuts off only "index.docker.io/…"). A tag holds neither "/" nor ":", so such a
+// value is a reference: its tag, "" for one without.
+func reportTag(tag string) string {
+	if !strings.ContainsAny(tag, "/:") {
+		return tag
+	}
+	if i := strings.LastIndexByte(tag, ':'); i > strings.LastIndexByte(tag, '/') {
+		return tag[i+1:]
+	}
+	return ""
 }
 
 // count reads a summary's count; a missing, negative or malformed one is 0.
