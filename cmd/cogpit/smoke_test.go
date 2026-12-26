@@ -89,10 +89,9 @@ func newTestSmoke(t *testing.T) *smokeRun {
 var drawn = fyneui.SmokeFrame{From: "the X server's copy of the window", Width: 1440, Height: 900, Drawn: true}
 
 // TestSmokeVerdict: a run passes with a drawn frame, no logged error and the app's own exit code
-// 0; anything else fails it, exit code 1 unless the app's own is another. Fyne's preferences load
-// error after the frame comes from the quit and does not count; before it, it does.
+// 0; anything else fails it, exit code 1 unless the app's own is another. An error counts before the
+// frame and after it, while quitting.
 func TestSmokeVerdict(t *testing.T) {
-	prefs := "Fyne error:  " + fynePrefsLoadError
 	for _, c := range []struct {
 		name    string
 		prepare func(s *smokeRun)
@@ -108,9 +107,8 @@ func TestSmokeVerdict(t *testing.T) {
 			"the window has no GL surface", 1},
 		{"a logged error", func(s *smokeRun) { s.read(drawn); s.noteError("boom") }, 0,
 			"errors logged (1): boom", 1},
-		{"Fyne's preferences race while quitting", func(s *smokeRun) { s.read(drawn); s.noteError(prefs) }, 0, "", 0},
-		{"a preferences load error before the frame", func(s *smokeRun) { s.noteError(prefs); s.read(drawn) }, 0,
-			"errors logged (1): " + prefs, 1},
+		{"an error before the frame", func(s *smokeRun) { s.noteError("boom"); s.read(drawn) }, 0,
+			"errors logged (1): boom", 1},
 		{"the app's exit code", func(s *smokeRun) { s.read(drawn) }, 2, "exit code 2", 2},
 	} {
 		t.Run(c.name, func(t *testing.T) {

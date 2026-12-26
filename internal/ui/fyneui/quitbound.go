@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// The quit bound (D-136). Fyne 2.8.2's teardown can wait for good on its own lifecycle queue with
+// The quit bound (D-136). Fyne 2.8.5's teardown can wait for good on its own lifecycle queue with
 // the window gone, and Run never returns. The bound starts when Cogpit
 // has handed the quit to Fyne: at the window's close, once Cogpit's own part of it ran, or, for a
 // signal or the updater's request, once Fyne took the request's a.Quit (handQuit; Fyne's own signal

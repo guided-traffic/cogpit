@@ -24,7 +24,7 @@ holes, the rest add what Cogpit needs. Each patch is marked `Cogpit patch` in a 
 - **`go.mod`:** Fyne v2.8.1, where upstream's base asks for the unreleased
   `v2.8.2-0.20261009111023-0a528b3a387b`; the indirect requirements are Fyne v2.8.1's own, so the
   copy never raises a module in Cogpit's build above what Fyne v2.8.1 needs. Cogpit builds the
-  widget with its own Fyne, v2.8.2; the copy's tests, run in its own module, use v2.8.1.
+  widget with its own Fyne, v2.8.5; the copy's tests, run in its own module, use v2.8.1.
 - **Licence:** BSD-3-Clause, [`LICENSE`](LICENSE).
 
 ## Crashes and hangs

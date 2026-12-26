@@ -25,11 +25,10 @@ import (
 // (run). It fails, exit 1, when the window drew no frame, when an error reached the log, or when it
 // took longer than its bound or, once the window drew its frame, than smokeQuitGrace to quit (the
 // watchdog's exit, whatever the main goroutine is doing); then it says how far the reads of the
-// window's frame got and where the main goroutine was. Two races in Fyne 2.8.2's own stop are named
-// and not counted: its preferences load error (fynePrefsLoadError) and its deadlock on its lifecycle
-// queue (fyneQuitDeadlock), which the app's quit bound ends as in every run (quit.go) and the run
-// judges by the stacks at that moment (quitBoundPassed). Any other error or hang while quitting
-// counts.
+// window's frame got and where the main goroutine was. One race in Fyne 2.8.5's own stop is named and
+// not counted: its deadlock on its lifecycle queue (fyneQuitDeadlock), which the app's quit bound ends
+// as in every run (quit.go) and the run judges by the stacks at that moment (quitBoundPassed). Any
+// other hang while quitting counts, and every error.
 
 // smokeErrorsShown bounds the logged errors a failed smoke run repeats.
 const smokeErrorsShown = 5
@@ -38,13 +37,6 @@ const smokeErrorsShown = 5
 // the run's bound: longer than the quit bound, which ends a hang of Fyne's teardown, so that what
 // the grace catches is a quit Cogpit itself did not finish.
 const smokeQuitGrace = quitBound + 10*time.Second
-
-// fynePrefsLoadError is the line Fyne logs when it cannot read its preferences file. Its save of
-// the preferences when the app stops races its own watch of that file: the watch can reload the
-// file between the save's truncation and its write and read nothing (cause EOF; fyne.io/fyne/v2/app
-// preferences.go, save and watch). A smoke run quits once its frame was drawn, so this line, logged
-// after the frame, comes from that quit: the run names it and does not count it.
-const fynePrefsLoadError = "Preferences load error:"
 
 // smokeRun is a smoke run's state; a nil one is no smoke run.
 type smokeRun struct {
@@ -61,7 +53,6 @@ type smokeRun struct {
 	lastAt  time.Time
 	errs    []string // the first smokeErrorsShown errors logged
 	nErrs   int
-	nQuit   int // Fyne's preferences load errors after the frame, from the quit (fynePrefsLoadError)
 	// What the quit bound found when it passed (quitBoundPassed): Fyne's deadlock on its lifecycle
 	// queue, or another hang of its teardown with the main goroutine's stack.
 	quitDeadlock bool
@@ -192,10 +183,6 @@ func (h smokeLog) WithGroup(name string) slog.Handler {
 func (s *smokeRun) noteError(msg string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.frame != "" && strings.Contains(msg, fynePrefsLoadError) {
-		s.nQuit++
-		return
-	}
 	s.nErrs++
 	if len(s.errs) < smokeErrorsShown {
 		s.errs = append(s.errs, msg)
@@ -275,18 +262,13 @@ func (s *smokeRun) loggedErrors() string {
 	return fmt.Sprintf("; errors logged (%d): %s", s.nErrs, strings.Join(s.errs, " | "))
 }
 
-// uncounted names Fyne's races of its stop the run did not count, "" for none; s.mu held.
+// uncounted names Fyne's race of its stop the run did not count, "" for none; s.mu held.
 func (s *smokeRun) uncounted() string {
-	var note string
-	if s.nQuit > 0 {
-		note = fmt.Sprintf("; not counted: Fyne's %q while quitting (%d), its preferences save at the stop racing its file watch",
-			fynePrefsLoadError, s.nQuit)
+	if !s.quitDeadlock {
+		return ""
 	}
-	if s.quitDeadlock {
-		note += fmt.Sprintf("; not counted: Fyne's shutdown deadlocked on its lifecycle queue, ended by the quit bound of %s",
-			quitBound)
-	}
-	return note
+	return fmt.Sprintf("; not counted: Fyne's shutdown deadlocked on its lifecycle queue, ended by the quit bound of %s",
+		quitBound)
 }
 
 // progress says how far the reads of the window's frame got, "" once one held a drawn window;

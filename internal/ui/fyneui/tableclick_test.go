@@ -220,7 +220,7 @@ func TestClickBelowTheRowsClosesTheDrawer(t *testing.T) {
 }
 
 // driverTap clicks at abs (window coordinates) as Fyne's GLFW driver delivers a click's tap
-// (internal/driver/glfw/window.go, mouseClickedHandleTapDoubleTap, v2.8.2): to the object the click
+// (internal/driver/glfw/window.go, mouseClickedHandleTapDoubleTap, v2.8.5): to the object the click
 // reaches, at once, unless that object is a fyne.DoubleTappable, whose tap the driver holds for the
 // double-click interval (driver_darwin.go: NSEvent.doubleClickInterval, 0.5 s by default; 300 ms on
 // the other desktops) to tell it from a double tap. Fyne's test driver does not model the hold

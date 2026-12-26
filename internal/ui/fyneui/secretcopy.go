@@ -52,7 +52,7 @@ import (
 // front sheet stands (iconBase64), on a pinned copy icon (copyButton with its icon), so that it is as
 // wide and high as the copy icon and outlined, hovered and checked as it is (D-104), its width the
 // same with the checkmark in its place. The word's button grew after its checkmark (the owner's
-// VW18: Fyne 2.8.2's button measures an icon it hides, widget/button.go `hasIcon := r.icon != nil`).
+// VW18: Fyne 2.8.5's button measures an icon it hides, widget/button.go `hasIcon := r.icon != nil`).
 
 // Copy icons' tooltips: a masked Secret value's, a revealed one's, the b64 button's.
 const (

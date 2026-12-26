@@ -617,9 +617,8 @@ func (tv *tableView) setSnapshot(snap *engine.TableSnapshot) {
 // both offsets set (the owner's finding, v0.40.1: a view entered showed its header and "197 items"
 // and no row until a minimal scroll). Fyne 2.8's table and its scroller each keep an offset, and
 // the table draws its rows from its own: the keyboard's first cell (resetKeyboard, Fyne's ScrollTo)
-// scrolls only as far as the cell below the header row needs, so the first row stayed under it, and
-// not at all while the entered view has no rows yet (its list not synced), so the offset the view
-// left kept standing; past the new rows' end, below a longer list's, it drew none.
+// does not scroll while the entered view has no rows yet (its list not synced), so the offset the
+// view left kept standing; past the new rows' end, below a longer list's, it drew none.
 func (tv *tableView) scrollToTop() {
 	tv.table.ScrollToOffset(fyne.Position{})
 	tv.table.offset = fyne.Position{}
@@ -1348,16 +1347,35 @@ func (t *resourceTable) CreateRenderer() fyne.WidgetRenderer {
 			inner := s.OnScrolled
 			s.OnScrolled = func(p fyne.Position) {
 				inner(p)
-				t.offset = p
 				if !t.tv.backing {
 					t.tv.back = nil // the user scrolled: the tab shown again stays where they put it
 				}
-				t.tv.sh.tip.hide()
-				t.tv.copyIcon.moving()
+				t.moved(p)
 			}
 		}
 	}
 	return r
+}
+
+// ScrollTo scrolls a cell into view. Fyne's table sets its scroller's offset itself then, which the
+// scroller does not report (OnScrolled).
+func (t *resourceTable) ScrollTo(id widget.TableCellID) {
+	t.Table.ScrollTo(id)
+	t.syncOffset()
+}
+
+// syncOffset follows a scroll the scroller did not report: ScrollTo's and Fyne's arrow keys'.
+func (t *resourceTable) syncOffset() {
+	if t.body != nil && t.body.Offset != t.offset {
+		t.moved(t.body.Offset)
+	}
+}
+
+// moved takes the table's new offset: other cells are under the pointer.
+func (t *resourceTable) moved(p fyne.Position) {
+	t.offset = p
+	t.tv.sh.tip.hide()
+	t.tv.copyIcon.moving()
 }
 
 // MouseIn records the pointer for tooltips.

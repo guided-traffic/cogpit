@@ -43,7 +43,7 @@ KIND_KUBECONFIG ?= $(CACHE)/kind/kubeconfig
 KIND_CONTEXT    := kind-$(KIND_CLUSTER)
 KUBECTL         := KUBECONFIG=$(KIND_KUBECONFIG) kubectl --context $(KIND_CONTEXT)
 # renovate: datasource=go depName=fyne.io/tools/cmd/fyne packageName=fyne.io/tools
-FYNE_TOOLS      ?= v1.7.3
+FYNE_TOOLS      ?= v1.7.5
 FYNE            := $(BIN)/fyne
 # renovate: datasource=go depName=github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 GOLANGCI_LINT_VERSION ?= v2.15.0

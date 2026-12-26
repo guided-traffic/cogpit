@@ -51,12 +51,10 @@ change that closes it.
   ([fyne-io/terminal#160](https://github.com/fyne-io/terminal/pull/160)); then Cogpit's copy moves
   to upstream's master, and the patches not offered yet follow
   ([PATCHES.md](third_party/fyne-terminal/PATCHES.md)).
-- **Fyne 2.8.5:** Cogpit builds with 2.8.2. 2.8.5 has the fixes for the drag
-  ([fyne#6629](https://github.com/fyne-io/fyne/pull/6629)), the preferences' save at quit
-  ([fyne#6633](https://github.com/fyne-io/fyne/pull/6633)) and the font cache
-  ([fyne#6620](https://github.com/fyne-io/fyne/pull/6620)); the stop hook's
-  ([fyne#6635](https://github.com/fyne-io/fyne/pull/6635)) is in Fyne's `develop`, in no release, so
-  the quit bound stays ([D-136](docs/developer/decisions.md#d-136-the-quit-bound)).
+- **Fyne:** the fix for its stop hook ([fyne#6635](https://github.com/fyne-io/fyne/pull/6635)) is in
+  Fyne's `develop`, in no release; the quit bound stays until one carries it
+  ([D-136](docs/developer/decisions.md#d-136-the-quit-bound)). `dragGuard` repeats what Fyne's driver
+  does itself and can go ([D-123](docs/developer/decisions.md#d-123-a-drag-starts-where-the-button-went-down)).
 
 ## Not planned
 

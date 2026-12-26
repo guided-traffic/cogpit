@@ -1937,7 +1937,7 @@ per window and a Window menu; the drag; `workspace.json` with windows. Estimated
   endpoint and switch, and an agent sees two Cogpits.
 - A new tab instead (est. 3–6 h) — not the requirement.
 
-**Constraints:** Fyne 2.8.2 draws every window in one loop on the main goroutine, so opening a
+**Constraints:** Fyne 2.8.5 draws every window in one loop on the main goroutine, so opening a
 window stalls every open one ([spike](spike-fyne.md)). `fyneui.Run`, the engine's confirmer and
 dock reader, and `aboutShell` assume one window. `DragEnd` has no position, but `Dragged` reports
 positions beyond the window while the button is held, so a drop outside is detectable; nothing
@@ -2072,7 +2072,7 @@ through `data` — a typo would add one; agents reading kept edits — they coul
 
 **Limits:** a write to an edited key before Save shows the conflict again; a crash within about
 2.3 s of the last keystroke loses it; drafts are plain text ([H-38](../security/credentials.md#h-38-drafts-keep-typed-text-in-plain-text));
-only the review refuses an added name matching a key beyond the first 100; Fyne 2.8.2's hit test
+only the review refuses an added name matching a key beyond the first 100; Fyne 2.8.5's hit test
 can let a pointer over the drawer's header reach an editor scrolled under it (read in its source).
 
 **Code:** [`engine/configmapdata.go`](../../internal/engine/configmapdata.go), [`datakeys.go`](../../internal/engine/datakeys.go), [`drafts_drawer.go`](../../internal/engine/drafts_drawer.go),
@@ -4390,10 +4390,7 @@ CI and local test runs are kept short at the same coverage.
   every renderer, is the check (`writePNG`).
 - **The logo's tile** is drawn once per pixel size and shared (`logoTile`).
 - **`GOGC`** stays at Go's default.
-- **Fyne as released**, no `replace`: since Fyne 2.8.0 each `ClearFontCache` (every test app, every
-  `SetTheme`) leaves the fonts parsed before it alive, so a process's heap grows with every test;
-  reported as [fyne#6619](https://github.com/fyne-io/fyne/issues/6619), fixed in Fyne 2.8.5
-  ([fyne#6620](https://github.com/fyne-io/fyne/pull/6620)); Cogpit builds with 2.8.2.
+- **Fyne as released**, no `replace`.
 - **Linux runners:** the organisation's self-hosted ones, `large` for the two kind jobs (their
   clusters run in the pod's Docker, within the pod's memory); the repository variable `LINUX_RUNNER`
   names others (GitHub's hosted runners take load off the shared machines but do not shorten a run).
@@ -4428,13 +4425,11 @@ CI and local test runs are kept short at the same coverage.
     quit bound and 10 s), and a failed run says how far its reads got and where the main goroutine
     is;
   - the run quits through Fyne rather than exiting at the frame, so that a quit that hangs or logs
-    an error fails it; two races in Fyne 2.8.2's stop are named and not counted instead: its
-    preferences' save at the stop against its watch of their file (`Preferences load error:` after
-    the frame) and its lifecycle queue's last event against the main loop's last drain, which the
-    app's quit bound ends after 5 s ([D-136](#d-136-the-quit-bound)) and the run recognises by both
-    goroutines' stacks waiting there at that moment (`fyneQuitDeadlock`). In the container, 240
-    runs under load (30 or 40 busy loops, up to three runs at once) met the first 27 times and the
-    second 3 times, 60 runs without load neither;
+    an error fails it; one race in Fyne 2.8.5's stop is named and not counted instead: its
+    lifecycle queue's last event against the main loop's last drain, which the app's quit bound ends
+    after 5 s ([D-136](#d-136-the-quit-bound)) and the run recognises by both goroutines' stacks
+    waiting there at that moment (`fyneQuitDeadlock`). In the container, 240 runs under load (30 or
+    40 busy loops, up to three runs at once) met it 3 times, 60 runs without load never;
   - macOS is smoked by hand only: GLFW asks NSOpenGL for an accelerated pixel format only, which
     GitHub's macOS VMs do not offer (a panic in `glfw.CreateWindow`, CI run 40491453904). macOS
     Lint and App builds the bundle as releases do (`make dist-app VERSION=0.0.1`) without starting
@@ -4944,13 +4939,12 @@ logo at the new pixel count (`pixelsFor`).
   framebuffer density only on macOS and Wayland (Cogpit's Linux build is X11), and a change of
   Fyne's own scale goes through its `reloadScale`, which drops the texts already.
 
-**Why:** Fyne 2.8.2 caches a text's texture by text, size, style, font, colour and canvas, not by
+**Why:** Fyne 2.8.5 caches a text's texture by text, size, style, font, colour and canvas, not by
 resolution; on macOS a backing-scale change only sets `texScale` and refreshes the content
 (`processFrameSized`), so texts drawn before stay soft. Only `RescaleContext`
 (`DeleteTextTexturesFor`) drops them, reached through the settings listener that every `SetTheme`
-notifies. A re-apply refreshes every widget and clears Fyne's font cache (about 1.5 MB each in Fyne
-2.8.2, [fyne#6619](https://github.com/fyne-io/fyne/issues/6619)), hence once per change. The watch
-can go once Fyne drops text textures when `texScale` changes
+notifies. A re-apply refreshes every widget and clears Fyne's font cache, hence once per change. The
+watch can go once Fyne drops text textures when `texScale` changes
 ([fyne#5323](https://github.com/fyne-io/fyne/issues/5323)).
 
 **Rejected:** Fyne's content refresh as the signal — it never reaches Cogpit's code; comparing the
@@ -5011,7 +5005,7 @@ shown, a tab high when empty, so the window does not jump. Lens has no such stri
   variable.
 
 **Why:** The accent colour tells a production cluster from a development one at a glance, and an
-agent that could calm a production strip down would undo the user's warning (H-125). Fyne 2.8.2
+agent that could calm a production strip down would undo the user's warning (H-125). Fyne 2.8.5
 repaints the whole window when anything changed, so an animation costs about a fifth of a core
 (Apple M1 Ultra, 60 frames a second) while off and static cost nothing: hence the CPU note and the
 battery switch. Windows gives Cogpit no power message through GLFW, and UPower would be a
@@ -5057,16 +5051,13 @@ panels' look: a 5-point band with a 1-point line): the dock takes 0.34 of the he
 keeps its share when the window resizes; at least 100 points or its tab's minimum, the workspace at
 least 120; not stored.
 
-**Why:** Fyne 2.8.2's GLFW driver (`processMouseMoved`) gives a drag to the draggable under the
-pointer's previous position once the pointer is 2 points from the press, wherever the press was,
-and the first event carries the whole way from the press, so a tile could jump out of the window.
+**Why:** a drag given to an object the press missed moves it by the whole way from the press, which
+the first event carries, so a tile could jump out of the window. Fyne's GLFW driver
+(`processMouseMoved`) looks for the draggable at the press itself
+([fyne#6629](https://github.com/fyne-io/fyne/pull/6629)), for its own draggables too (a list's
+scroll bar, an Entry's text selection, a slider); the guard repeats that check and can go.
 The first event decides because a tile, a tab or an edge moves under its own drag. Fyne's
 `container.Split` divider cannot carry a guard.
-
-**Not covered:** Fyne's own draggables (a list's scroll bar, an Entry's text selection, a slider);
-the fix for them is Fyne's driver looking up the draggable at the press point
-([fyne#6629](https://github.com/fyne-io/fyne/pull/6629), in Fyne 2.8.3 and later; Cogpit builds
-with 2.8.2).
 
 **Code:** [`dragguard.go`](../../internal/ui/fyneui/dragguard.go),
 [`panelwidths.go`](../../internal/ui/fyneui/panelwidths.go) `dockLayout` · 
@@ -5520,7 +5511,7 @@ Fyne gets **5 s** to end its run once Cogpit has handed it the quit (the constan
   grace after the frame, the bound and 10 s (`smokeQuitGrace`), catches a quit Cogpit did not finish
   ([D-112](#d-112-ci-and-test-time)).
 
-**Why:** Fyne 2.8.2's stop hook can reach the main loop's queue after the loop's last drain, and the
+**Why:** Fyne 2.8.5's stop hook can reach the main loop's queue after the loop's last drain, and the
 process then waits for good with its window gone; an update's setup on Windows and
 its restart on Linux wait for the process to end. The owner chose a bound in Cogpit and the fix in
 Fyne. With a development build on an Apple M1 Ultra, Fyne's teardown took 6 to 34 ms after a SIGTERM
@@ -5544,9 +5535,8 @@ signals left to Fyne's own handler — Cogpit's `a.Quit`, which usually comes fi
 close the window (the dock's streams, a copied Secret value).
 
 **Not covered:** a main loop that never takes the quit (a hang in Cogpit's own code) is not bounded;
-Fyne's preferences race at the stop still logs `Preferences load error:`; a request whose call
-is still on its way into Fyne's queue when the drain looks last is neither run nor released, and
-after Fyne's own handler nothing starts the bound (from Fyne's code, not seen).
+a request whose call is still on its way into Fyne's queue when the drain looks last is neither run
+nor released, and after Fyne's own handler nothing starts the bound (from Fyne's code, not seen).
 
 **Code:** [`fyneui/fyneui.go`](../../internal/ui/fyneui/fyneui.go) `Run`,
 [`fyneui/quitbound.go`](../../internal/ui/fyneui/quitbound.go) `quitBound.handQuit`, `onGoroutine`,
@@ -5905,7 +5895,7 @@ On macOS Cogpit declares its window's content sRGB (`NSWindow.colorSpace`, `cogp
 with Cogpit's title bar and with the system's, so that AppKit converts every frame from sRGB to the
 profile of the display the window is on. Linux and Windows set no colour space.
 
-**Why:** the theme's colours are sRGB values, as the render tests' images are. Neither Fyne 2.8.2
+**Why:** the theme's colours are sRGB values, as the render tests' images are. Neither Fyne 2.8.5
 nor GLFW 3.4 gives the window a colour space; it then takes its screen's profile, and AppKit showed
 the OpenGL frames now converted from sRGB, now as the display's own values (bluer, more saturated),
 alternating from frame to frame, on either display.

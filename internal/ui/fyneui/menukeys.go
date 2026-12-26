@@ -107,7 +107,7 @@ func (sh *shell) typeWindowShortcut(sc fyne.Shortcut, run func()) {
 // In's ⌘⇧= and ⌘+ beside its ⌘=, which run the command from any focus as the menu's own shortcut
 // does, and which no menu shows. A menu item has one shortcut, so the further keys ride on
 // separators of a menu of their own at the main menu's end (moreKeysMenu), Cogpit's reading of Fyne
-// 2.8.2's source, verified in a real window on macOS only (D-134):
+// 2.8.5's source, verified in a real window on macOS only (D-134):
 //   - Fyne looks a typed shortcut up in the main menu's items, by its name, before the focused
 //     widget is offered it (glfw's triggerMainMenuShortcut), and does not skip separators: a
 //     separator with a shortcut and an action runs it;
