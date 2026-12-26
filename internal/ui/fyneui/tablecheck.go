@@ -77,7 +77,7 @@ type selectModeParams struct {
 
 // keyEventModifiers returns the modifier keys of the key event being handled, for ⇧-Space on a
 // checkbox. Fyne's desktop driver keeps the modifiers of the last key event it delivered and writes
-// them before it hands the key on (internal/driver/glfw/window_desktop.go:714 in v2.8.2), so they are
+// them before it hands the key on (internal/driver/glfw/window_desktop.go:725 in v2.8.5), so they are
 // exact while a key is handled. They are not the keys held now: nothing in Fyne resets them when
 // the window loses the focus, and GLFW drops the release of a key it never saw pressed, so a ⌘ that
 // went down outside the window can stay "held" until the next key event. A click takes its keys
@@ -93,7 +93,7 @@ var keyEventModifiers = func() fyne.KeyModifier {
 // clickModifiers turns a mouse event's modifier keys into the keys' convention, in which
 // fyne.KeyModifierShortcutDefault is ⌘ on macOS and Ctrl elsewhere. Fyne's GLFW driver reports ⌘ in
 // a mouse event as Control on macOS, and a Ctrl-click there as a secondary click without it
-// (convertMouseButton, internal/driver/glfw/window_desktop.go:486–497 in v2.8.2); elsewhere Ctrl
+// (convertMouseButton, internal/driver/glfw/window_desktop.go:497–508 in v2.8.5); elsewhere Ctrl
 // stays Control.
 func clickModifiers(m fyne.KeyModifier) fyne.KeyModifier {
 	if runtime.GOOS == goosMac && m&fyne.KeyModifierControl != 0 {

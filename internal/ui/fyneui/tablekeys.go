@@ -78,6 +78,7 @@ func (t *resourceTable) TypedKey(ev *fyne.KeyEvent) {
 	t.keying = true
 	defer func() { t.keying = false }()
 	t.Table.TypedKey(ev)
+	t.syncOffset()
 }
 
 // FocusGained shows the keyboard's cell, unless a click gave the focus (VW17); Fyne's table

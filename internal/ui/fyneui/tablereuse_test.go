@@ -23,7 +23,7 @@ import (
 // cell kept the third square of the pod it showed before. The pods below are made up in the
 // picture's shape; the usage bars of the Nodes list go through the same layout.
 
-// glPass is the GL driver's pass before each frame (Canvas.EnsureMinSize in Fyne 2.8.2's
+// glPass is the GL driver's pass before each frame (Canvas.EnsureMinSize in Fyne 2.8.5's
 // internal/driver/common), so that these tests lay out what the running app lays out and no more:
 // settle lays out every widget, which would hide a cell the table updated without a layout. The
 // driver keeps a node per visible object by its place among its parent's visible children: where

@@ -567,9 +567,9 @@ func (t *cogTheme) Size(n fyne.ThemeSizeName) float32 {
 	case sizeDialogWidth:
 		return 420
 	case sizeDialogPadX:
-		return 32 // Fyne's dialog.padWidth (v2.8.2), so that a framed dialog looks like Fyne's own
+		return 32 // Fyne's dialog.padWidth (v2.8.5), so that a framed dialog looks like Fyne's own
 	case sizeDialogPadY:
-		return 16 // Fyne's dialog.padHeight (v2.8.2)
+		return 16 // Fyne's dialog.padHeight (v2.8.5)
 	case sizeSliderWidth:
 		return 180 // 30 steps of 6 points: each count can be hit with the pointer
 	case sizeKeyColumn:

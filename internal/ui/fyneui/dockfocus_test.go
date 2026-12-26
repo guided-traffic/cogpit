@@ -301,7 +301,7 @@ type spyWindow struct {
 func (w spyWindow) Canvas() fyne.Canvas { return w.canvas }
 
 // TestFindBarOpensThroughTheWindowsCanvas is AW6's cause in a real window, which Fyne's test driver
-// does not model: in Fyne 2.8.2's desktop driver Container.Show sets the bar visible without asking
+// does not model: in Fyne 2.8.5's desktop driver Container.Show sets the bar visible without asking
 // for a repaint (container.go), and CanvasForObject is nil for a field that was never drawn (the
 // canvas registers an object when a frame walks the visible tree, internal/driver/common/canvas.go),
 // so the first ⌘F neither repainted the bar nor focused its field: the bar showed at the next

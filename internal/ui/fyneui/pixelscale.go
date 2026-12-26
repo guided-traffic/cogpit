@@ -6,7 +6,7 @@ import (
 	"fyne.io/fyne/v2"
 )
 
-// Text after a change of the window's pixel scale (D-121). Fyne 2.8.2 keeps a text's texture by
+// Text after a change of the window's pixel scale (D-121). Fyne 2.8.5 keeps a text's texture by
 // its text, size, style, font, colour and canvas, not by the resolution it was drawn at
 // (internal/cache/text.go, painter/gl/texture.go). On macOS a change of the window's backing scale
 // (a display at another scale, the displays switched off and on again around a sleep) only sets

@@ -137,13 +137,11 @@ installed (`test-windows-package WINDOWS_SMOKE=on`,
   front buffer (Fyne's `Capture`): under Xvfb, Mesa's llvmpipe presents a desktop GL window's back
   buffer to the X window and leaves its front buffer empty, so that Fyne's desktop GL build (amd64)
   reads one colour there whatever was drawn; its GLES build (arm64) reads the frame.
-- **Fyne's quit:** two races in Fyne 2.8.2's stop are named in the verdict and not counted: its save
-  of the preferences at the stop against its watch of their file, which can read the file between
-  its truncation and its write (`Preferences load error:` after the frame), and its lifecycle
-  queue's last event against the main loop's last drain, which leaves Fyne waiting for good until
-  the app's quit bound ends the quit after 5 s ([D-136](decisions.md#d-136-the-quit-bound)); the run
-  finds both goroutines' stacks waiting there at that moment. Any other error or hang while quitting
-  fails the run.
+- **Fyne's quit:** one race in Fyne 2.8.5's stop is named in the verdict and not counted: its
+  lifecycle queue's last event against the main loop's last drain, which leaves Fyne waiting for
+  good until the app's quit bound ends the quit after 5 s
+  ([D-136](decisions.md#d-136-the-quit-bound)); the run finds both goroutines' stacks waiting there
+  at that moment. Any other hang while quitting fails the run, and so does every error.
 - **The run's home** is a folder in a temporary folder of the script's, which it removes once the
   app ended: `HOME`, the configuration and cache folders and `$KUBECONFIG` point there; Helm's
   variables and a pod's in-cluster ones are removed.

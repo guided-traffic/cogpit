@@ -233,10 +233,10 @@ func (tc *tableCopy) place() {
 	tc.show(tc.inside(tv.pointer))
 }
 
-// over reports whether the icon still lies on the cell c: a scroll the table did not report (Fyne
-// scrolls on its own for the arrow keys) moves the cells, not the icon.
+// over reports whether the icon still lies on the cell c: a scroll the table did not report moves
+// the cells, not the icon. A hidden icon lies on no cell: the driver has no position for it.
 func (tc *tableCopy) over(c *tableCell) bool {
-	if !c.Visible() {
+	if !c.Visible() || !tc.btn.Visible() {
 		return false
 	}
 	drv := fyne.CurrentApp().Driver()

@@ -13,7 +13,7 @@ import (
 // The window's zoom (D-134, engine/zoom.go): VS Code's, which scales the whole window by Chromium's
 // page zoom, text, icons, room and panels alike, the window keeping its size on the screen. Fyne's
 // equivalent is the canvas scale: every size is in Fyne units times the scale, and text is drawn
-// again at the new size, sharp. Fyne 2.8.2 has no call that sets it at run time; it reads it, on
+// again at the new size, sharp. Fyne 2.8.5 has no call that sets it at run time; it reads it, on
 // every recalculation, as FYNE_SCALE (glfw's userScale) times the system's, and recalculates every
 // window's when its settings change (glfw/loop.go's settings listener: reloadScale). So the zoom
 // sets FYNE_SCALE in Cogpit's own environment to the scale asked for at the start times the zoom's

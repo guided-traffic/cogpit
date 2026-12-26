@@ -7,7 +7,7 @@ import (
 
 // quitBound is how long Fyne gets to end its run once Cogpit handed it the quit (D-136,
 // fyneui.Options.QuitBound). Its teardown takes a fraction of a second at a normal quit, also under
-// load; one that waits on its own lifecycle queue (Fyne 2.8.2) never ends.
+// load; one that waits on its own lifecycle queue (Fyne 2.8.5) never ends.
 const quitBound = 5 * time.Second
 
 // runEnd is what run does at its return, the last added first, once: the closes it would defer,

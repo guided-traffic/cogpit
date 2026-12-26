@@ -11,7 +11,7 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
-// releaseOver replays what Fyne 2.8.2's desktop driver does when the primary button comes up over
+// releaseOver replays what Fyne 2.8.5's desktop driver does when the primary button comes up over
 // the object under after a drag that began on dragged (internal/driver/glfw/window.go,
 // processMouseClicked with action release): the dragged widget gets MouseUp when under is
 // Mouseable; the canvas is unfocused when under is not the focused object and the focused object

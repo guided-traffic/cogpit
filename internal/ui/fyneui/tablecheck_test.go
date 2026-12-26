@@ -82,7 +82,7 @@ func heldKeys(t *testing.T, mods fyne.KeyModifier) (release func()) {
 }
 
 // mouseShortcut is ⌘ in a mouse event on macOS and Ctrl elsewhere, as Fyne's GLFW driver reports
-// them (convertMouseButton, internal/driver/glfw/window_desktop.go:486–497 in v2.8.2).
+// them (convertMouseButton, internal/driver/glfw/window_desktop.go:497–508 in v2.8.5).
 const mouseShortcut = fyne.KeyModifierControl
 
 // clickWith clicks a table cell as Fyne's GLFW driver does: the primary button's press with the
