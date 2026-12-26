@@ -48,7 +48,7 @@ const (
 	// release and the digest to the tag's newest build (.github/renovate.json reads the comment below), and
 	// CI's kind job runs every such change on a node (TestKindNodeShell).
 	// renovate: datasource=docker depName=docker.io/library/alpine
-	DefaultNodeShellImage = "docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+	DefaultNodeShellImage = "docker.io/library/alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e"
 
 	// DockNodeShell is a node shell's dock tab.
 	DockNodeShell DockType = "nodeShell"
