@@ -56,7 +56,9 @@ func TestDrawerKeepsADeletedObject(t *testing.T) {
 	f.ui.Selected, f.ui.Drawer = []model.ObjectRef{ref}, &ref
 	sh, w, q := newTestShell(t, f, Options{})
 	d := sh.drawer
-	q.until(t, "the drawer", func() bool { return d.last != nil && len(d.details.Objects) > 2 && len(d.actions.Objects) > 0 })
+	q.until(t, "the drawer with its metrics' answer", func() bool {
+		return d.last != nil && len(d.details.Objects) > 2 && len(d.actions.Objects) > 0 && !slices.Contains(drawerTexts(sh), "Loading metrics…")
+	})
 	settle(w)
 	texts, yaml, status := drawerTexts(sh), d.yaml.Text(), d.status.text
 	icons := len(d.actions.Objects)
