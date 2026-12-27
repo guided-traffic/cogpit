@@ -223,11 +223,13 @@ read as the repository's only; the workflow's environment holds the global setti
   is no dependency Renovate sees: `make sigstore-root` refreshes it through sigstore's TUF
   repository; run it before a release and commit a diff as `build(deps):`
   ([H-35](../security/trust-boundaries.md#h-35-kubectls-signature-check-rests-on-an-embedded-trusted-root-and-rekor-v1s-search)).
-- Renovate writes `package-lock.json` with npm 11 (`constraints.npm`), the major the Semantic
-  Release job's Node 26 bundles. npm 12 up to 12.2.3 refuses the registry tarball of a package with
-  `bundleDependencies` (npm itself, which semantic-release 26 pulls in) with `EALLOWREMOTE` while it
-  writes a lockfile ([npm/cli#9800](https://github.com/npm/cli/issues/9800)), and the pull request
-  then arrives with `package.json` alone. The constraint moves with the Node that bundles npm 12.
+- Renovate writes `package-lock.json` with the npm major of `constraints.npm`; the Semantic Release
+  job installs from it with the npm its Node 26 bundles. npm 12 up to 12.2.3 refuses the registry
+  tarball of a package with `bundleDependencies` (npm itself, which semantic-release 26 pulls in)
+  with `EALLOWREMOTE` while it writes a lockfile
+  ([npm/cli#9800](https://github.com/npm/cli/issues/9800)), and the pull request then arrives with
+  `package.json` alone: [`.npmrc`](../../.npmrc) sets `allow-remote=all`, npm 11's default. It can go
+  once npm 12 has the fix ([npm/cli#9818](https://github.com/npm/cli/pull/9818)).
 
 ## Release flow
 

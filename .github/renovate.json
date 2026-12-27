@@ -35,7 +35,7 @@
     "gomodTidy",
     "gomodUpdateImportPaths"
   ],
-  "description": "constraints.npm: Renovate writes package-lock.json with npm 11, the major the Node.js 26 of release.yml's Semantic Release job bundles. Without it Renovate takes the newest npm, and npm 12 up to 12.2.3 refuses the registry tarball of every package with bundleDependencies (npm itself, which semantic-release 26 pulls in) with EALLOWREMOTE while it writes a lockfile (npm/cli#9800), so the pull request arrives without its lockfile (PR #197). Move it with the Node.js that bundles npm 12.",
+  "description": "constraints.npm: the npm major Renovate writes package-lock.json with, so that it does not change under us. npm 12 up to 12.2.3 refuses the registry tarball of a package with bundleDependencies (npm itself, which semantic-release pulls in) with EALLOWREMOTE while it writes a lockfile (npm/cli#9800); .npmrc's allow-remote=all lets it through, else the pull request arrives without its lockfile.",
   "constraints": {
     "npm": "^11"
   },
